@@ -567,6 +567,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 76952030ef024336b0fcb389e74ae16e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LoopSectorView
+--- !u!1001 &5000000031
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 6100000000000000001, guid: d4c2e7621bd04e3b8ad34cdbe5127207, type: 3}
+      propertyPath: m_Name
+      value: PostEffects
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: d4c2e7621bd04e3b8ad34cdbe5127207, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -579,3 +596,4 @@ SceneRoots:
   - {fileID: 5000000021}
   - {fileID: 5000000022}
   - {fileID: 5000000023}
+  - {fileID: 5000000031}
