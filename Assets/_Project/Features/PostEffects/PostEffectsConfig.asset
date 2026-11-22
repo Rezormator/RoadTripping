@@ -12,3 +12,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 987c0e56b17d43b68967f8d171ab72f2, type: 3}
   m_Name: PostEffectsConfig
   m_EditorClassIdentifier: Assembly-CSharp::PostEffectsConfig
+  <Pixelation>k__BackingField: 1
+  <RenderScale>k__BackingField: 0.636
+  <Posterize>k__BackingField: 0
+  <ColorLevels>k__BackingField: 18
+  <Dither>k__BackingField: 0
+  <DitherStrength>k__BackingField: 1
+  <FilmGrain>k__BackingField: 0
+  <GrainIntensity>k__BackingField: 0.944
+  <Vignette>k__BackingField: 0
+  <VignetteIntensity>k__BackingField: 0.35
+  <ColorAdjustments>k__BackingField: 0
+  <Contrast>k__BackingField: 4
+  <Saturation>k__BackingField: 10
+  <PostExposure>k__BackingField: 1.33
+  <Tonemapping>k__BackingField: 0
