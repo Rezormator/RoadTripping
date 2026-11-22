@@ -9,13 +9,14 @@ public class LightFlickerService
 
     public void Unregister(FlickerLight light) => _lights.Remove(light);
 
-    public void Play(FlickerPattern pattern, LightTargetFilter filter, Vector3 center, float radius, bool synchronized)
+    public void Play(FlickerPattern pattern, LightGroup groups, LightTargetFilter filter,
+                     Vector3 center, float radius, bool synchronized)
     {
         int sharedSeed = Random.Range(int.MinValue, int.MaxValue);
 
         foreach (FlickerLight light in _lights)
         {
-            if (!Matches(light, filter))
+            if ((light.Group & groups) == 0 || !Matches(light, filter))
                 continue;
 
             if (radius > 0f && (light.transform.position - center).sqrMagnitude > radius * radius)

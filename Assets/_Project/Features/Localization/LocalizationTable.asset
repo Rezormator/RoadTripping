@@ -31,3 +31,11 @@ MonoBehaviour:
     <Value>k__BackingField: "Start engine"
   - <Key>k__BackingField: hint.engine.stop
     <Value>k__BackingField: "Stop engine"
+  - <Key>k__BackingField: hint.headlights.on
+    <Value>k__BackingField: "Headlights on"
+  - <Key>k__BackingField: hint.headlights.off
+    <Value>k__BackingField: "Headlights off"
+  - <Key>k__BackingField: hint.lamp.on
+    <Value>k__BackingField: "Lamp on"
+  - <Key>k__BackingField: hint.lamp.off
+    <Value>k__BackingField: "Lamp off"

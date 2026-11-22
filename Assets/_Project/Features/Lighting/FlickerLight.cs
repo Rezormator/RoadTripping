@@ -13,6 +13,9 @@ public class FlickerLight : MonoBehaviour
         public Color baseColor;
     }
 
+    [SerializeField] private LightGroup group = LightGroup.Street;
+    [SerializeField] private bool controlsLights = true;
+
     [Header("Random Flicker")]
     [SerializeField] private bool randomFlicker;
     [SerializeField] private FlickerPattern randomPattern;
@@ -32,10 +35,17 @@ public class FlickerLight : MonoBehaviour
     private float _nextChange;
     private float _randomTimer;
 
+    public LightGroup Group => group;
+    public float Level { get; private set; } = 1f;
+    public System.Func<bool> LitProvider { get; set; }
+
     public bool IsLit
     {
         get
         {
+            if (!controlsLights)
+                return LitProvider != null && LitProvider();
+
             for (int i = 0; i < _lights.Length; i++)
             {
                 bool enabled = IsFlickering ? _baseEnabled[i] : _lights[i].enabled;
@@ -155,6 +165,9 @@ public class FlickerLight : MonoBehaviour
         FlickerPattern.EndState end = _pattern.End;
         bool affectEmission = _pattern.AffectEmission;
         _pattern = null;
+        Level = end == FlickerPattern.EndState.StayOff ? 0f : 1f;
+        if (!controlsLights)
+            return;
 
         switch (end)
         {
@@ -174,6 +187,10 @@ public class FlickerLight : MonoBehaviour
 
     private void ApplyLevel(float level, bool affectEmission)
     {
+        Level = level;
+        if (!controlsLights)
+            return;
+
         for (int i = 0; i < _lights.Length; i++)
         {
             _lights[i].enabled = level > 0f;

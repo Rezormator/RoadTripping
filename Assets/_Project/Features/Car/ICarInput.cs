@@ -6,6 +6,7 @@ public interface ICarInput
     float Steer { get; }
     bool HandbrakePressed { get; }
     bool EnginePressed { get; }
+    bool HeadlightsPressed { get; }
     bool ShifterHeld { get; }
     Vector2 ShifterDelta { get; }
 }

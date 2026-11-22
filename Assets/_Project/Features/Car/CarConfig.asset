@@ -26,4 +26,8 @@ MonoBehaviour:
   <SpeedometerMaxKmh>k__BackingField: 150
   <SpeedometerModelKmh>k__BackingField: 70
   <SpeedometerDegreesPerKmh>k__BackingField: 1.8
+  <BatteryLightFactor>k__BackingField: 0.35
+  <CourtesyLightIdleLevel>k__BackingField: 0.08
+  <CourtesyLightHoldTime>k__BackingField: 2
+  <CourtesyLightFadeTime>k__BackingField: 1.5
   <CenterOfMass>k__BackingField: {x: 0, y: 0.45, z: 0}

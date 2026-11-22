@@ -25,6 +25,12 @@ public class CarConfig : ScriptableObject
     [field: SerializeField] public float SpeedometerModelKmh { get; private set; } = 70f;
     [field: SerializeField] public float SpeedometerDegreesPerKmh { get; private set; } = 1.8f;
 
+    [field: Header("Lights")]
+    [field: SerializeField, Range(0f, 1f)] public float BatteryLightFactor { get; private set; } = 0.35f;
+    [field: SerializeField, Range(0f, 1f)] public float CourtesyLightIdleLevel { get; private set; } = 0.08f;
+    [field: SerializeField] public float CourtesyLightHoldTime { get; private set; } = 2f;
+    [field: SerializeField] public float CourtesyLightFadeTime { get; private set; } = 1.5f;
+
     [field: Header("Body")]
     [field: SerializeField] public Vector3 CenterOfMass { get; private set; } = new Vector3(0f, 0.45f, 0f);
 }
