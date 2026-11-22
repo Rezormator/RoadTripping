@@ -4,11 +4,17 @@ using Zenject;
 public class CarInstaller : MonoInstaller
 {
     [SerializeField] private CarConfig config;
+    [SerializeField] private GearboxConfig gearboxConfig;
+    [SerializeField] private GearShifterView gearShifterPrefab;
 
     public override void InstallBindings()
     {
         Container.BindInstance(config);
+        Container.BindInstance(gearboxConfig);
         Container.Bind<ICarInput>().To<CarInputReader>().AsSingle();
+        Container.BindInterfacesAndSelfTo<CarGearboxService>().AsSingle();
         Container.Bind<CarDrivingService>().AsSingle();
+        Container.Bind<GearShifterView>().FromComponentInNewPrefab(gearShifterPrefab)
+            .UnderTransform(context => context.Container.Resolve<UIRoot>().Hud).AsSingle().NonLazy();
     }
 }

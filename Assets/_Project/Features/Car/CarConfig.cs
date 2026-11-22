@@ -5,9 +5,6 @@ public class CarConfig : ScriptableObject
 {
     [field: Header("Engine")]
     [field: SerializeField] public float MotorTorque { get; private set; } = 600f;
-    [field: SerializeField] public float ReverseTorqueFactor { get; private set; } = 0.5f;
-    [field: SerializeField] public float MaxSpeedKmh { get; private set; } = 90f;
-    [field: SerializeField] public float MaxReverseSpeedKmh { get; private set; } = 20f;
 
     [field: Header("Brakes")]
     [field: SerializeField] public float BrakeTorque { get; private set; } = 3000f;

@@ -13,9 +13,6 @@ MonoBehaviour:
   m_Name: CarConfig
   m_EditorClassIdentifier: Assembly-CSharp::CarConfig
   <MotorTorque>k__BackingField: 600
-  <ReverseTorqueFactor>k__BackingField: 0.5
-  <MaxSpeedKmh>k__BackingField: 150
-  <MaxReverseSpeedKmh>k__BackingField: 20
   <BrakeTorque>k__BackingField: 3000
   <EngineBrakeTorque>k__BackingField: 150
   <HandbrakeTorque>k__BackingField: 5000

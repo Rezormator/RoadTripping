@@ -127,6 +127,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CarInstaller
   config: {fileID: 11400000, guid: 26f0619d920840d68026dcacb208c2ba, type: 2}
+  gearboxConfig: {fileID: 11400000, guid: 55b63f6657df2a62871a69a936060402, type: 2}
+  gearShifterPrefab: {fileID: 7100000000000004, guid: 23ac9b885d3218914d6b3490ff19a944, type: 3}
 --- !u!114 &6230000000000000001
 MonoBehaviour:
   m_ObjectHideFlags: 0
