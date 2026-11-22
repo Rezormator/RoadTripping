@@ -68,3 +68,7 @@ UserSettings/
 
 # Heightmap generator
 Heightmaps/__pycache__/
+
+# Unity crash recovery scenes
+/[Aa]ssets/_Recovery/
+/[Aa]ssets/_Recovery.meta
