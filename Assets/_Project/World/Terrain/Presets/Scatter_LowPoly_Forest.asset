@@ -1,0 +1,255 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fc826b331fddc74d8e4bc755e496296, type: 3}
+  m_Name: Scatter_LowPoly_Forest
+  m_EditorClassIdentifier: Assembly-CSharp-Editor::RoadTripping.EditorTools.TerrainScatter.TerrainScatterPreset
+  description: 'Low-poly conifer forest: trees on grass in clumps, grass tufts on
+    grass, rocks on dirt and rock slopes. Keeps clear of the road.'
+  seed: 4321
+  nearRoadOnly: 0
+  maxRoadDistance: 150
+  roadFade: 1
+  trees:
+    enabled: 1
+    items:
+    - prefab: {fileID: 3932417178986675496, guid: 88ed677dc6a130b46b776939799200f6, type: 3}
+      texture: {fileID: 0}
+      weight: 1
+    - prefab: {fileID: 3442919929928619441, guid: ff678c8bc4de19147b6036c7633f6514, type: 3}
+      texture: {fileID: 0}
+      weight: 1
+    - prefab: {fileID: 1133202621031987260, guid: 42149069e3788984c8fe93185c2fdfc0, type: 3}
+      texture: {fileID: 0}
+      weight: 1
+    - prefab: {fileID: 2006228876885964132, guid: a1885b1404aaaad4eaec8d95e63be0e5, type: 3}
+      texture: {fileID: 0}
+      weight: 1
+    - prefab: {fileID: 6829650557548563935, guid: 1999c1b4b3c4d854c86d3fca402a28cf, type: 3}
+      texture: {fileID: 0}
+      weight: 1
+    - prefab: {fileID: 8037194621959947487, guid: 0c61bc75a2f84de449c768e2a6374439, type: 3}
+      texture: {fileID: 0}
+      weight: 1
+    - prefab: {fileID: 2202387830572144136, guid: bf99f2756c4859d488ca551d9cb689be, type: 3}
+      texture: {fileID: 0}
+      weight: 1
+    - prefab: {fileID: 6694381869109861080, guid: ca09fe3425370094f97b067344ce2f1f, type: 3}
+      texture: {fileID: 0}
+      weight: 1
+    - prefab: {fileID: 9086162246745663422, guid: 7eab1438cc01e574d819f0d4450b507a, type: 3}
+      texture: {fileID: 0}
+      weight: 1
+    - prefab: {fileID: 112464047761882683, guid: 5aeaa6fd788bcac479852179ebccc259, type: 3}
+      texture: {fileID: 0}
+      weight: 1
+    - prefab: {fileID: 2713503217326453267, guid: 3b90a5a36b7a87a4cb642ff7b0719d88, type: 3}
+      texture: {fileID: 0}
+      weight: 1
+    - prefab: {fileID: 3410073419982159269, guid: 9dcd98ca86e8f864fab268ac89ce7c34, type: 3}
+      texture: {fileID: 0}
+      weight: 1
+    - prefab: {fileID: 760651014085222780, guid: 00e23b6055aa0b743a4fd6c6c07586a5, type: 3}
+      texture: {fileID: 0}
+      weight: 1
+    - prefab: {fileID: 7880598055994474188, guid: 9b5ae02b9e7c1c8409ec6e6f2640e206, type: 3}
+      texture: {fileID: 0}
+      weight: 1
+    - prefab: {fileID: 3436594725027105493, guid: 0a456ef9102a7a1468ac5b2060205e3d, type: 3}
+      texture: {fileID: 0}
+      weight: 1
+    - prefab: {fileID: 8141186878427153391, guid: 058f0352db9801c43a93f7bb2cf757fa, type: 3}
+      texture: {fileID: 0}
+      weight: 1
+    - prefab: {fileID: 7352790144480012192, guid: 799a84ce9277c17479f224b4a04afc83, type: 3}
+      texture: {fileID: 0}
+      weight: 1
+    - prefab: {fileID: 769743777168255498, guid: bbbdad91d3381ab47960d7689611edee, type: 3}
+      texture: {fileID: 0}
+      weight: 1
+    - prefab: {fileID: 2101869259111824087, guid: 185918fb100742d40a16491b51b6725a, type: 3}
+      texture: {fileID: 0}
+      weight: 1
+    - prefab: {fileID: 3042984785170116725, guid: 0e843abfdbc99774c945ab74c33287e9, type: 3}
+      texture: {fileID: 0}
+      weight: 1
+    - prefab: {fileID: 7340427066214026867, guid: 868d358602b88174ba91441d2e6f5420, type: 3}
+      texture: {fileID: 0}
+      weight: 1
+    - prefab: {fileID: 6338861497120427744, guid: e954b33ba6342da4080ef157776178e6, type: 3}
+      texture: {fileID: 0}
+      weight: 1
+    - prefab: {fileID: 4576436762667174544, guid: ec6104cf0a5dd114ebd2a98ba177e55c, type: 3}
+      texture: {fileID: 0}
+      weight: 1
+    - prefab: {fileID: 6257898853112745663, guid: f2b597af3c0b2204b98259ceba75f981, type: 3}
+      texture: {fileID: 0}
+      weight: 1
+    - prefab: {fileID: 853144682737347934, guid: a128fd76636098b488ef4913de6641d8, type: 3}
+      texture: {fileID: 0}
+      weight: 1
+    - prefab: {fileID: 6286539221157758307, guid: 9655361a042eecc46bd837046a9cfde2, type: 3}
+      texture: {fileID: 0}
+      weight: 1
+    - prefab: {fileID: 5884687829964048115, guid: ceceb78cbc1b17148b4faa66dc15c00b, type: 3}
+      texture: {fileID: 0}
+      weight: 1
+    - prefab: {fileID: 7358181629567439434, guid: 79e6d341f2f2c05469deca5928f7fe5c, type: 3}
+      texture: {fileID: 0}
+      weight: 1
+    - prefab: {fileID: 3339312208376995534, guid: 58fdda6087be6ae478e9a4ba728c73dd, type: 3}
+      texture: {fileID: 0}
+      weight: 1
+    - prefab: {fileID: 6036890817572758129, guid: 63a09f9bed237a64795bd73946144f10, type: 3}
+      texture: {fileID: 0}
+      weight: 1
+    - prefab: {fileID: 8097038259486587098, guid: bbf248bb8baf696429a0e32469ce7119, type: 3}
+      texture: {fileID: 0}
+      weight: 1
+    - prefab: {fileID: 7427072524194004488, guid: f42320c465bf8c44789412d774d9183f, type: 3}
+      texture: {fileID: 0}
+      weight: 1
+    density: 1.5
+    scale: {x: 0.8, y: 1.3}
+    allowedLayers:
+    - {fileID: 8574412962073106934, guid: 4c4b5db466d23984fa8e726337ac70e7, type: 2}
+    - {fileID: 8574412962073106934, guid: b46dbf2127625124b90ce4e7402b4ea7, type: 2}
+    - {fileID: 8574412962073106934, guid: ca29bd25f95e89c4c8fdaa0018f0f664, type: 2}
+    - {fileID: 8574412962073106934, guid: e69211ea02fbc0f4d84dec9005131e70, type: 2}
+    minLayerWeight: 0.5
+    maxSlope: 32
+    roadClearance: 6
+    clumpScale: 40
+    clumping: 0.6
+    minSpacing: 4
+    rotationRange: 360
+  grass:
+    enabled: 1
+    items:
+    - prefab: {fileID: 31345331190421341, guid: 9777f3177344da549ad14fc52f0e2dee, type: 3}
+      texture: {fileID: 0}
+      weight: 1
+    - prefab: {fileID: 1554486540183584361, guid: adf633927892a4149a6949aacd487203, type: 3}
+      texture: {fileID: 0}
+      weight: 1
+    - prefab: {fileID: 8352794719122461722, guid: 95e318922031c8846a3a4cfda5a71bf0, type: 3}
+      texture: {fileID: 0}
+      weight: 1
+    - prefab: {fileID: 6977494808618719480, guid: 14e4221384e165245ba05834e0db1f44, type: 3}
+      texture: {fileID: 0}
+      weight: 1
+    density: 3
+    scale: {x: 0.7, y: 1.3}
+    allowedLayers:
+    - {fileID: 8574412962073106934, guid: 4c4b5db466d23984fa8e726337ac70e7, type: 2}
+    - {fileID: 8574412962073106934, guid: b46dbf2127625124b90ce4e7402b4ea7, type: 2}
+    - {fileID: 8574412962073106934, guid: ca29bd25f95e89c4c8fdaa0018f0f664, type: 2}
+    minLayerWeight: 0.5
+    maxSlope: 40
+    roadClearance: 1
+    clumpScale: 15
+    clumping: 0.4
+    alignToSlope: 1
+    positionJitter: 1
+    textureMode: 0
+    dryTint: {r: 0.86, g: 0.86, b: 0.7, a: 1}
+  rocks:
+    enabled: 1
+    items:
+    - prefab: {fileID: 7108277026451790157, guid: d4fed01e116425142a655338e8c2e857, type: 3}
+      texture: {fileID: 0}
+      weight: 1
+    - prefab: {fileID: 693726600155441282, guid: e5269166800afae438b105c9cd5a48e7, type: 3}
+      texture: {fileID: 0}
+      weight: 1
+    - prefab: {fileID: 2954199525727215457, guid: d2700f9b39e5431449f9b8851c99b28e, type: 3}
+      texture: {fileID: 0}
+      weight: 1
+    - prefab: {fileID: 5783018534760583978, guid: 0dd2d6ad0a8e3724ea46957e33e167c1, type: 3}
+      texture: {fileID: 0}
+      weight: 1
+    - prefab: {fileID: 9018321634925475516, guid: 204adf9dfd1ddc946a9f156a641b3343, type: 3}
+      texture: {fileID: 0}
+      weight: 1
+    - prefab: {fileID: 2352412872325175797, guid: 8743b2bdcf1e93b4892e4290c61201a6, type: 3}
+      texture: {fileID: 0}
+      weight: 1
+    - prefab: {fileID: 3749265671692350268, guid: b3d31b6ef6a00b440b850bb4329e1abf, type: 3}
+      texture: {fileID: 0}
+      weight: 1
+    - prefab: {fileID: 5691801104035269725, guid: d80093433fdc523469fc8904f8196ab0, type: 3}
+      texture: {fileID: 0}
+      weight: 1
+    - prefab: {fileID: 8332484847841697413, guid: de4660bd78bae954d8cd48c87a6861c6, type: 3}
+      texture: {fileID: 0}
+      weight: 1
+    - prefab: {fileID: 8812505813596180049, guid: b250775c9786a084f8469668cdebd83f, type: 3}
+      texture: {fileID: 0}
+      weight: 1
+    - prefab: {fileID: 5718087320153091775, guid: 670fa05b0452f744ca86158a557283db, type: 3}
+      texture: {fileID: 0}
+      weight: 1
+    - prefab: {fileID: 7150030440905621499, guid: 29f4d6e06c938f6478d57bae95559a86, type: 3}
+      texture: {fileID: 0}
+      weight: 1
+    - prefab: {fileID: 7309767321007889762, guid: 056e5fc13e6b9cc4eac893e8d3eb6e25, type: 3}
+      texture: {fileID: 0}
+      weight: 1
+    - prefab: {fileID: 8747313794923327543, guid: 06516c24a9c6b4e4db4ac6ec02ebac50, type: 3}
+      texture: {fileID: 0}
+      weight: 1
+    - prefab: {fileID: 4338763298508995188, guid: 6013eb6ee09016c46bab399a1498ae1c, type: 3}
+      texture: {fileID: 0}
+      weight: 1
+    - prefab: {fileID: 6015774906575173205, guid: db9f9a8fde74d8946ad2f37ab67ccfaa, type: 3}
+      texture: {fileID: 0}
+      weight: 1
+    - prefab: {fileID: 7385907742217166521, guid: 014c9f3e072fa004098bd3de08a083d6, type: 3}
+      texture: {fileID: 0}
+      weight: 1
+    - prefab: {fileID: 2681608690664024920, guid: 20dfc3e1e010a16449ea0bc377058375, type: 3}
+      texture: {fileID: 0}
+      weight: 1
+    - prefab: {fileID: 3503663660470116569, guid: c553b18a5502a9c42bde312aec305e94, type: 3}
+      texture: {fileID: 0}
+      weight: 1
+    - prefab: {fileID: 3178281054306061280, guid: 99b502bc9569f764c8b656504fbda7d8, type: 3}
+      texture: {fileID: 0}
+      weight: 1
+    - prefab: {fileID: 2993402146829599818, guid: b379fe880d81cd64faa48e29edea4fc3, type: 3}
+      texture: {fileID: 0}
+      weight: 1
+    - prefab: {fileID: 1872612173019712156, guid: 3f1f778aaa9f4394e9d5f0b00eb0f63a, type: 3}
+      texture: {fileID: 0}
+      weight: 1
+    - prefab: {fileID: 7065282250185171843, guid: ee31b9d1b480aed489754b9b81e3183c, type: 3}
+      texture: {fileID: 0}
+      weight: 1
+    - prefab: {fileID: 2665549431108414103, guid: e57bb5bcf36fc484f829edbbea6cb5b7, type: 3}
+      texture: {fileID: 0}
+      weight: 1
+    density: 0.3
+    scale: {x: 0.5, y: 1.5}
+    allowedLayers:
+    - {fileID: 8574412962073106934, guid: 10eccc1d2d710c449a24606df3a91aab, type: 2}
+    - {fileID: 8574412962073106934, guid: dff828556a7881e439b6ebd888d95e1c, type: 2}
+    - {fileID: 8574412962073106934, guid: ca29bd25f95e89c4c8fdaa0018f0f664, type: 2}
+    - {fileID: 8574412962073106934, guid: b46dbf2127625124b90ce4e7402b4ea7, type: 2}
+    - {fileID: 8574412962073106934, guid: 4c4b5db466d23984fa8e726337ac70e7, type: 2}
+    minLayerWeight: 0.3
+    maxSlope: 60
+    roadClearance: 2
+    clumpScale: 20
+    clumping: 0.5
+    alignToSlope: 1
+    positionJitter: 1
+    textureMode: 0
+    dryTint: {r: 0.86, g: 0.86, b: 0.7, a: 1}
