@@ -168,27 +168,9 @@ public class CarView : MonoBehaviour, ILoopTraveler
 
     private Vector3 BottomCenterInCarSpace(Transform part)
     {
-        Bounds bounds = BoundsInCarSpace(part);
+        Bounds bounds = RendererBounds.InSpace(transform, part.GetComponentInChildren<Renderer>());
         return new Vector3(bounds.center.x, bounds.min.y, bounds.center.z);
     }
-
-    private Bounds BoundsInCarSpace(Transform part)
-    {
-        Renderer renderer = part.GetComponentInChildren<Renderer>();
-        Bounds local = renderer.localBounds;
-        Bounds result = new Bounds(ToCarSpace(renderer.transform, local.center), Vector3.zero);
-
-        for (int i = 0; i < 8; i++)
-        {
-            Vector3 corner = new Vector3((i & 1) == 0 ? -1f : 1f, (i & 2) == 0 ? -1f : 1f, (i & 4) == 0 ? -1f : 1f);
-            result.Encapsulate(ToCarSpace(renderer.transform, local.center + Vector3.Scale(local.extents, corner)));
-        }
-
-        return result;
-    }
-
-    private Vector3 ToCarSpace(Transform space, Vector3 point) =>
-        transform.InverseTransformPoint(space.TransformPoint(point));
 
     public Vector3 Position => transform.position;
 

@@ -14,6 +14,7 @@ public class CarInstaller : MonoInstaller
         Container.Bind<ICarInput>().To<CarInputReader>().AsSingle();
         Container.BindInterfacesAndSelfTo<CarGearboxService>().AsSingle();
         Container.Bind<CarEngineService>().AsSingle();
+        Container.Bind<CarLightsService>().AsSingle();
         Container.BindInterfacesTo<CarControlsHints>().AsSingle();
         Container.Bind<CarDrivingService>().AsSingle();
         Container.Bind<GearShifterView>().FromComponentInNewPrefab(gearShifterPrefab)
