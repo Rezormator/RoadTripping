@@ -9,11 +9,10 @@ public class CarView : MonoBehaviour, ILoopTraveler
     private class Wheel
     {
         public WheelCollider collider;
-        public string visualName;
+        public Transform visual;
         public bool steer;
         public bool drive;
 
-        [NonSerialized] public Transform visual;
         [NonSerialized] public Quaternion rotationOffset;
         [NonSerialized] public Vector3 pivotOffset;
     }
@@ -27,10 +26,10 @@ public class CarView : MonoBehaviour, ILoopTraveler
     }
 
     [SerializeField] private Wheel[] wheels;
-    [SerializeField] private string steeringWheelName = "SteeringWheel";
-    [SerializeField] private string speedometerNeedleName = "Needle_Speedometer";
-    [SerializeField] private string shiftKnobName = "ShiftKnob";
-    [SerializeField] private string handbrakeLeverName = "Brake";
+    [SerializeField] private Transform steeringWheel;
+    [SerializeField] private Transform speedometerNeedle;
+    [SerializeField] private Transform shiftKnob;
+    [SerializeField] private Transform handbrakeLever;
 
     private Rigidbody _body;
     private CarDrivingService _driving;
@@ -39,9 +38,7 @@ public class CarView : MonoBehaviour, ILoopTraveler
     private CarConfig _config;
     private GearboxConfig _gearboxConfig;
     private float _steerAngle;
-    private Transform _steeringWheel;
     private Quaternion _steeringWheelRest;
-    private Transform _speedometerNeedle;
     private Quaternion _speedometerNeedleRest;
     private PivotPart _shiftKnob;
     private PivotPart _handbrakeLever;
@@ -66,16 +63,14 @@ public class CarView : MonoBehaviour, ILoopTraveler
         foreach (Wheel wheel in wheels)
             BindVisual(wheel);
 
-        _steeringWheel = FindChild(transform, steeringWheelName);
-        if (_steeringWheel != null)
-            _steeringWheelRest = _steeringWheel.localRotation;
+        if (steeringWheel != null)
+            _steeringWheelRest = steeringWheel.localRotation;
 
-        _speedometerNeedle = FindChild(transform, speedometerNeedleName);
-        if (_speedometerNeedle != null)
-            _speedometerNeedleRest = _speedometerNeedle.localRotation;
+        if (speedometerNeedle != null)
+            _speedometerNeedleRest = speedometerNeedle.localRotation;
 
-        _shiftKnob = BindPivotPart(shiftKnobName, BottomCenterInCarSpace);
-        _handbrakeLever = BindPivotPart(handbrakeLeverName, part => transform.InverseTransformPoint(part.position));
+        _shiftKnob = BindPivotPart(shiftKnob, BottomCenterInCarSpace);
+        _handbrakeLever = BindPivotPart(handbrakeLever, part => transform.InverseTransformPoint(part.position));
         _handbrakeAngle = _driving.HandbrakeEngaged ? _config.HandbrakeLeverAngle : 0f;
     }
 
@@ -126,14 +121,14 @@ public class CarView : MonoBehaviour, ILoopTraveler
                                                 rotation * wheel.rotationOffset);
         }
 
-        if (_steeringWheel != null)
-            _steeringWheel.localRotation = _steeringWheelRest *
+        if (steeringWheel != null)
+            steeringWheel.localRotation = _steeringWheelRest *
                 Quaternion.AngleAxis(-_steerAngle * _config.SteeringWheelRatio, Vector3.forward);
 
-        if (_speedometerNeedle != null && _driving != null)
+        if (speedometerNeedle != null && _driving != null)
         {
             float needleAngle = (_driving.SpeedometerKmh - _config.SpeedometerModelKmh) * _config.SpeedometerDegreesPerKmh;
-            _speedometerNeedle.localRotation = _speedometerNeedleRest * Quaternion.AngleAxis(needleAngle, Vector3.forward);
+            speedometerNeedle.localRotation = _speedometerNeedleRest * Quaternion.AngleAxis(needleAngle, Vector3.forward);
         }
 
         if (_shiftKnob != null)
@@ -150,9 +145,8 @@ public class CarView : MonoBehaviour, ILoopTraveler
         }
     }
 
-    private PivotPart BindPivotPart(string partName, Func<Transform, Vector3> pivotOf)
+    private PivotPart BindPivotPart(Transform part, Func<Transform, Vector3> pivotOf)
     {
-        Transform part = FindChild(transform, partName);
         if (part == null)
             return null;
 
@@ -220,7 +214,6 @@ public class CarView : MonoBehaviour, ILoopTraveler
 
     private void BindVisual(Wheel wheel)
     {
-        wheel.visual = FindChild(transform, wheel.visualName);
         if (wheel.visual == null)
             return;
 
@@ -229,20 +222,5 @@ public class CarView : MonoBehaviour, ILoopTraveler
 
         wheel.rotationOffset = toWheelSpace * wheel.visual.rotation;
         wheel.pivotOffset = toWheelSpace * (wheel.visual.position - meshCenter);
-    }
-
-    private static Transform FindChild(Transform parent, string name)
-    {
-        foreach (Transform child in parent)
-        {
-            if (child.name.Trim() == name)
-                return child;
-
-            Transform found = FindChild(child, name);
-            if (found != null)
-                return found;
-        }
-
-        return null;
     }
 }
