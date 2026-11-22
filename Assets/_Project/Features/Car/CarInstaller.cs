@@ -13,6 +13,8 @@ public class CarInstaller : MonoInstaller
         Container.BindInstance(gearboxConfig);
         Container.Bind<ICarInput>().To<CarInputReader>().AsSingle();
         Container.BindInterfacesAndSelfTo<CarGearboxService>().AsSingle();
+        Container.Bind<CarEngineService>().AsSingle();
+        Container.BindInterfacesTo<CarControlsHints>().AsSingle();
         Container.Bind<CarDrivingService>().AsSingle();
         Container.Bind<GearShifterView>().FromComponentInNewPrefab(gearShifterPrefab)
             .UnderTransform(context => context.Container.Resolve<UIRoot>().Hud).AsSingle().NonLazy();

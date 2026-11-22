@@ -507,6 +507,7 @@ MonoBehaviour:
   hingeAxis: {x: 1, y: 0, z: 0}
   openAngle: -60
   duration: 0.8
+  usableWhileSeated: 0
 --- !u!64 &6902718345519387527
 MeshCollider:
   m_ObjectHideFlags: 0

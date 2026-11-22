@@ -10,6 +10,8 @@ public class CarConfig : ScriptableObject
     [field: SerializeField] public float BrakeTorque { get; private set; } = 3000f;
     [field: SerializeField] public float EngineBrakeTorque { get; private set; } = 150f;
     [field: SerializeField] public float HandbrakeTorque { get; private set; } = 5000f;
+    [field: SerializeField] public float HandbrakeLeverAngle { get; private set; } = 25f;
+    [field: SerializeField] public float HandbrakeLeverSpeed { get; private set; } = 250f;
     [field: SerializeField] public float ParkingBrakeTorque { get; private set; } = 5000f;
 
     [field: Header("Steering")]

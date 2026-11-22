@@ -16,6 +16,8 @@ MonoBehaviour:
   <BrakeTorque>k__BackingField: 3000
   <EngineBrakeTorque>k__BackingField: 150
   <HandbrakeTorque>k__BackingField: 5000
+  <HandbrakeLeverAngle>k__BackingField: 25
+  <HandbrakeLeverSpeed>k__BackingField: 250
   <ParkingBrakeTorque>k__BackingField: 5000
   <MaxSteerAngle>k__BackingField: 30
   <HighSpeedSteerAngle>k__BackingField: 10
