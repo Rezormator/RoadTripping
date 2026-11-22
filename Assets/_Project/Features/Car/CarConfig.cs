@@ -9,6 +9,13 @@ public class CarConfig : ScriptableObject
     [field: SerializeField] public float MaxSpeedKmh { get; private set; } = 90f;
     [field: SerializeField] public float MaxReverseSpeedKmh { get; private set; } = 20f;
 
+    [field: Header("Gearbox")]
+    [field: SerializeField] public float[] GearSpeedFractions { get; private set; } = { 0.25f, 0.45f, 0.65f, 0.85f, 1f };
+    [field: SerializeField] public float[] GearTorqueFactors { get; private set; } = { 2.2f, 1.7f, 1.3f, 1f, 0.8f };
+    [field: SerializeField, Range(0f, 1f)] public float LuggingTorqueFactor { get; private set; } = 0.3f;
+    [field: SerializeField] public float ShifterSensitivity { get; private set; } = 0.006f;
+    [field: SerializeField] public float ShiftKnobTiltAngle { get; private set; } = 12f;
+
     [field: Header("Brakes")]
     [field: SerializeField] public float BrakeTorque { get; private set; } = 3000f;
     [field: SerializeField] public float EngineBrakeTorque { get; private set; } = 150f;

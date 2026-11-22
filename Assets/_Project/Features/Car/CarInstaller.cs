@@ -9,6 +9,7 @@ public class CarInstaller : MonoInstaller
     {
         Container.BindInstance(config);
         Container.Bind<ICarInput>().To<CarInputReader>().AsSingle();
+        Container.BindInterfacesAndSelfTo<CarGearboxService>().AsSingle();
         Container.Bind<CarDrivingService>().AsSingle();
     }
 }

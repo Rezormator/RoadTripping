@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -10,10 +11,12 @@ public class PlayerInputReader : IPlayerInput
     private readonly InputAction _crouch;
     private readonly InputAction _interact;
     private readonly ICursorService _cursor;
+    private readonly List<ILookBlocker> _lookBlockers;
 
-    public PlayerInputReader(ICursorService cursor)
+    public PlayerInputReader(ICursorService cursor, List<ILookBlocker> lookBlockers)
     {
         _cursor = cursor;
+        _lookBlockers = lookBlockers;
         _move = InputSystem.actions.FindAction("Move");
         _look = InputSystem.actions.FindAction("Look");
         _jump = InputSystem.actions.FindAction("Jump");
@@ -23,9 +26,23 @@ public class PlayerInputReader : IPlayerInput
     }
 
     public Vector2 Move => _move.ReadValue<Vector2>();
-    public Vector2 Look => _cursor.IsLocked ? _look.ReadValue<Vector2>() : Vector2.zero;
+    public Vector2 Look => CanLook() ? _look.ReadValue<Vector2>() : Vector2.zero;
     public bool JumpPressed => _jump.WasPressedThisFrame();
     public bool SprintHeld => _sprint.IsPressed();
     public bool CrouchHeld => _crouch.IsPressed();
     public bool InteractPressed => _interact.WasPressedThisFrame();
+
+    private bool CanLook()
+    {
+        if (!_cursor.IsLocked)
+            return false;
+
+        foreach (ILookBlocker blocker in _lookBlockers)
+        {
+            if (blocker.BlocksLook)
+                return false;
+        }
+
+        return true;
+    }
 }

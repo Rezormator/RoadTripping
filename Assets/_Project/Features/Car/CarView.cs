@@ -21,20 +21,27 @@ public class CarView : MonoBehaviour, ILoopTraveler
     [SerializeField] private Wheel[] wheels;
     [SerializeField] private string steeringWheelName = "SteeringWheel";
     [SerializeField] private string speedometerNeedleName = "Needle_Speedometer";
+    [SerializeField] private string shiftKnobName = "ShiftKnob";
 
     private Rigidbody _body;
     private CarDrivingService _driving;
+    private CarGearboxService _gearbox;
     private CarConfig _config;
     private float _steerAngle;
     private Transform _steeringWheel;
     private Quaternion _steeringWheelRest;
     private Transform _speedometerNeedle;
     private Quaternion _speedometerNeedleRest;
+    private Transform _shiftKnob;
+    private Vector3 _shiftKnobRestPosition;
+    private Quaternion _shiftKnobRestRotation;
+    private Vector3 _shiftKnobPivot;
 
     [Inject]
-    public void Construct(CarDrivingService driving, CarConfig config)
+    public void Construct(CarDrivingService driving, CarGearboxService gearbox, CarConfig config)
     {
         _driving = driving;
+        _gearbox = gearbox;
         _config = config;
     }
 
@@ -53,6 +60,16 @@ public class CarView : MonoBehaviour, ILoopTraveler
         _speedometerNeedle = FindChild(transform, speedometerNeedleName);
         if (_speedometerNeedle != null)
             _speedometerNeedleRest = _speedometerNeedle.localRotation;
+
+        _shiftKnob = FindChild(transform, shiftKnobName);
+        if (_shiftKnob != null)
+            BindShiftKnob();
+    }
+
+    private void Update()
+    {
+        if (_gearbox != null)
+            _gearbox.Tick(_driving.IsDriven);
     }
 
     private void FixedUpdate()
@@ -101,6 +118,29 @@ public class CarView : MonoBehaviour, ILoopTraveler
             float needleAngle = (_driving.SpeedometerKmh - _config.SpeedometerModelKmh) * _config.SpeedometerDegreesPerKmh;
             _speedometerNeedle.localRotation = _speedometerNeedleRest * Quaternion.AngleAxis(needleAngle, Vector3.forward);
         }
+
+        if (_shiftKnob != null && _gearbox != null)
+            UpdateShiftKnob();
+    }
+
+    private void BindShiftKnob()
+    {
+        Bounds bounds = _shiftKnob.GetComponentInChildren<Renderer>().bounds;
+        Vector3 basePoint = new Vector3(bounds.center.x, bounds.min.y, bounds.center.z);
+
+        _shiftKnobPivot = transform.InverseTransformPoint(basePoint);
+        _shiftKnobRestPosition = transform.InverseTransformPoint(_shiftKnob.position);
+        _shiftKnobRestRotation = Quaternion.Inverse(transform.rotation) * _shiftKnob.rotation;
+    }
+
+    private void UpdateShiftKnob()
+    {
+        Vector2 knob = _gearbox.KnobPosition * _config.ShiftKnobTiltAngle;
+        Quaternion tilt = Quaternion.Euler(knob.y, 0f, -knob.x);
+        Vector3 position = _shiftKnobPivot + tilt * (_shiftKnobRestPosition - _shiftKnobPivot);
+
+        _shiftKnob.SetPositionAndRotation(transform.TransformPoint(position),
+                                          transform.rotation * tilt * _shiftKnobRestRotation);
     }
 
     public Vector3 Position => transform.position;
