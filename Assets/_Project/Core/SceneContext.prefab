@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 5135457129482443091}
   - component: {fileID: 6230000000000000001}
   - component: {fileID: 6230000000000000002}
+  - component: {fileID: 6230000000000000003}
   m_Layer: 0
   m_Name: SceneContext
   m_TagString: Untagged
@@ -58,6 +59,7 @@ MonoBehaviour:
   - {fileID: 5135457129482443091}
   - {fileID: 6230000000000000001}
   - {fileID: 6230000000000000002}
+  - {fileID: 6230000000000000003}
   _installerPrefabs: []
   _autoRun: 1
   OnPreInstall:
@@ -156,3 +158,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UIInstaller
   rootPrefab: {fileID: 1000000000000000005, guid: e32ee9ad3e94d91148decf8ca0b14a5f, type: 3}
   inputHintsPrefab: {fileID: 8500000000000004, guid: 8e36b7b9e5594ea66e69cacffcd64b6c, type: 3}
+--- !u!114 &6230000000000000003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3077769266232370837}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef67cff5661416c689002d175cb6bc05, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LightingInstaller

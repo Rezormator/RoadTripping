@@ -42,12 +42,12 @@ Light:
   m_GameObject: {fileID: 6897186407498878100}
   m_Enabled: 1
   serializedVersion: 13
-  m_Type: 0
+  m_Type: 2
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_Intensity: 500
-  m_Range: 10
-  m_SpotAngle: 90.08496
-  m_InnerSpotAngle: 40.52941
+  m_Intensity: 20
+  m_Range: 14.3
+  m_SpotAngle: 159.8006
+  m_InnerSpotAngle: 24.89404
   m_CookieSize2D: {x: 0.5, y: 0.5}
   m_Shadows:
     m_Type: 2
@@ -205,10 +205,34 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -7171607895111325692, guid: f2b568380b4bf3f4b959fbdcd0708aa0, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8137422591435903512}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f2b568380b4bf3f4b959fbdcd0708aa0, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1200000000000002}
   m_SourcePrefab: {fileID: 100100000, guid: f2b568380b4bf3f4b959fbdcd0708aa0, type: 3}
 --- !u!4 &4832526534639117472 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -7171607895111325692, guid: f2b568380b4bf3f4b959fbdcd0708aa0, type: 3}
   m_PrefabInstance: {fileID: 6875239449132846244}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &6028252869979664885 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: f2b568380b4bf3f4b959fbdcd0708aa0, type: 3}
+  m_PrefabInstance: {fileID: 6875239449132846244}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1200000000000002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6028252869979664885}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 74d6822c03e27fcbc08f3cbce49b40bb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FlickerLight
+  randomFlicker: 0
+  randomPattern: {fileID: 11400000, guid: 8d39e1fa182b3a17a6b8e320d8401921, type: 2}
+  randomInterval: 5
+  randomChance: 0.1
