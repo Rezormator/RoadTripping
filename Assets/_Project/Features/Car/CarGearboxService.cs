@@ -10,11 +10,11 @@ public class CarGearboxService : ILookBlocker
     private const float ColumnSnap = 0.15f;
 
     private readonly ICarInput _input;
-    private readonly CarConfig _config;
+    private readonly GearboxConfig _config;
     private bool _isDriven;
     private Vector2 _knob;
 
-    public CarGearboxService(ICarInput input, CarConfig config)
+    public CarGearboxService(ICarInput input, GearboxConfig config)
     {
         _input = input;
         _config = config;
@@ -24,7 +24,7 @@ public class CarGearboxService : ILookBlocker
     public Vector2 KnobPosition => _knob;
     public bool IsShifting => _isDriven && _input.ShifterHeld;
     public bool BlocksLook => IsShifting;
-    public int ForwardGearCount => _config.GearSpeedFractions.Length;
+    public int ForwardGearCount => _config.Gears.Length;
 
     public void Tick(bool isDriven)
     {

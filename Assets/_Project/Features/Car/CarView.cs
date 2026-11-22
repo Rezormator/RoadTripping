@@ -27,6 +27,7 @@ public class CarView : MonoBehaviour, ILoopTraveler
     private CarDrivingService _driving;
     private CarGearboxService _gearbox;
     private CarConfig _config;
+    private GearboxConfig _gearboxConfig;
     private float _steerAngle;
     private Transform _steeringWheel;
     private Quaternion _steeringWheelRest;
@@ -38,11 +39,12 @@ public class CarView : MonoBehaviour, ILoopTraveler
     private Vector3 _shiftKnobPivot;
 
     [Inject]
-    public void Construct(CarDrivingService driving, CarGearboxService gearbox, CarConfig config)
+    public void Construct(CarDrivingService driving, CarGearboxService gearbox, CarConfig config, GearboxConfig gearboxConfig)
     {
         _driving = driving;
         _gearbox = gearbox;
         _config = config;
+        _gearboxConfig = gearboxConfig;
     }
 
     private void Start()
@@ -135,7 +137,7 @@ public class CarView : MonoBehaviour, ILoopTraveler
 
     private void UpdateShiftKnob()
     {
-        Vector2 knob = _gearbox.KnobPosition * _config.ShiftKnobTiltAngle;
+        Vector2 knob = _gearbox.KnobPosition * _gearboxConfig.ShiftKnobTiltAngle;
         Quaternion tilt = Quaternion.Euler(knob.y, 0f, -knob.x);
         Vector3 position = _shiftKnobPivot + tilt * (_shiftKnobRestPosition - _shiftKnobPivot);
 
