@@ -8,6 +8,8 @@ public class CarSeatExit : MonoBehaviour, IFallbackInteractable
 
     private Collider _collider;
 
+    public string HintKey => seat.CanLeave ? "hint.exit" : null;
+
     private void Awake()
     {
         _collider = GetComponent<Collider>();

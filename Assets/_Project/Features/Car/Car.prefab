@@ -244,6 +244,7 @@ MonoBehaviour:
   steeringWheelName: SteeringWheel
   speedometerNeedleName: Needle_Speedometer
   shiftKnobName: ShiftKnob
+  handbrakeLeverName: Brake
 --- !u!1 &6921305049502172044
 GameObject:
   m_ObjectHideFlags: 0

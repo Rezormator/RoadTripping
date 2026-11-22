@@ -12,4 +12,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d67ed0299327b1bf2fb3dbbb472b8625, type: 3}
   m_Name: LocalizationTable
   m_EditorClassIdentifier: Assembly-CSharp::LocalizationTable
-  <Entries>k__BackingField: []
+  <Entries>k__BackingField:
+  - <Key>k__BackingField: hint.open
+    <Value>k__BackingField: "Open"
+  - <Key>k__BackingField: hint.close
+    <Value>k__BackingField: "Close"
+  - <Key>k__BackingField: hint.sit
+    <Value>k__BackingField: "Sit"
+  - <Key>k__BackingField: hint.exit
+    <Value>k__BackingField: "Exit"
+  - <Key>k__BackingField: hint.gearbox
+    <Value>k__BackingField: "Shift gear"
+  - <Key>k__BackingField: hint.handbrake.engage
+    <Value>k__BackingField: "Pull handbrake"
+  - <Key>k__BackingField: hint.handbrake.release
+    <Value>k__BackingField: "Release handbrake"
+  - <Key>k__BackingField: hint.engine.start
+    <Value>k__BackingField: "Start engine"
+  - <Key>k__BackingField: hint.engine.stop
+    <Value>k__BackingField: "Stop engine"

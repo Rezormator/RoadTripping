@@ -13,6 +13,9 @@ public class CarSeat : MonoBehaviour, IInteractable
     private CarDrivingService _driving;
     private Collider _collider;
 
+    public string HintKey => IsDoorOpen() ? "hint.sit" : null;
+    public bool CanLeave => IsDoorOpen();
+
     [Inject]
     public void Construct(IPlayerSeating seating, CarDrivingService driving)
     {

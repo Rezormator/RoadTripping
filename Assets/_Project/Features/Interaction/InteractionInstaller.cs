@@ -8,6 +8,6 @@ public class InteractionInstaller : MonoInstaller
     public override void InstallBindings()
     {
         Container.BindInstance(config);
-        Container.Bind<InteractionService>().AsSingle();
+        Container.BindInterfacesAndSelfTo<InteractionService>().AsSingle();
     }
 }

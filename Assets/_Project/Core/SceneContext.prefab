@@ -155,3 +155,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UIInstaller
   rootPrefab: {fileID: 1000000000000000005, guid: e32ee9ad3e94d91148decf8ca0b14a5f, type: 3}
+  inputHintsPrefab: {fileID: 8500000000000004, guid: 8e36b7b9e5594ea66e69cacffcd64b6c, type: 3}

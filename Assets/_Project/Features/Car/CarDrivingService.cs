@@ -8,26 +8,38 @@ public class CarDrivingService
     private readonly ICarInput _input;
     private readonly CarConfig _config;
     private readonly CarGearboxService _gearbox;
+    private readonly CarEngineService _engine;
     private readonly GearboxConfig _gearboxConfig;
     private float _steer;
 
-    public CarDrivingService(ICarInput input, CarConfig config, CarGearboxService gearbox, GearboxConfig gearboxConfig)
+    public CarDrivingService(ICarInput input, CarConfig config, CarGearboxService gearbox, CarEngineService engine, GearboxConfig gearboxConfig)
     {
         _input = input;
         _config = config;
         _gearbox = gearbox;
+        _engine = engine;
         _gearboxConfig = gearboxConfig;
     }
 
     public bool IsDriven { get; set; }
     public float SpeedKmh { get; private set; }
+    public bool HandbrakeEngaged { get; private set; } = true;
 
     public float SpeedometerKmh =>
         Mathf.Clamp(SpeedKmh, 0f, Mathf.Min(_config.SpeedometerMaxKmh, _gearboxConfig.TopSpeedKmh));
 
+    public void UpdateHandbrake()
+    {
+        if (IsDriven && _input.HandbrakePressed)
+            HandbrakeEngaged = !HandbrakeEngaged;
+    }
+
     public CarCommand Tick(float forwardSpeed, float deltaTime)
     {
         float throttle = IsDriven ? _input.Throttle : 0f;
+        if (!_engine.IsRunning)
+            throttle = Mathf.Min(throttle, 0f);
+
         float steerInput = IsDriven ? _input.Steer : 0f;
         float signedKmh = forwardSpeed * 3.6f;
         float speedKmh = Mathf.Abs(signedKmh);
@@ -66,7 +78,7 @@ public class CarDrivingService
                 brake = _config.EngineBrakeTorque;
         }
 
-        if (IsDriven && _input.HandbrakeHeld)
+        if (IsDriven && HandbrakeEngaged)
         {
             motor = 0f;
             brake = _config.HandbrakeTorque;

@@ -18,14 +18,24 @@ public class CarView : MonoBehaviour, ILoopTraveler
         [NonSerialized] public Vector3 pivotOffset;
     }
 
+    private class PivotPart
+    {
+        public Transform part;
+        public Vector3 pivot;
+        public Vector3 restPosition;
+        public Quaternion restRotation;
+    }
+
     [SerializeField] private Wheel[] wheels;
     [SerializeField] private string steeringWheelName = "SteeringWheel";
     [SerializeField] private string speedometerNeedleName = "Needle_Speedometer";
     [SerializeField] private string shiftKnobName = "ShiftKnob";
+    [SerializeField] private string handbrakeLeverName = "Brake";
 
     private Rigidbody _body;
     private CarDrivingService _driving;
     private CarGearboxService _gearbox;
+    private CarEngineService _engine;
     private CarConfig _config;
     private GearboxConfig _gearboxConfig;
     private float _steerAngle;
@@ -33,16 +43,17 @@ public class CarView : MonoBehaviour, ILoopTraveler
     private Quaternion _steeringWheelRest;
     private Transform _speedometerNeedle;
     private Quaternion _speedometerNeedleRest;
-    private Transform _shiftKnob;
-    private Vector3 _shiftKnobRestPosition;
-    private Quaternion _shiftKnobRestRotation;
-    private Vector3 _shiftKnobPivot;
+    private PivotPart _shiftKnob;
+    private PivotPart _handbrakeLever;
+    private float _handbrakeAngle;
 
     [Inject]
-    public void Construct(CarDrivingService driving, CarGearboxService gearbox, CarConfig config, GearboxConfig gearboxConfig)
+    public void Construct(CarDrivingService driving, CarGearboxService gearbox, CarEngineService engine,
+                          CarConfig config, GearboxConfig gearboxConfig)
     {
         _driving = driving;
         _gearbox = gearbox;
+        _engine = engine;
         _config = config;
         _gearboxConfig = gearboxConfig;
     }
@@ -63,15 +74,19 @@ public class CarView : MonoBehaviour, ILoopTraveler
         if (_speedometerNeedle != null)
             _speedometerNeedleRest = _speedometerNeedle.localRotation;
 
-        _shiftKnob = FindChild(transform, shiftKnobName);
-        if (_shiftKnob != null)
-            BindShiftKnob();
+        _shiftKnob = BindPivotPart(shiftKnobName, BottomCenterInCarSpace);
+        _handbrakeLever = BindPivotPart(handbrakeLeverName, part => transform.InverseTransformPoint(part.position));
+        _handbrakeAngle = _driving.HandbrakeEngaged ? _config.HandbrakeLeverAngle : 0f;
     }
 
     private void Update()
     {
-        if (_gearbox != null)
-            _gearbox.Tick(_driving.IsDriven);
+        if (_gearbox == null)
+            return;
+
+        _gearbox.Tick(_driving.IsDriven);
+        _engine.Tick(_driving.IsDriven);
+        _driving.UpdateHandbrake();
     }
 
     private void FixedUpdate()
@@ -121,29 +136,65 @@ public class CarView : MonoBehaviour, ILoopTraveler
             _speedometerNeedle.localRotation = _speedometerNeedleRest * Quaternion.AngleAxis(needleAngle, Vector3.forward);
         }
 
-        if (_shiftKnob != null && _gearbox != null)
-            UpdateShiftKnob();
+        if (_shiftKnob != null)
+        {
+            Vector2 knob = _gearbox.KnobPosition * _gearboxConfig.ShiftKnobTiltAngle;
+            ApplyPivotPart(_shiftKnob, Quaternion.Euler(knob.y, 0f, -knob.x));
+        }
+
+        if (_handbrakeLever != null)
+        {
+            float target = _driving.HandbrakeEngaged ? _config.HandbrakeLeverAngle : 0f;
+            _handbrakeAngle = Mathf.MoveTowards(_handbrakeAngle, target, _config.HandbrakeLeverSpeed * Time.deltaTime);
+            ApplyPivotPart(_handbrakeLever, Quaternion.Euler(-_handbrakeAngle, 0f, 0f));
+        }
     }
 
-    private void BindShiftKnob()
+    private PivotPart BindPivotPart(string partName, Func<Transform, Vector3> pivotOf)
     {
-        Bounds bounds = _shiftKnob.GetComponentInChildren<Renderer>().bounds;
-        Vector3 basePoint = new Vector3(bounds.center.x, bounds.min.y, bounds.center.z);
+        Transform part = FindChild(transform, partName);
+        if (part == null)
+            return null;
 
-        _shiftKnobPivot = transform.InverseTransformPoint(basePoint);
-        _shiftKnobRestPosition = transform.InverseTransformPoint(_shiftKnob.position);
-        _shiftKnobRestRotation = Quaternion.Inverse(transform.rotation) * _shiftKnob.rotation;
+        return new PivotPart
+        {
+            part = part,
+            pivot = pivotOf(part),
+            restPosition = transform.InverseTransformPoint(part.position),
+            restRotation = Quaternion.Inverse(transform.rotation) * part.rotation
+        };
     }
 
-    private void UpdateShiftKnob()
+    private void ApplyPivotPart(PivotPart pivotPart, Quaternion tilt)
     {
-        Vector2 knob = _gearbox.KnobPosition * _gearboxConfig.ShiftKnobTiltAngle;
-        Quaternion tilt = Quaternion.Euler(knob.y, 0f, -knob.x);
-        Vector3 position = _shiftKnobPivot + tilt * (_shiftKnobRestPosition - _shiftKnobPivot);
-
-        _shiftKnob.SetPositionAndRotation(transform.TransformPoint(position),
-                                          transform.rotation * tilt * _shiftKnobRestRotation);
+        Vector3 position = pivotPart.pivot + tilt * (pivotPart.restPosition - pivotPart.pivot);
+        pivotPart.part.SetPositionAndRotation(transform.TransformPoint(position),
+                                              transform.rotation * tilt * pivotPart.restRotation);
     }
+
+    private Vector3 BottomCenterInCarSpace(Transform part)
+    {
+        Bounds bounds = BoundsInCarSpace(part);
+        return new Vector3(bounds.center.x, bounds.min.y, bounds.center.z);
+    }
+
+    private Bounds BoundsInCarSpace(Transform part)
+    {
+        Renderer renderer = part.GetComponentInChildren<Renderer>();
+        Bounds local = renderer.localBounds;
+        Bounds result = new Bounds(ToCarSpace(renderer.transform, local.center), Vector3.zero);
+
+        for (int i = 0; i < 8; i++)
+        {
+            Vector3 corner = new Vector3((i & 1) == 0 ? -1f : 1f, (i & 2) == 0 ? -1f : 1f, (i & 4) == 0 ? -1f : 1f);
+            result.Encapsulate(ToCarSpace(renderer.transform, local.center + Vector3.Scale(local.extents, corner)));
+        }
+
+        return result;
+    }
+
+    private Vector3 ToCarSpace(Transform space, Vector3 point) =>
+        transform.InverseTransformPoint(space.TransformPoint(point));
 
     public Vector3 Position => transform.position;
 
