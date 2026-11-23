@@ -1479,7 +1479,10 @@ MonoBehaviour:
   access:
   - {fileID: 6807473472362339454}
   gridMaterial: {fileID: 2100000, guid: 435583fa0e6f315d34d802fd106eb1d7, type: 2}
-  lineWidth: 0.006
+  lineWidth: 0.012
+  cellGap: 0.02
+  lineColor: {r: 0.85, g: 0.95, b: 1, a: 0.8}
+  cellColor: {r: 0.85, g: 0.95, b: 1, a: 0.12}
 --- !u!1 &4700000000000000011
 GameObject:
   m_ObjectHideFlags: 0
@@ -1552,4 +1555,7 @@ MonoBehaviour:
   - {fileID: 7454710890478326048}
   - {fileID: 9216883763345239737}
   gridMaterial: {fileID: 2100000, guid: 435583fa0e6f315d34d802fd106eb1d7, type: 2}
-  lineWidth: 0.006
+  lineWidth: 0.012
+  cellGap: 0.02
+  lineColor: {r: 0.85, g: 0.95, b: 1, a: 0.8}
+  cellColor: {r: 0.85, g: 0.95, b: 1, a: 0.12}

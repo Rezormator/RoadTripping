@@ -3,14 +3,20 @@ using UnityEngine;
 [RequireComponent(typeof(BoxCollider))]
 public class StorageGrid : MonoBehaviour
 {
+    private static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
+
     [SerializeField] private Vector2Int cells = new Vector2Int(5, 3);
     [SerializeField] private float cellSize = 0.25f;
     [SerializeField] private OpenablePart[] access;
     [SerializeField] private Material gridMaterial;
-    [SerializeField] private float lineWidth = 0.006f;
+    [SerializeField] private float lineWidth = 0.012f;
+    [SerializeField] private float cellGap = 0.02f;
+    [SerializeField] private Color lineColor = new Color(0.85f, 0.95f, 1f, 0.8f);
+    [SerializeField] private Color cellColor = new Color(0.85f, 0.95f, 1f, 0.12f);
 
     private Carryable[,] _slots;
     private GameObject _lines;
+    private Collider[] _hostColliders;
 
     public bool IsAccessible
     {
@@ -23,6 +29,20 @@ public class StorageGrid : MonoBehaviour
             }
 
             return access.Length == 0;
+        }
+    }
+
+    public Collider[] HostColliders
+    {
+        get
+        {
+            if (_hostColliders == null)
+            {
+                Rigidbody host = GetComponentInParent<Rigidbody>();
+                _hostColliders = (host != null ? host.transform : transform).GetComponentsInChildren<Collider>();
+            }
+
+            return _hostColliders;
         }
     }
 
@@ -115,6 +135,10 @@ public class StorageGrid : MonoBehaviour
         for (int z = 0; z <= cells.y; z++)
             CreateLine(root.transform, new Vector3(0f, 0.005f, z * cellSize), new Vector3(cells.x * cellSize, 0.005f, z * cellSize));
 
+        for (int x = 0; x < cells.x; x++)
+        for (int z = 0; z < cells.y; z++)
+            CreateCell(root.transform, new Vector3((x + 0.5f) * cellSize, 0.004f, (z + 0.5f) * cellSize));
+
         return root;
     }
 
@@ -130,6 +154,31 @@ public class StorageGrid : MonoBehaviour
         line.sharedMaterial = gridMaterial;
         line.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
         line.receiveShadows = false;
+        Tint(line, lineColor);
+    }
+
+    private void CreateCell(Transform parent, Vector3 center)
+    {
+        GameObject cell = GameObject.CreatePrimitive(PrimitiveType.Quad);
+        cell.name = "Cell";
+        Destroy(cell.GetComponent<Collider>());
+        cell.transform.SetParent(parent, false);
+        cell.transform.localPosition = center;
+        cell.transform.localRotation = Quaternion.Euler(90f, 0f, 0f);
+        cell.transform.localScale = Vector3.one * (cellSize - cellGap);
+
+        Renderer renderer = cell.GetComponent<Renderer>();
+        renderer.sharedMaterial = gridMaterial;
+        renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+        renderer.receiveShadows = false;
+        Tint(renderer, cellColor);
+    }
+
+    private static void Tint(Renderer renderer, Color color)
+    {
+        MaterialPropertyBlock block = new MaterialPropertyBlock();
+        block.SetColor(BaseColorId, color);
+        renderer.SetPropertyBlock(block);
     }
 
     private void OnDrawGizmos()

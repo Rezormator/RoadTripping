@@ -7,9 +7,7 @@ public class CarryView : MonoBehaviour
 
     [SerializeField] private Transform viewPoint;
     [SerializeField] private float reach = 2.5f;
-    [SerializeField] private float dropDistance = 1.2f;
-    [SerializeField] private float wallGap = 0.3f;
-    [SerializeField] private float groundSearch = 3f;
+    [SerializeField] private float wallGap = 0.15f;
     [SerializeField] private LayerMask mask = ~0;
     [SerializeField] private Material previewMaterial;
     [SerializeField] private Color freeColor = new Color(0.3f, 1f, 0.4f, 0.35f);
@@ -63,10 +61,11 @@ public class CarryView : MonoBehaviour
             placement.Value.Grid.Store(_carry.Release(), placement.Value);
             ShowPlacement(null);
         }
-        else if (_carry.WantsDrop && TryFindDropPoint(out Vector3 position, out Quaternion rotation))
+        else if (_carry.WantsDrop)
         {
             _attached = null;
-            _carry.Release().Detach(position, rotation);
+            Carryable item = _carry.Release();
+            item.Drop(DropPosition(item.transform.position));
         }
     }
 
@@ -111,27 +110,12 @@ public class CarryView : MonoBehaviour
         _preview.SetPropertyBlock(_block);
     }
 
-    private bool TryFindDropPoint(out Vector3 position, out Quaternion rotation)
+    private Vector3 DropPosition(Vector3 held)
     {
-        Vector3 forward = Vector3.ProjectOnPlane(viewPoint.forward, Vector3.up).normalized;
-        rotation = Quaternion.LookRotation(forward, Vector3.up);
-        position = default;
+        Vector3 origin = viewPoint.position;
+        if (Physics.Linecast(origin, held, out RaycastHit hit, mask, QueryTriggerInteraction.Ignore))
+            return hit.point + hit.normal * wallGap;
 
-        float distance = dropDistance;
-        if (Physics.Raycast(viewPoint.position, forward, out RaycastHit wall, dropDistance + wallGap, mask, QueryTriggerInteraction.Ignore))
-            distance = wall.distance - wallGap;
-
-        if (distance <= 0f)
-            return false;
-
-        Vector3 above = viewPoint.position + forward * distance;
-        if (!Physics.Raycast(above, Vector3.down, out RaycastHit ground, groundSearch, mask, QueryTriggerInteraction.Ignore))
-            return false;
-
-        if (ground.rigidbody != null && !ground.rigidbody.isKinematic)
-            return false;
-
-        position = ground.point;
-        return true;
+        return held;
     }
 }

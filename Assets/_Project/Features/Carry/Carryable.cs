@@ -1,6 +1,7 @@
 using UnityEngine;
 using Zenject;
 
+[RequireComponent(typeof(Rigidbody))]
 public class Carryable : MonoBehaviour, IInteractable
 {
     [SerializeField] private Vector2Int size = Vector2Int.one;
@@ -12,7 +13,6 @@ public class Carryable : MonoBehaviour, IInteractable
     private Collider[] _colliders;
     private Rigidbody _body;
     private StorageGrid _storage;
-    private bool _wasKinematic;
     private bool _held;
 
     public Vector2Int Size => size;
@@ -29,8 +29,6 @@ public class Carryable : MonoBehaviour, IInteractable
     {
         _colliders = GetComponentsInChildren<Collider>();
         _body = GetComponent<Rigidbody>();
-        if (_body != null)
-            _wasKinematic = _body.isKinematic;
     }
 
     public void Interact()
@@ -42,23 +40,26 @@ public class Carryable : MonoBehaviour, IInteractable
     {
         if (_storage != null)
         {
+            IgnoreHost(_storage, false);
             _storage.Remove(this);
             _storage = null;
         }
 
         _held = true;
+        _body.isKinematic = true;
         SetColliders(false);
-        SetKinematic(true);
         transform.SetParent(hand, true);
     }
 
-    public void Detach(Vector3 position, Quaternion rotation)
+    public void Drop(Vector3 position)
     {
         _held = false;
         transform.SetParent(null, true);
-        PlaceOnSurface(position, rotation);
+        transform.position = position;
         SetColliders(true);
-        SetKinematic(_wasKinematic);
+        _body.isKinematic = false;
+        _body.linearVelocity = Vector3.zero;
+        _body.angularVelocity = Vector3.zero;
     }
 
     public void Store(StorageGrid storage, Vector3 position, Quaternion rotation)
@@ -66,32 +67,28 @@ public class Carryable : MonoBehaviour, IInteractable
         _held = false;
         _storage = storage;
         transform.SetParent(storage.transform, true);
-        PlaceOnSurface(position, rotation);
-        SetColliders(true);
-        SetKinematic(true);
-    }
-
-    private void PlaceOnSurface(Vector3 surfacePoint, Quaternion rotation)
-    {
-        transform.SetPositionAndRotation(surfacePoint, rotation);
+        transform.SetPositionAndRotation(position, rotation);
 
         float bottom = transform.position.y;
         foreach (Renderer target in GetComponentsInChildren<Renderer>())
             bottom = Mathf.Min(bottom, target.bounds.min.y);
 
-        transform.position += Vector3.up * (surfacePoint.y - bottom);
+        transform.position += Vector3.up * (position.y - bottom);
+        IgnoreHost(storage, true);
+        SetColliders(true);
+    }
+
+    private void IgnoreHost(StorageGrid storage, bool ignore)
+    {
+        foreach (Collider own in _colliders)
+        foreach (Collider host in storage.HostColliders)
+            Physics.IgnoreCollision(own, host, ignore);
     }
 
     private void SetColliders(bool enabled)
     {
         foreach (Collider target in _colliders)
             target.enabled = enabled;
-    }
-
-    private void SetKinematic(bool kinematic)
-    {
-        if (_body != null)
-            _body.isKinematic = kinematic;
     }
 
     private void LateUpdate()

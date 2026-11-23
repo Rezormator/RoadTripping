@@ -480,9 +480,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CarryView
   viewPoint: {fileID: 7077533031544751125}
   reach: 2.5
-  dropDistance: 1.2
-  wallGap: 0.3
-  groundSearch: 3
+  wallGap: 0.15
   mask:
     serializedVersion: 2
     m_Bits: 4294967295
