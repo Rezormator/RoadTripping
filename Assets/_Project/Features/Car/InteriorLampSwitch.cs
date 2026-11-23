@@ -2,14 +2,35 @@ using UnityEngine;
 
 public class InteriorLampSwitch : MonoBehaviour, IInteractable
 {
-    [SerializeField] private bool glowOn = true;
+    public enum Mode
+    {
+        Off,
+        Dim,
+        Bright
+    }
 
-    public bool GlowOn => glowOn;
+    [SerializeField] private Mode mode = Mode.Dim;
 
-    public string HintKey => glowOn ? "hint.lamp.off" : "hint.lamp.on";
+    public Mode Current => mode;
+
+    public string HintKey
+    {
+        get
+        {
+            switch (mode)
+            {
+                case Mode.Off:
+                    return "hint.lamp.on";
+                case Mode.Dim:
+                    return "hint.lamp.bright";
+                default:
+                    return "hint.lamp.off";
+            }
+        }
+    }
 
     public void Interact()
     {
-        glowOn = !glowOn;
+        mode = mode == Mode.Bright ? Mode.Off : mode + 1;
     }
 }

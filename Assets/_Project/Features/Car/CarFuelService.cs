@@ -19,7 +19,8 @@ public class CarFuelService
             return;
 
         float hours = deltaTime / 3600f;
+        float scale = _config.FuelConsumptionScale;
         float distanceKm = _driving.SpeedKmh * hours;
-        _tank.Consume(_config.IdleFuelPerHour * hours + _config.FuelPer100Km * distanceKm / 100f);
+        _tank.Consume((_config.IdleFuelPerHour * hours + _config.FuelPer100Km * distanceKm / 100f) * scale);
     }
 }

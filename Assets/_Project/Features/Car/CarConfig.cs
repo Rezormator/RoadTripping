@@ -27,9 +27,10 @@ public class CarConfig : ScriptableObject
 
     [field: Header("Fuel")]
     [field: SerializeField] public float FuelTankCapacity { get; private set; } = 45f;
-    [field: SerializeField] public float StartFuel { get; private set; } = 20f;
+    [field: SerializeField] public float StartFuel { get; private set; } = 45f;
     [field: SerializeField] public float FuelPer100Km { get; private set; } = 9f;
     [field: SerializeField] public float IdleFuelPerHour { get; private set; } = 0.8f;
+    [field: SerializeField] public float FuelConsumptionScale { get; private set; } = 30f;
     [field: SerializeField, Range(0f, 1f)] public float FuelNeedleModelLevel { get; private set; } = 0.5f;
     [field: SerializeField] public float FuelNeedleSweep { get; private set; } = 90f;
 
