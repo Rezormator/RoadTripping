@@ -45,3 +45,7 @@ MonoBehaviour:
     <Value>k__BackingField: "Flashlight on"
   - <Key>k__BackingField: hint.flashlight.off
     <Value>k__BackingField: "Flashlight off"
+  - <Key>k__BackingField: hint.pickup
+    <Value>k__BackingField: "Pick up"
+  - <Key>k__BackingField: hint.drop
+    <Value>k__BackingField: "Drop"
