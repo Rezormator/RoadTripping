@@ -120,6 +120,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InteractionInstaller
   config: {fileID: 11400000, guid: 97daed8f210c4d50b9a9f9572ab126a0, type: 2}
+  dotPrefab: {fileID: 7400000000000005, guid: 64b1dee0a7201be8544670cb4938bced, type: 3}
 --- !u!114 &5135457129482443091
 MonoBehaviour:
   m_ObjectHideFlags: 0
