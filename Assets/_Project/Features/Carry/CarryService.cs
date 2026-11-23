@@ -17,7 +17,6 @@ public class CarryService : IInputHintSource
 
     public bool CanPickUp => Held == null && !_seating.IsSeated;
     public bool CanUseHands => Held != null && !_seating.IsSeated;
-    public bool MustDrop => Held != null && _seating.IsSeated;
 
     public void PickUp(Carryable item)
     {

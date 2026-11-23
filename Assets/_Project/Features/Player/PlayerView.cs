@@ -14,6 +14,8 @@ public class PlayerView : MonoBehaviour, IPlayerSeating
     private LayerMask _obstacleMask;
     private PlayerMovementConfig _config;
 
+    public event System.Action SittingDown;
+
     public bool IsSeated => _player != null && _player.IsSeated;
 
     private void Awake()
@@ -33,6 +35,7 @@ public class PlayerView : MonoBehaviour, IPlayerSeating
 
     public void SitIn(Transform seat)
     {
+        SittingDown?.Invoke();
         _controller.enabled = false;
         transform.SetParent(seat, true);
         transform.SetPositionAndRotation(seat.position, seat.rotation);

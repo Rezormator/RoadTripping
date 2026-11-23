@@ -17,35 +17,42 @@ public class CarryView : MonoBehaviour
     private CarryService _carry;
     private Carryable _attached;
     private Vector3 _holdPosition;
-    private Transform _body;
-    private Vector3 _standPosition;
+    private IPlayerSeating _seating;
 
     [Inject]
-    public void Construct(CarryService carry)
+    public void Construct(CarryService carry, IPlayerSeating seating)
     {
         _carry = carry;
+        _seating = seating;
+        _seating.SittingDown += DropBeforeSitting;
+    }
+
+    private void OnDestroy()
+    {
+        if (_seating != null)
+            _seating.SittingDown -= DropBeforeSitting;
+    }
+
+    private void DropBeforeSitting()
+    {
+        if (_carry.Held == null)
+            return;
+
+        Carryable item = _carry.Release();
+        item.Drop(transform.root.position + Vector3.up * seatDropHeight, Vector3.zero);
+        _attached = null;
+        transform.localPosition = _holdPosition;
     }
 
     private void Awake()
     {
         _holdPosition = transform.localPosition;
-        _body = transform.root;
     }
 
     private void Update()
     {
         if (_carry == null)
             return;
-
-        if (_carry.MustDrop)
-        {
-            _attached = null;
-            _carry.Release().Drop(_standPosition + Vector3.up * seatDropHeight, Vector3.zero);
-            return;
-        }
-
-        if (_carry.CanUseHands)
-            _standPosition = _body.position;
 
         if (_carry.Held != null && _carry.Held != _attached)
         {
