@@ -6,6 +6,7 @@ public class CarryView : MonoBehaviour
     [SerializeField] private Transform viewPoint;
     [SerializeField] private float dropAhead = 0.5f;
     [SerializeField] private float wallGap = 0.15f;
+    [SerializeField] private float seatDropHeight = 0.3f;
     [SerializeField] private float tapTime = 0.2f;
     [SerializeField] private float chargeTime = 1f;
     [SerializeField] private float minThrowSpeed = 3f;
@@ -16,6 +17,8 @@ public class CarryView : MonoBehaviour
     private CarryService _carry;
     private Carryable _attached;
     private Vector3 _holdPosition;
+    private Transform _body;
+    private Vector3 _standPosition;
 
     [Inject]
     public void Construct(CarryService carry)
@@ -26,12 +29,23 @@ public class CarryView : MonoBehaviour
     private void Awake()
     {
         _holdPosition = transform.localPosition;
+        _body = transform.root;
     }
 
     private void Update()
     {
         if (_carry == null)
             return;
+
+        if (_carry.MustDrop)
+        {
+            _attached = null;
+            _carry.Release().Drop(_standPosition + Vector3.up * seatDropHeight, Vector3.zero);
+            return;
+        }
+
+        if (_carry.CanUseHands)
+            _standPosition = _body.position;
 
         if (_carry.Held != null && _carry.Held != _attached)
         {

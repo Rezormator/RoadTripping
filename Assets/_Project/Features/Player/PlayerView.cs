@@ -79,6 +79,7 @@ public class PlayerView : MonoBehaviour, IPlayerSeating
 
     private void UpdateOnFoot(float deltaTime)
     {
+        PushItems();
         DetectPush(out Vector3 pushVelocity, out Vector3 pushOut);
         if (pushVelocity != Vector3.zero)
             _player.AddPush(pushVelocity);
@@ -150,16 +151,34 @@ public class PlayerView : MonoBehaviour, IPlayerSeating
         }
     }
 
-    private void OnControllerColliderHit(ControllerColliderHit hit)
+    private void PushItems()
     {
-        Rigidbody body = hit.rigidbody;
-        if (body == null || body.isKinematic || body.mass >= _config.PushableMaxMass || hit.moveDirection.y < -0.3f)
-            return;
+        float radius = _controller.radius + _config.ItemPushReach;
+        Vector3 center = transform.position + Vector3.up * (_controller.height / 2f);
+        Vector3 bottom = transform.position + Vector3.up * radius;
+        Vector3 top = transform.position + Vector3.up * Mathf.Max(radius, _controller.height - radius);
 
-        Vector3 push = new Vector3(hit.moveDirection.x, 0f, hit.moveDirection.z).normalized;
-        float along = Vector3.Dot(body.linearVelocity, push);
-        if (along < _config.PushItemSpeed)
-            body.AddForceAtPosition(push * (_config.PushItemSpeed - along), hit.point, ForceMode.VelocityChange);
+        int count = Physics.OverlapCapsuleNonAlloc(bottom, top, radius, _overlaps, Physics.AllLayers, QueryTriggerInteraction.Ignore);
+        for (int i = 0; i < count; i++)
+        {
+            Collider other = _overlaps[i];
+            Rigidbody body = other.attachedRigidbody;
+            if (body == null || body.isKinematic || body.mass >= _config.PushableMaxMass)
+                continue;
+
+            Physics.IgnoreCollision(_controller, other, true);
+
+            Vector3 away = other.ClosestPoint(center) - center;
+            away.y = 0f;
+            if (away.sqrMagnitude < 0.0001f)
+                away = body.worldCenterOfMass - center;
+            away.y = 0f;
+            away.Normalize();
+
+            float along = Vector3.Dot(body.linearVelocity, away);
+            if (along < _config.PushItemSpeed)
+                body.AddForce(away * (_config.PushItemSpeed - along), ForceMode.VelocityChange);
+        }
     }
 
     private bool CanStand()

@@ -38,3 +38,4 @@ MonoBehaviour:
   <PushDecay>k__BackingField: 10
   <PushableMaxMass>k__BackingField: 50
   <PushItemSpeed>k__BackingField: 2
+  <ItemPushReach>k__BackingField: 0.15

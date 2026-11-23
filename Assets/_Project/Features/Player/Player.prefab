@@ -481,6 +481,7 @@ MonoBehaviour:
   viewPoint: {fileID: 7077533031544751125}
   dropAhead: 0.5
   wallGap: 0.15
+  seatDropHeight: 0.3
   tapTime: 0.2
   chargeTime: 1
   minThrowSpeed: 3
