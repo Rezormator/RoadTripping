@@ -9,6 +9,7 @@ public class BlockedPlayerInput : IPlayerInput
     public bool CrouchHeld => false;
     public bool InteractPressed => false;
     public bool FlashlightPressed => false;
-    public bool DropPressed => false;
+    public bool DropHeld => false;
+    public bool DropReleased => false;
     public bool RotatePressed => false;
 }

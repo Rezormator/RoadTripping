@@ -8,6 +8,11 @@ public class CarryView : MonoBehaviour
     [SerializeField] private Transform viewPoint;
     [SerializeField] private float reach = 2.5f;
     [SerializeField] private float wallGap = 0.15f;
+    [SerializeField] private float tapTime = 0.2f;
+    [SerializeField] private float chargeTime = 1f;
+    [SerializeField] private float minThrowSpeed = 3f;
+    [SerializeField] private float maxThrowSpeed = 12f;
+    [SerializeField] private float pullBack = 0.15f;
     [SerializeField] private LayerMask mask = ~0;
     [SerializeField] private Material previewMaterial;
     [SerializeField] private Color freeColor = new Color(0.3f, 1f, 0.4f, 0.35f);
@@ -18,6 +23,7 @@ public class CarryView : MonoBehaviour
     private StorageGrid _shownGrid;
     private Renderer _preview;
     private MaterialPropertyBlock _block;
+    private Vector3 _holdPosition;
 
     [Inject]
     public void Construct(CarryService carry)
@@ -28,6 +34,7 @@ public class CarryView : MonoBehaviour
     private void Awake()
     {
         _block = new MaterialPropertyBlock();
+        _holdPosition = transform.localPosition;
         GameObject preview = GameObject.CreatePrimitive(PrimitiveType.Cube);
         preview.name = "StoragePreview";
         Destroy(preview.GetComponent<Collider>());
@@ -49,7 +56,8 @@ public class CarryView : MonoBehaviour
         }
 
         StoragePlacement? placement = FindPlacement();
-        _carry.Tick(placement);
+        _carry.Tick(placement, Time.deltaTime);
+        transform.localPosition = _holdPosition + Vector3.back * (pullBack * Charge());
         if (placement != null)
             placement = FindPlacement();
 
@@ -61,11 +69,14 @@ public class CarryView : MonoBehaviour
             placement.Value.Grid.Store(_carry.Release(), placement.Value);
             ShowPlacement(null);
         }
-        else if (_carry.WantsDrop)
+        else if (_carry.DropReleased)
         {
             _attached = null;
+            float charge = Charge();
             Carryable item = _carry.Release();
-            item.Drop(DropPosition(item.transform.position));
+            Vector3 velocity = charge > 0f ? viewPoint.forward * Mathf.Lerp(minThrowSpeed, maxThrowSpeed, charge) : Vector3.zero;
+            item.Drop(DropPosition(item.transform.position), velocity);
+            transform.localPosition = _holdPosition;
         }
     }
 
@@ -108,6 +119,14 @@ public class CarryView : MonoBehaviour
 
         _block.SetColor(BaseColorId, value.IsFree ? freeColor : blockedColor);
         _preview.SetPropertyBlock(_block);
+    }
+
+    private float Charge()
+    {
+        if (_carry.DropHoldTime < tapTime)
+            return 0f;
+
+        return Mathf.Clamp01((_carry.DropHoldTime - tapTime) / Mathf.Max(chargeTime - tapTime, 0.01f));
     }
 
     private Vector3 DropPosition(Vector3 held)

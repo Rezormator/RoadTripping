@@ -51,14 +51,14 @@ public class Carryable : MonoBehaviour, IInteractable
         transform.SetParent(hand, true);
     }
 
-    public void Drop(Vector3 position)
+    public void Drop(Vector3 position, Vector3 velocity)
     {
         _held = false;
         transform.SetParent(null, true);
         transform.position = position;
         SetColliders(true);
         _body.isKinematic = false;
-        _body.linearVelocity = Vector3.zero;
+        _body.linearVelocity = velocity;
         _body.angularVelocity = Vector3.zero;
     }
 

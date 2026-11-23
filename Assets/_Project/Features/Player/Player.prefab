@@ -481,6 +481,11 @@ MonoBehaviour:
   viewPoint: {fileID: 7077533031544751125}
   reach: 2.5
   wallGap: 0.15
+  tapTime: 0.2
+  chargeTime: 1
+  minThrowSpeed: 3
+  maxThrowSpeed: 12
+  pullBack: 0.15
   mask:
     serializedVersion: 2
     m_Bits: 4294967295

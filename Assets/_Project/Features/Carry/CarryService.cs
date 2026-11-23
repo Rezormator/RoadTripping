@@ -14,10 +14,11 @@ public class CarryService : IInputHintSource
 
     public Carryable Held { get; private set; }
     public bool Rotated { get; private set; }
+    public float DropHoldTime { get; private set; }
+    public bool DropReleased { get; private set; }
 
     public bool CanPickUp => Held == null && !_seating.IsSeated;
     public bool CanUseHands => Held != null && !_seating.IsSeated;
-    public bool WantsDrop => CanUseHands && _placement == null && _input.DropPressed;
     public bool WantsStore => CanUseHands && _placement is { IsFree: true } && _input.InteractPressed;
 
     public void PickUp(Carryable item)
@@ -27,14 +28,29 @@ public class CarryService : IInputHintSource
 
         Held = item;
         Rotated = false;
+        DropHoldTime = 0f;
     }
 
-    public void Tick(StoragePlacement? placement)
+    public void Tick(StoragePlacement? placement, float deltaTime)
     {
         _placement = placement;
+        DropReleased = false;
 
-        if (CanUseHands && _placement != null && _input.RotatePressed)
+        if (!CanUseHands)
+        {
+            DropHoldTime = 0f;
+            return;
+        }
+
+        if (_placement != null && _input.RotatePressed)
             Rotated = !Rotated;
+
+        if (_input.DropHeld)
+            DropHoldTime += deltaTime;
+        else if (_input.DropReleased && DropHoldTime > 0f)
+            DropReleased = true;
+        else
+            DropHoldTime = 0f;
     }
 
     public Carryable Release()
@@ -42,6 +58,8 @@ public class CarryService : IInputHintSource
         Carryable released = Held;
         Held = null;
         _placement = null;
+        DropHoldTime = 0f;
+        DropReleased = false;
         return released;
     }
 
@@ -50,15 +68,14 @@ public class CarryService : IInputHintSource
         if (!CanUseHands)
             return;
 
-        if (_placement == null)
+        if (_placement != null)
         {
-            hints.Add(new InputHint("Drop", "hint.drop"));
-            return;
+            if (_placement.Value.IsFree)
+                hints.Add(new InputHint("Interact", "hint.place"));
+
+            hints.Add(new InputHint("Rotate", "hint.rotate"));
         }
 
-        if (_placement.Value.IsFree)
-            hints.Add(new InputHint("Interact", "hint.place"));
-
-        hints.Add(new InputHint("Rotate", "hint.rotate"));
+        hints.Add(new InputHint("Drop", "hint.drop"));
     }
 }
