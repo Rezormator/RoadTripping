@@ -479,6 +479,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CarryView
   viewPoint: {fileID: 7077533031544751125}
+  dropAhead: 0.5
   wallGap: 0.15
   tapTime: 0.2
   chargeTime: 1

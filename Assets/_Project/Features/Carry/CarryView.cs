@@ -4,6 +4,7 @@ using Zenject;
 public class CarryView : MonoBehaviour
 {
     [SerializeField] private Transform viewPoint;
+    [SerializeField] private float dropAhead = 0.5f;
     [SerializeField] private float wallGap = 0.15f;
     [SerializeField] private float tapTime = 0.2f;
     [SerializeField] private float chargeTime = 1f;
@@ -47,7 +48,7 @@ public class CarryView : MonoBehaviour
         float charge = Charge();
         Carryable item = _carry.Release();
         Vector3 velocity = charge > 0f ? viewPoint.forward * Mathf.Lerp(minThrowSpeed, maxThrowSpeed, charge) : Vector3.zero;
-        item.Drop(DropPosition(item.transform.position), velocity);
+        item.Drop(DropPosition(item.transform.position + FlatForward() * dropAhead), velocity);
         _attached = null;
         transform.localPosition = _holdPosition;
     }
@@ -60,11 +61,13 @@ public class CarryView : MonoBehaviour
         return Mathf.Clamp01((_carry.DropHoldTime - tapTime) / Mathf.Max(chargeTime - tapTime, 0.01f));
     }
 
-    private Vector3 DropPosition(Vector3 held)
+    private Vector3 FlatForward() => Vector3.ProjectOnPlane(viewPoint.forward, Vector3.up).normalized;
+
+    private Vector3 DropPosition(Vector3 target)
     {
-        if (Physics.Linecast(viewPoint.position, held, out RaycastHit hit, mask, QueryTriggerInteraction.Ignore))
+        if (Physics.Linecast(viewPoint.position, target, out RaycastHit hit, mask, QueryTriggerInteraction.Ignore))
             return hit.point + hit.normal * wallGap;
 
-        return held;
+        return target;
     }
 }
