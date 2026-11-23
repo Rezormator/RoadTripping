@@ -38,4 +38,6 @@ public class PlayerMovementConfig : ScriptableObject
     [field: Header("Push")]
     [field: SerializeField] public float PushMultiplier { get; private set; } = 1.3f;
     [field: SerializeField] public float PushDecay { get; private set; } = 10f;
+    [field: SerializeField] public float PushableMaxMass { get; private set; } = 50f;
+    [field: SerializeField] public float PushItemSpeed { get; private set; } = 2f;
 }

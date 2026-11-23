@@ -36,3 +36,5 @@ MonoBehaviour:
   <SeatedMaxPitch>k__BackingField: 60
   <PushMultiplier>k__BackingField: 1.3
   <PushDecay>k__BackingField: 10
+  <PushableMaxMass>k__BackingField: 50
+  <PushItemSpeed>k__BackingField: 2

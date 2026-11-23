@@ -86,6 +86,7 @@ GameObject:
   - component: {fileID: 4800000000000000002}
   - component: {fileID: 4800000000000000003}
   - component: {fileID: 4800000000000000004}
+  - component: {fileID: 4800000000000000005}
   m_Layer: 9
   m_Name: Chassis
   m_TagString: Untagged
@@ -127,8 +128,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 2.42, y: 0.26, z: 6.2}
-  m_Center: {x: -0.08, y: 0.49, z: 0.1}
+  m_Size: {x: 2.42, y: 0.46, z: 6.2}
+  m_Center: {x: -0.08, y: 0.59, z: 0.1}
 --- !u!65 &6248989612582615437
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -148,8 +149,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 2.42, y: 0.54, z: 1.65}
-  m_Center: {x: -0.08, y: 0.89, z: 2.375}
+  m_Size: {x: 2.42, y: 0.34, z: 1.65}
+  m_Center: {x: -0.08, y: 0.99, z: 2.375}
 --- !u!1 &5315361133247529831
 GameObject:
   m_ObjectHideFlags: 0
@@ -1439,7 +1440,7 @@ Transform:
   m_GameObject: {fileID: 4700000000000000001}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.703, y: 0.65, z: -2.8}
+  m_LocalPosition: {x: -0.703, y: 0.885, z: -2.92}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1478,7 +1479,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e1b81011efd02dfe103474850878d802, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StorageGrid
-  cells: {x: 5, y: 3}
+  cells: {x: 5, y: 4}
   cellSize: 0.25
   access:
   - {fileID: 6807473472362339454}
@@ -1514,7 +1515,7 @@ Transform:
   m_GameObject: {fileID: 4700000000000000011}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.703, y: 0.85, z: -1.6}
+  m_LocalPosition: {x: -0.703, y: 1.42, z: -1.85}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1582,8 +1583,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.15, y: 0.68, z: 1.1}
-  m_Center: {x: -1.215, y: 0.96, z: -2.45}
+  m_Size: {x: 0.57, y: 0.43, z: 1.14}
+  m_Center: {x: -1.005, y: 1.09, z: -2.42}
 --- !u!65 &4800000000000000002
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1603,8 +1604,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.15, y: 0.68, z: 1.1}
-  m_Center: {x: 1.055, y: 0.96, z: -2.45}
+  m_Size: {x: 0.57, y: 0.43, z: 1.14}
+  m_Center: {x: 0.845, y: 1.09, z: -2.42}
 --- !u!65 &4800000000000000003
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1624,8 +1625,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 2.42, y: 0.43, z: 0.15}
-  m_Center: {x: -0.08, y: 0.835, z: -2.925}
+  m_Size: {x: 2.42, y: 0.33, z: 0.07}
+  m_Center: {x: -0.08, y: 1.04, z: -2.965}
 --- !u!65 &4800000000000000004
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1647,3 +1648,24 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 2.18, y: 0.1, z: 3.5}
   m_Center: {x: -0.08, y: 1.85, z: -0.85}
+--- !u!65 &4800000000000000005
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3526336283157516960}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 2.42, y: 0.055, z: 1.14}
+  m_Center: {x: -0.08, y: 0.8475, z: -2.42}
