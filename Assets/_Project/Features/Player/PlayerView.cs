@@ -175,9 +175,12 @@ public class PlayerView : MonoBehaviour, IPlayerSeating
             away.y = 0f;
             away.Normalize();
 
+            Vector3 walk = _player.Velocity;
+            walk.y = 0f;
+            float target = Vector3.Dot(walk, away) * _config.ItemPushFactor;
             float along = Vector3.Dot(body.linearVelocity, away);
-            if (along < _config.PushItemSpeed)
-                body.AddForce(away * (_config.PushItemSpeed - along), ForceMode.VelocityChange);
+            if (target > along)
+                body.AddForce(away * (target - along), ForceMode.VelocityChange);
         }
     }
 
