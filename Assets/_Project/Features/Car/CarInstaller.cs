@@ -13,7 +13,9 @@ public class CarInstaller : MonoInstaller
         Container.BindInstance(gearboxConfig);
         Container.Bind<ICarInput>().To<CarInputReader>().AsSingle();
         Container.BindInterfacesAndSelfTo<CarGearboxService>().AsSingle();
+        Container.Bind<CarFuelTank>().AsSingle();
         Container.Bind<CarEngineService>().AsSingle();
+        Container.Bind<CarFuelService>().AsSingle();
         Container.Bind<CarLightsService>().AsSingle();
         Container.BindInterfacesTo<CarControlsHints>().AsSingle();
         Container.Bind<CarDrivingService>().AsSingle();
