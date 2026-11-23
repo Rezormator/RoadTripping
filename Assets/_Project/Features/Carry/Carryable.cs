@@ -7,13 +7,12 @@ public class Carryable : MonoBehaviour, IInteractable
     [SerializeField] private Vector2Int size = Vector2Int.one;
     [SerializeField] private Vector3 holdPosition;
     [SerializeField] private Vector3 holdRotation;
-    [SerializeField] private float attachSpeed = 10f;
 
     private CarryService _carry;
     private Collider[] _colliders;
     private Rigidbody _body;
     private StorageGrid _storage;
-    private bool _held;
+    private RigidbodyInterpolation _interpolation;
 
     public Vector2Int Size => size;
 
@@ -29,6 +28,7 @@ public class Carryable : MonoBehaviour, IInteractable
     {
         _colliders = GetComponentsInChildren<Collider>();
         _body = GetComponent<Rigidbody>();
+        _interpolation = _body.interpolation;
     }
 
     public void Interact()
@@ -45,18 +45,20 @@ public class Carryable : MonoBehaviour, IInteractable
             _storage = null;
         }
 
-        _held = true;
         _body.isKinematic = true;
+        _body.interpolation = RigidbodyInterpolation.None;
         SetColliders(false);
-        transform.SetParent(hand, true);
+        transform.SetParent(hand, false);
+        transform.localPosition = holdPosition;
+        transform.localRotation = Quaternion.Euler(holdRotation);
     }
 
     public void Drop(Vector3 position, Vector3 velocity)
     {
-        _held = false;
         transform.SetParent(null, true);
         transform.position = position;
         SetColliders(true);
+        _body.interpolation = _interpolation;
         _body.isKinematic = false;
         _body.linearVelocity = velocity;
         _body.angularVelocity = Vector3.zero;
@@ -64,7 +66,6 @@ public class Carryable : MonoBehaviour, IInteractable
 
     public void Store(StorageGrid storage, Vector3 position, Quaternion rotation)
     {
-        _held = false;
         _storage = storage;
         transform.SetParent(storage.transform, true);
         transform.SetPositionAndRotation(position, rotation);
@@ -89,15 +90,5 @@ public class Carryable : MonoBehaviour, IInteractable
     {
         foreach (Collider target in _colliders)
             target.enabled = enabled;
-    }
-
-    private void LateUpdate()
-    {
-        if (!_held)
-            return;
-
-        float t = 1f - Mathf.Exp(-attachSpeed * Time.deltaTime);
-        transform.localPosition = Vector3.Lerp(transform.localPosition, holdPosition, t);
-        transform.localRotation = Quaternion.Slerp(transform.localRotation, Quaternion.Euler(holdRotation), t);
     }
 }
