@@ -39,3 +39,7 @@ MonoBehaviour:
     <Value>k__BackingField: "Lamp on"
   - <Key>k__BackingField: hint.lamp.off
     <Value>k__BackingField: "Lamp off"
+  - <Key>k__BackingField: hint.flashlight.on
+    <Value>k__BackingField: "Flashlight on"
+  - <Key>k__BackingField: hint.flashlight.off
+    <Value>k__BackingField: "Flashlight off"

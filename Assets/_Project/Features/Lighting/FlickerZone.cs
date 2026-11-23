@@ -5,7 +5,7 @@ using Zenject;
 public class FlickerZone : MonoBehaviour
 {
     [SerializeField] private FlickerPattern pattern;
-    [SerializeField] private LightGroup groups = LightGroup.Street | LightGroup.Car;
+    [SerializeField] private LightGroup groups = LightGroup.Street | LightGroup.Car | LightGroup.Flashlight;
     [SerializeField] private LightTargetFilter filter = LightTargetFilter.Lit;
     [SerializeField] private float radius = 30f;
     [SerializeField] private bool synchronized = true;
