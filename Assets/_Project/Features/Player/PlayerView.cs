@@ -12,6 +12,7 @@ public class PlayerView : MonoBehaviour, IPlayerSeating
     private CharacterController _controller;
     private PlayerService _player;
     private LayerMask _obstacleMask;
+    private PlayerMovementConfig _config;
 
     public bool IsSeated => _player != null && _player.IsSeated;
 
@@ -26,6 +27,7 @@ public class PlayerView : MonoBehaviour, IPlayerSeating
     {
         _player = player;
         _obstacleMask = config.ObstacleMask;
+        _config = config;
         _player.SetYaw(transform.eulerAngles.y);
     }
 
@@ -114,7 +116,7 @@ public class PlayerView : MonoBehaviour, IPlayerSeating
         {
             Collider other = _overlaps[i];
             Rigidbody body = other.attachedRigidbody;
-            if (body == null)
+            if (body == null || body.mass < _config.PushableMaxMass)
                 continue;
 
             Vector3 away = Vector3.zero;
@@ -146,6 +148,18 @@ public class PlayerView : MonoBehaviour, IPlayerSeating
             if (overlap > 0f && overlap > Vector3.Dot(pushOut, away))
                 pushOut += away * (overlap - Vector3.Dot(pushOut, away));
         }
+    }
+
+    private void OnControllerColliderHit(ControllerColliderHit hit)
+    {
+        Rigidbody body = hit.rigidbody;
+        if (body == null || body.isKinematic || body.mass >= _config.PushableMaxMass || hit.moveDirection.y < -0.3f)
+            return;
+
+        Vector3 push = new Vector3(hit.moveDirection.x, 0f, hit.moveDirection.z).normalized;
+        float along = Vector3.Dot(body.linearVelocity, push);
+        if (along < _config.PushItemSpeed)
+            body.AddForceAtPosition(push * (_config.PushItemSpeed - along), hit.point, ForceMode.VelocityChange);
     }
 
     private bool CanStand()
