@@ -26,6 +26,13 @@ MonoBehaviour:
   <SpeedometerMaxKmh>k__BackingField: 150
   <SpeedometerModelKmh>k__BackingField: 70
   <SpeedometerDegreesPerKmh>k__BackingField: 1.8
+  <FuelTankCapacity>k__BackingField: 45
+  <StartFuel>k__BackingField: 45
+  <FuelPer100Km>k__BackingField: 9
+  <IdleFuelPerHour>k__BackingField: 0.8
+  <FuelConsumptionScale>k__BackingField: 30
+  <FuelNeedleModelLevel>k__BackingField: 0.5
+  <FuelNeedleSweep>k__BackingField: 90
   <BatteryLightFactor>k__BackingField: 0.35
   <CourtesyLightIdleLevel>k__BackingField: 0.08
   <CourtesyLightHoldTime>k__BackingField: 2

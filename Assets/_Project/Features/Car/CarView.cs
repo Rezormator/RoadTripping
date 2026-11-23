@@ -28,6 +28,7 @@ public class CarView : MonoBehaviour, ILoopTraveler
     [SerializeField] private Wheel[] wheels;
     [SerializeField] private Transform steeringWheel;
     [SerializeField] private Transform speedometerNeedle;
+    [SerializeField] private Transform fuelNeedle;
     [SerializeField] private Transform shiftKnob;
     [SerializeField] private Transform handbrakeLever;
 
@@ -35,22 +36,27 @@ public class CarView : MonoBehaviour, ILoopTraveler
     private CarDrivingService _driving;
     private CarGearboxService _gearbox;
     private CarEngineService _engine;
+    private CarFuelService _fuel;
+    private CarFuelTank _fuelTank;
     private CarConfig _config;
     private GearboxConfig _gearboxConfig;
     private float _steerAngle;
     private Quaternion _steeringWheelRest;
     private Quaternion _speedometerNeedleRest;
+    private Quaternion _fuelNeedleRest;
     private PivotPart _shiftKnob;
     private PivotPart _handbrakeLever;
     private float _handbrakeAngle;
 
     [Inject]
     public void Construct(CarDrivingService driving, CarGearboxService gearbox, CarEngineService engine,
-                          CarConfig config, GearboxConfig gearboxConfig)
+                          CarFuelService fuel, CarFuelTank fuelTank, CarConfig config, GearboxConfig gearboxConfig)
     {
         _driving = driving;
         _gearbox = gearbox;
         _engine = engine;
+        _fuel = fuel;
+        _fuelTank = fuelTank;
         _config = config;
         _gearboxConfig = gearboxConfig;
     }
@@ -69,6 +75,9 @@ public class CarView : MonoBehaviour, ILoopTraveler
         if (speedometerNeedle != null)
             _speedometerNeedleRest = speedometerNeedle.localRotation;
 
+        if (fuelNeedle != null)
+            _fuelNeedleRest = fuelNeedle.localRotation;
+
         _shiftKnob = BindPivotPart(shiftKnob, BottomCenterInCarSpace);
         _handbrakeLever = BindPivotPart(handbrakeLever, part => transform.InverseTransformPoint(part.position));
         _handbrakeAngle = _driving.HandbrakeEngaged ? _config.HandbrakeLeverAngle : 0f;
@@ -81,6 +90,7 @@ public class CarView : MonoBehaviour, ILoopTraveler
 
         _gearbox.Tick(_driving.IsDriven);
         _engine.Tick(_driving.IsDriven);
+        _fuel.Tick(Time.deltaTime);
         _driving.UpdateHandbrake();
     }
 
@@ -129,6 +139,12 @@ public class CarView : MonoBehaviour, ILoopTraveler
         {
             float needleAngle = (_driving.SpeedometerKmh - _config.SpeedometerModelKmh) * _config.SpeedometerDegreesPerKmh;
             speedometerNeedle.localRotation = _speedometerNeedleRest * Quaternion.AngleAxis(needleAngle, Vector3.forward);
+        }
+
+        if (fuelNeedle != null && _fuelTank != null)
+        {
+            float fuelAngle = (_fuelTank.Level - _config.FuelNeedleModelLevel) * _config.FuelNeedleSweep;
+            fuelNeedle.localRotation = _fuelNeedleRest * Quaternion.AngleAxis(fuelAngle, Vector3.forward);
         }
 
         if (_shiftKnob != null)

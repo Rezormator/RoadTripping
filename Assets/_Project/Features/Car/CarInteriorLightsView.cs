@@ -50,8 +50,8 @@ public class CarInteriorLightsView : MonoBehaviour
 
         float flickerLevel = flicker != null ? flicker.Level : 1f;
 
-        _dome.Update(AnyOpen(doors), IsGlowOn(domeSwitch), flickerLevel, _config);
-        _trunk.Update(trunk != null && trunk.IsOpen, IsGlowOn(trunkSwitch), flickerLevel, _config);
+        _dome.Update(AnyOpen(doors), IdleLevel(domeSwitch), flickerLevel, _config);
+        _trunk.Update(trunk != null && trunk.IsOpen, IdleLevel(trunkSwitch), flickerLevel, _config);
 
         ApplyEmission(gauges, _gaugeEmission * flickerLevel);
         ApplyEmission(needles, _needleEmission * flickerLevel);
@@ -78,7 +78,21 @@ public class CarInteriorLightsView : MonoBehaviour
         }
     }
 
-    private static bool IsGlowOn(InteriorLampSwitch lampSwitch) => lampSwitch != null && lampSwitch.GlowOn;
+    private float IdleLevel(InteriorLampSwitch lampSwitch)
+    {
+        if (lampSwitch == null)
+            return 0f;
+
+        switch (lampSwitch.Current)
+        {
+            case InteriorLampSwitch.Mode.Dim:
+                return _config.CourtesyLightIdleLevel;
+            case InteriorLampSwitch.Mode.Bright:
+                return 1f;
+            default:
+                return 0f;
+        }
+    }
 
     private static bool AnyOpen(OpenablePart[] parts)
     {
@@ -113,7 +127,7 @@ public class CarInteriorLightsView : MonoBehaviour
             _emission = lensMaterial.GetColor(EmissionColorId);
         }
 
-        public void Update(bool open, bool glowOn, float flickerLevel, CarConfig config)
+        public void Update(bool open, float idleLevel, float flickerLevel, CarConfig config)
         {
             if (open)
             {
@@ -126,7 +140,7 @@ public class CarInteriorLightsView : MonoBehaviour
             }
             else
             {
-                _level = Mathf.MoveTowards(_level, glowOn ? config.CourtesyLightIdleLevel : 0f, Time.deltaTime / Mathf.Max(config.CourtesyLightFadeTime, 0.01f));
+                _level = Mathf.MoveTowards(_level, idleLevel, Time.deltaTime / Mathf.Max(config.CourtesyLightFadeTime, 0.01f));
             }
 
             float level = _level * flickerLevel;

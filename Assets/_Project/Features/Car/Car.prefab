@@ -253,6 +253,7 @@ MonoBehaviour:
     drive: 1
   steeringWheel: {fileID: 8206748279779657323}
   speedometerNeedle: {fileID: 7676125634670787344}
+  fuelNeedle: {fileID: 4323360014066890383}
   shiftKnob: {fileID: 1013981450311358801}
   handbrakeLever: {fileID: 7572281118717137789}
 --- !u!1 &6921305049502172044
@@ -1398,5 +1399,10 @@ MonoBehaviour:
 --- !u!114 &5476427395277196502 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4200000000000000003, guid: b0fe80b163ca7bb4abc7173a48701ff8, type: 3}
+  m_PrefabInstance: {fileID: 8523422986237316309}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &4323360014066890383 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5599910623363643994, guid: b0fe80b163ca7bb4abc7173a48701ff8, type: 3}
   m_PrefabInstance: {fileID: 8523422986237316309}
   m_PrefabAsset: {fileID: 0}

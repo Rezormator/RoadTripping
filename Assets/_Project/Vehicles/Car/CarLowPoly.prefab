@@ -965,7 +965,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b56ad87936528a7adf8329f97446b70, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InteriorLampSwitch
-  glowOn: 1
+  mode: 1
 --- !u!65 &4200000000000000002
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1004,7 +1004,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b56ad87936528a7adf8329f97446b70, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InteriorLampSwitch
-  glowOn: 0
+  mode: 0
 --- !u!65 &4200000000000000004
 BoxCollider:
   m_ObjectHideFlags: 0
