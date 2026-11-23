@@ -1486,7 +1486,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlickerZone
   pattern: {fileID: 11400000, guid: 8d39e1fa182b3a17a6b8e320d8401921, type: 2}
-  groups: 3
+  groups: 7
   filter: 0
   radius: 10000
   synchronized: 1

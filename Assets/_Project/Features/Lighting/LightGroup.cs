@@ -4,5 +4,6 @@ using System;
 public enum LightGroup
 {
     Street = 1 << 0,
-    Car = 1 << 1
+    Car = 1 << 1,
+    Flashlight = 1 << 2
 }
