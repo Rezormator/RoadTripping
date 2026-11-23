@@ -49,7 +49,3 @@ MonoBehaviour:
     <Value>k__BackingField: "Pick up"
   - <Key>k__BackingField: hint.drop
     <Value>k__BackingField: "Drop / Throw"
-  - <Key>k__BackingField: hint.place
-    <Value>k__BackingField: "Place"
-  - <Key>k__BackingField: hint.rotate
-    <Value>k__BackingField: "Rotate"

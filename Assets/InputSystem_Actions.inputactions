@@ -139,15 +139,6 @@
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
-                },
-                {
-                    "name": "Rotate",
-                    "type": "Button",
-                    "id": "a4b5c6d7-e8f9-4a0b-9c1d-2e3f4a5b6c7d",
-                    "expectedControlType": "Button",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false
                 }
             ],
             "bindings": [
@@ -478,17 +469,6 @@
                     "processors": "",
                     "groups": "Keyboard&Mouse",
                     "action": "Drop",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "b5c6d7e8-f9a0-4b1c-8d2e-3f4a5b6c7d8e",
-                    "path": "<Keyboard>/r",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "Keyboard&Mouse",
-                    "action": "Rotate",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
