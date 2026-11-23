@@ -1730,6 +1730,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 952721b0137f8c3282be21e09ddb1efa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Carryable
+  size: {x: 2, y: 1}
   holdPosition: {x: 0, y: 0, z: 0}
   holdRotation: {x: 0, y: 0, z: 0}
   attachSpeed: 10

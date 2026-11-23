@@ -12,6 +12,7 @@ public class PlayerInputReader : IPlayerInput
     private readonly InputAction _interact;
     private readonly InputAction _flashlight;
     private readonly InputAction _drop;
+    private readonly InputAction _rotate;
     private readonly ICursorService _cursor;
     private readonly List<ILookBlocker> _lookBlockers;
 
@@ -27,6 +28,7 @@ public class PlayerInputReader : IPlayerInput
         _interact = InputSystem.actions.FindAction("Interact");
         _flashlight = InputSystem.actions.FindAction("Flashlight");
         _drop = InputSystem.actions.FindAction("Drop");
+        _rotate = InputSystem.actions.FindAction("Rotate");
     }
 
     public Vector2 Move => _move.ReadValue<Vector2>();
@@ -37,6 +39,7 @@ public class PlayerInputReader : IPlayerInput
     public bool InteractPressed => _interact.WasPressedThisFrame();
     public bool FlashlightPressed => _flashlight.WasPressedThisFrame();
     public bool DropPressed => _drop.WasPressedThisFrame();
+    public bool RotatePressed => _rotate.WasPressedThisFrame();
 
     private bool CanLook()
     {

@@ -10,4 +10,5 @@ public interface IPlayerInput
     bool InteractPressed { get; }
     bool FlashlightPressed { get; }
     bool DropPressed { get; }
+    bool RotatePressed { get; }
 }
