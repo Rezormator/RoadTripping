@@ -60,6 +60,15 @@ namespace RoadTripping.EditorTools.TerrainPainting
         [Tooltip("How many colour blotches fit across one tile")]
         [Min(1)] public int noiseCells = 3;
 
+        [Header("Normal maps")]
+        public bool useNormals = true;
+        [Tooltip("Strength of the generated bump normal maps")]
+        [Range(0f, 3f)] public float normalStrength = 1f;
+        [Tooltip("Generated normal map size in pixels")]
+        public int normalSize = 256;
+        [Tooltip("How many bumps fit across one tile")]
+        [Min(1)] public int normalCells = 6;
+
         [Header("Layers")]
         public LayerLook grassMain = new LayerLook();
         public LayerLook grassLight = new LayerLook();
