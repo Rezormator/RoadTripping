@@ -32,6 +32,22 @@ namespace RoadTripping.EditorTools.WorldGen
         [MenuItem("Tools/RoadTripping/World/Build Sector 1")]
         private static void BuildSector1() => Build(new Sector01Plan());
 
+        [MenuItem("Tools/RoadTripping/World/Build Sector 1 From Heightmaps")]
+        private static void BuildSector1FromHeightmaps() => Build(new HeightmapSectorPlan(1));
+
+        private const string TriggerPath = "Temp/RoadTripping_BuildSector.txt";
+
+        [InitializeOnLoadMethod]
+        private static void RunPendingBuild()
+        {
+            if (!File.Exists(TriggerPath))
+                return;
+            string text = File.ReadAllText(TriggerPath).Trim();
+            File.Delete(TriggerPath);
+            if (int.TryParse(text, out int sector))
+                EditorApplication.delayCall += () => Build(new HeightmapSectorPlan(sector));
+        }
+
         private static void Build(ISectorPlan plan)
         {
             RestoreLegacyTerrainMap();
