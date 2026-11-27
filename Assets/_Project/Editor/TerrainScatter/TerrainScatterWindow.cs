@@ -26,7 +26,7 @@ namespace RoadTripping.EditorTools.TerrainScatter
         private readonly HashSet<TerrainData> strokeUndo = new HashSet<TerrainData>();
         private int strokeUndoGroup;
 
-        [MenuItem("Tools/RoadTripping/Terrain Auto Scatter")]
+        [MenuItem("Tools/Terrain Auto Scatter")]
         private static void Open()
         {
             GetWindow<TerrainScatterWindow>("Terrain Auto Scatter");

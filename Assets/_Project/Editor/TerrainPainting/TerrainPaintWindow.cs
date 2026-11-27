@@ -15,7 +15,7 @@ namespace RoadTripping.EditorTools.TerrainPainting
         private List<TerrainPaintPreset> presets = new List<TerrainPaintPreset>();
         private Vector2 scroll;
 
-        [MenuItem("Tools/RoadTripping/Terrain Auto Paint")]
+        [MenuItem("Tools/Terrain Auto Paint")]
         private static void Open()
         {
             GetWindow<TerrainPaintWindow>("Terrain Auto Paint");
