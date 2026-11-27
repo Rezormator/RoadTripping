@@ -27,14 +27,8 @@ namespace RoadTripping.EditorTools.TerrainPainting
             foreach (PaintLayer layer in layers)
             {
                 Texture2D tex = BuildTexture(preset, preset.GetLook(layer), preset.seed + (int)layer * 101);
-                WriteIfChanged(TexturePath(folder, layer), tex.EncodeToPNG());
+                File.WriteAllBytes(TexturePath(folder, layer), tex.EncodeToPNG());
                 Object.DestroyImmediate(tex);
-                if (preset.useNormals)
-                {
-                    Texture2D normal = BuildNormal(preset, preset.seed + (int)layer * 101 + 53);
-                    WriteIfChanged(NormalPath(folder, layer), normal.EncodeToPNG());
-                    Object.DestroyImmediate(normal);
-                }
             }
             AssetDatabase.Refresh();
 
@@ -44,12 +38,6 @@ namespace RoadTripping.EditorTools.TerrainPainting
                 string texPath = TexturePath(folder, layer);
                 ConfigureImporter(texPath, preset);
                 var texture = AssetDatabase.LoadAssetAtPath<Texture2D>(texPath);
-                Texture2D normalMap = null;
-                if (preset.useNormals)
-                {
-                    ConfigureNormalImporter(NormalPath(folder, layer), preset);
-                    normalMap = AssetDatabase.LoadAssetAtPath<Texture2D>(NormalPath(folder, layer));
-                }
                 LayerLook look = preset.GetLook(layer);
 
                 string layerPath = folder + "/TL_" + layer + ".terrainlayer";
@@ -59,8 +47,7 @@ namespace RoadTripping.EditorTools.TerrainPainting
                     terrainLayer = new TerrainLayer();
 
                 terrainLayer.diffuseTexture = texture;
-                terrainLayer.normalMapTexture = normalMap;
-                terrainLayer.normalScale = preset.normalStrength;
+                terrainLayer.normalMapTexture = null;
                 terrainLayer.tileSize = new Vector2(look.tileSize, look.tileSize);
                 terrainLayer.tileOffset = Vector2.zero;
                 terrainLayer.smoothness = 0f;
@@ -79,62 +66,6 @@ namespace RoadTripping.EditorTools.TerrainPainting
         }
 
         private static string TexturePath(string folder, PaintLayer layer) => folder + "/T_" + layer + ".png";
-
-        private static string NormalPath(string folder, PaintLayer layer) => folder + "/T_" + layer + "_N.png";
-
-        private static void WriteIfChanged(string path, byte[] bytes)
-        {
-            if (File.Exists(path) && System.Linq.Enumerable.SequenceEqual(File.ReadAllBytes(path), bytes))
-                return;
-            File.WriteAllBytes(path, bytes);
-        }
-
-        private static void ConfigureNormalImporter(string path, TerrainPaintPreset preset)
-        {
-            var importer = AssetImporter.GetAtPath(path) as TextureImporter;
-            if (importer == null)
-                return;
-
-            importer.textureType = TextureImporterType.NormalMap;
-            importer.wrapMode = TextureWrapMode.Repeat;
-            importer.mipmapEnabled = true;
-            importer.filterMode = FilterMode.Bilinear;
-            importer.textureCompression = TextureImporterCompression.Compressed;
-            importer.maxTextureSize = Mathf.Max(32, Mathf.NextPowerOfTwo(preset.normalSize));
-            importer.isReadable = false;
-            importer.SaveAndReimport();
-        }
-
-        private static Texture2D BuildNormal(TerrainPaintPreset preset, int seed)
-        {
-            int size = Mathf.Clamp(Mathf.NextPowerOfTwo(preset.normalSize), 32, 1024);
-            int cells = Mathf.Max(1, preset.normalCells);
-            var h = new float[size, size];
-            for (int y = 0; y < size; y++)
-            for (int x = 0; x < size; x++)
-            {
-                float fx = (float)x / size * cells, fy = (float)y / size * cells;
-                h[y, x] = 0.55f * PaintNoise.Tiled(fx, fy, cells, seed)
-                          + 0.3f * PaintNoise.Tiled(fx * 2f, fy * 2f, cells * 2, seed + 11)
-                          + 0.15f * PaintNoise.Tiled(fx * 4f, fy * 4f, cells * 4, seed + 23);
-            }
-
-            float k = size / (float)cells * 0.5f;
-            var pixels = new Color32[size * size];
-            for (int y = 0; y < size; y++)
-            for (int x = 0; x < size; x++)
-            {
-                float dx = (h[y, (x + 1) % size] - h[y, (x - 1 + size) % size]) * k;
-                float dy = (h[(y + 1) % size, x] - h[(y - 1 + size) % size, x]) * k;
-                Vector3 n = new Vector3(-dx, -dy, 1f).normalized;
-                pixels[y * size + x] = new Color(n.x * 0.5f + 0.5f, n.y * 0.5f + 0.5f, n.z * 0.5f + 0.5f, 1f);
-            }
-
-            var tex = new Texture2D(size, size, TextureFormat.RGBA32, false, true);
-            tex.SetPixels32(pixels);
-            tex.Apply();
-            return tex;
-        }
 
         private static void ConfigureImporter(string path, TerrainPaintPreset preset)
         {

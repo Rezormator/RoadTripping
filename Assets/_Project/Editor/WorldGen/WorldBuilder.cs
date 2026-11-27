@@ -1,6 +1,5 @@
 using System.IO;
 using System.Linq;
-using RoadTripping.EditorTools.TerrainPainting;
 using Unity.Mathematics;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -17,7 +16,6 @@ namespace RoadTripping.EditorTools.WorldGen
         private const string DataFolder = "Assets/_Project/World/Generated";
         private const string RoadMaterialPath = "Assets/_Project/Environment/Road/MAT_Road_Main.mat";
         private const string LegacyBackupFolder = "Assets/_Project/World/Terrain/Backups/Sector01";
-        private const string PaintPresetPath = "Assets/_Project/World/Terrain/Presets/LowPoly_Dusk.asset";
 
         private const float TileSize = 200f;
         private const int Resolution = 65;
@@ -66,7 +64,6 @@ namespace RoadTripping.EditorTools.WorldGen
             sector.SetParent(world.transform, false);
             BuildTerrain(plan, sector);
             BuildRoad(plan, sector);
-            PaintTerrain();
 
             Terrain.SetConnectivityDirty();
             Scene scene = world.scene;
@@ -185,13 +182,6 @@ namespace RoadTripping.EditorTools.WorldGen
             so.FindProperty("m_UpdateColliders").boolValue = true;
             so.ApplyModifiedPropertiesWithoutUndo();
             extrude.Rebuild();
-        }
-
-        private static void PaintTerrain()
-        {
-            var preset = AssetDatabase.LoadAssetAtPath<TerrainPaintPreset>(PaintPresetPath);
-            if (preset != null)
-                TerrainAutoPainter.Apply(preset, new TerrainAutoPainter.Options { backup = false });
         }
 
         private static void RestoreLegacyTerrainMap()
