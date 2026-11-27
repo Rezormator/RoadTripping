@@ -27,7 +27,7 @@ namespace RoadTripping.EditorTools.TerrainPainting
             foreach (PaintLayer layer in layers)
             {
                 Texture2D tex = BuildTexture(preset, preset.GetLook(layer), preset.seed + (int)layer * 101);
-                File.WriteAllBytes(TexturePath(folder, layer), tex.EncodeToPNG());
+                WriteIfChanged(TexturePath(folder, layer), tex.EncodeToPNG());
                 Object.DestroyImmediate(tex);
             }
             AssetDatabase.Refresh();
@@ -40,7 +40,7 @@ namespace RoadTripping.EditorTools.TerrainPainting
                 var texture = AssetDatabase.LoadAssetAtPath<Texture2D>(texPath);
                 LayerLook look = preset.GetLook(layer);
 
-                string layerPath = folder + "/TL_" + layer + ".terrainlayer";
+                string layerPath = LayerPath(folder, layer);
                 var terrainLayer = AssetDatabase.LoadAssetAtPath<TerrainLayer>(layerPath);
                 bool isNew = terrainLayer == null;
                 if (isNew)
@@ -63,6 +63,36 @@ namespace RoadTripping.EditorTools.TerrainPainting
 
             AssetDatabase.SaveAssets();
             return result;
+        }
+
+        public static readonly PaintLayer[] AllLayers = (PaintLayer[])System.Enum.GetValues(typeof(PaintLayer));
+
+        public static Dictionary<PaintLayer, TerrainLayer> GetOrGenerate(TerrainPaintPreset preset, IList<PaintLayer> layers)
+        {
+            string folder = RootFolder + "/" + preset.name;
+            var result = new Dictionary<PaintLayer, TerrainLayer>();
+            foreach (PaintLayer layer in layers)
+            {
+                var terrainLayer = AssetDatabase.LoadAssetAtPath<TerrainLayer>(LayerPath(folder, layer));
+                if (terrainLayer == null)
+                    return Generate(preset, layers);
+                result[layer] = terrainLayer;
+            }
+            return result;
+        }
+
+        public static Texture2D Preview(TerrainPaintPreset preset, PaintLayer layer)
+        {
+            return AssetDatabase.LoadAssetAtPath<Texture2D>(TexturePath(RootFolder + "/" + preset.name, layer));
+        }
+
+        private static string LayerPath(string folder, PaintLayer layer) => folder + "/TL_" + layer + ".terrainlayer";
+
+        private static void WriteIfChanged(string path, byte[] bytes)
+        {
+            if (File.Exists(path) && System.Linq.Enumerable.SequenceEqual(File.ReadAllBytes(path), bytes))
+                return;
+            File.WriteAllBytes(path, bytes);
         }
 
         private static string TexturePath(string folder, PaintLayer layer) => folder + "/T_" + layer + ".png";

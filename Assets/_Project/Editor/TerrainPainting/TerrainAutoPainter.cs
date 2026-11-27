@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using System.Diagnostics;
-using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 using UnityEditor;
@@ -12,27 +11,15 @@ namespace RoadTripping.EditorTools.TerrainPainting
     // Paints terrain splatmaps from rules: road shoulder, slopes, height tint, noise patches, needles under trees.
     public static class TerrainAutoPainter
     {
-        public const string BackupFolder = "Assets/_Project/World/Terrain/Backups";
         private const float FallbackRoadHalfWidth = 4f;
         private const float RoadSampleStep = 2f;
         private const float MaxRoadHalfWidth = 20f;
 
-        // One backup per editor session is enough; reapplying presets should not pile up copies.
-        private static bool backedUpThisSession;
-
-        public class Options
+        public static void Apply(TerrainPaintPreset preset, List<Terrain> terrains, bool regenerateTextures)
         {
-            public bool selectedOnly;
-            public bool backup = true;
-        }
-
-        public static void Apply(TerrainPaintPreset preset, Options options)
-        {
-            List<Terrain> terrains = CollectTerrains(options.selectedOnly);
             if (terrains.Count == 0)
             {
-                EditorUtility.DisplayDialog("Terrain Auto Paint",
-                    options.selectedOnly ? "Select one or more terrains first." : "No active terrains in the open scenes.", "OK");
+                Debug.LogWarning("[TerrainPaint] No terrains in the target.");
                 return;
             }
 
@@ -49,14 +36,10 @@ namespace RoadTripping.EditorTools.TerrainPainting
                 List<PaintLayer> order = ActiveLayers(preset, road.SegmentCount > 0, trees != null && trees.Count > 0);
 
                 EditorUtility.DisplayProgressBar("Terrain Auto Paint", "Generating textures and layers", 0.05f);
-                Dictionary<PaintLayer, TerrainLayer> assets = TerrainLayerGenerator.Generate(preset, order);
+                Dictionary<PaintLayer, TerrainLayer> assets = regenerateTextures
+                    ? TerrainLayerGenerator.Generate(preset, order)
+                    : TerrainLayerGenerator.GetOrGenerate(preset, order);
                 TerrainLayer[] layerArray = order.Select(l => assets[l]).ToArray();
-
-                if (options.backup && !backedUpThisSession)
-                {
-                    BackupTerrainData(terrains);
-                    backedUpThisSession = true;
-                }
 
                 GetHeightRange(terrains, out float minH, out float maxH);
 
@@ -79,12 +62,84 @@ namespace RoadTripping.EditorTools.TerrainPainting
             }
         }
 
-        private static List<Terrain> CollectTerrains(bool selectedOnly)
+        public static void Fill(List<Terrain> terrains, TerrainLayer layer)
         {
-            IEnumerable<Terrain> source = selectedOnly
-                ? Selection.gameObjects.Select(g => g.GetComponent<Terrain>())
-                : Object.FindObjectsByType<Terrain>(FindObjectsInactive.Exclude);
-            return source.Where(t => t != null && t.terrainData != null).Distinct().ToList();
+            foreach (Terrain terrain in terrains)
+            {
+                TerrainData data = terrain.terrainData;
+                RegisterUndo(data, "Terrain Fill");
+                var layers = data.terrainLayers.ToList();
+                int index = layers.IndexOf(layer);
+                if (index < 0)
+                {
+                    layers.Add(layer);
+                    index = layers.Count - 1;
+                    data.terrainLayers = layers.ToArray();
+                }
+                int res = data.alphamapResolution;
+                var map = new float[res, res, layers.Count];
+                for (int z = 0; z < res; z++)
+                for (int x = 0; x < res; x++)
+                    map[z, x, index] = 1f;
+                data.SetAlphamaps(0, 0, map);
+                EditorUtility.SetDirty(data);
+            }
+            AssetDatabase.SaveAssets();
+        }
+
+        public static void Clear(List<Terrain> terrains)
+        {
+            foreach (Terrain terrain in terrains)
+            {
+                TerrainData data = terrain.terrainData;
+                RegisterUndo(data, "Terrain Clear");
+                data.terrainLayers = new TerrainLayer[0];
+                EditorUtility.SetDirty(data);
+            }
+            AssetDatabase.SaveAssets();
+        }
+
+        public static void AssignLayers(TerrainPaintPreset preset, List<Terrain> terrains)
+        {
+            var all = TerrainLayerGenerator.AllLayers;
+            Dictionary<PaintLayer, TerrainLayer> assets = TerrainLayerGenerator.GetOrGenerate(preset, all);
+            TerrainLayer[] fresh = all.Select(l => assets[l]).ToArray();
+            foreach (Terrain terrain in terrains)
+            {
+                TerrainData data = terrain.terrainData;
+                RegisterUndo(data, "Terrain Assign Layers");
+                TerrainLayer[] old = data.terrainLayers;
+                int res = data.alphamapResolution;
+                float[,,] oldMap = data.GetAlphamaps(0, 0, res, res);
+                int[] remap = new int[old.Length];
+                for (int i = 0; i < old.Length; i++)
+                {
+                    int j = System.Array.IndexOf(fresh, old[i]);
+                    if (j < 0 && old[i] != null)
+                        j = System.Array.FindIndex(fresh, f => f.name == old[i].name);
+                    remap[i] = Mathf.Max(0, j);
+                }
+                var map = new float[res, res, fresh.Length];
+                for (int z = 0; z < res; z++)
+                for (int x = 0; x < res; x++)
+                {
+                    if (old.Length == 0)
+                        map[z, x, 0] = 1f;
+                    for (int i = 0; i < old.Length; i++)
+                        map[z, x, remap[i]] += oldMap[z, x, i];
+                }
+                data.terrainLayers = fresh;
+                data.SetAlphamaps(0, 0, map);
+                EditorUtility.SetDirty(data);
+            }
+            AssetDatabase.SaveAssets();
+        }
+
+        private static void RegisterUndo(TerrainData data, string name)
+        {
+            var objects = new List<Object> { data };
+            objects.AddRange(data.alphamapTextures);
+            Undo.RegisterCompleteObjectUndo(objects.ToArray(), name);
         }
 
         private static List<PaintLayer> ActiveLayers(TerrainPaintPreset p, bool hasRoad, bool hasTrees)
@@ -104,27 +159,6 @@ namespace RoadTripping.EditorTools.TerrainPainting
             if (p.useNeedles && hasTrees)
                 list.Add(PaintLayer.Needles);
             return list;
-        }
-
-        private static void BackupTerrainData(List<Terrain> terrains)
-        {
-            string folder = BackupFolder + "/" + System.DateTime.Now.ToString("yyyyMMdd_HHmmss");
-            bool created = false;
-            foreach (Terrain terrain in terrains)
-            {
-                string path = AssetDatabase.GetAssetPath(terrain.terrainData);
-                if (string.IsNullOrEmpty(path) || !path.EndsWith(".asset"))
-                    continue;
-                if (!created)
-                {
-                    Directory.CreateDirectory(folder);
-                    AssetDatabase.Refresh();
-                    created = true;
-                }
-                AssetDatabase.CopyAsset(path, folder + "/" + Path.GetFileName(path));
-            }
-            if (created)
-                Debug.Log("[TerrainPaint] TerrainData backup: " + folder);
         }
 
         private static void GetHeightRange(List<Terrain> terrains, out float min, out float max)
