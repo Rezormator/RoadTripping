@@ -8,43 +8,19 @@ namespace RoadTripping.EditorTools.TerrainPainting
     // The built-in presets. Created in Assets/_Project/World/Terrain/Presets when none exist.
     public static class TerrainPaintDefaults
     {
-        private static readonly (string name, Func<TerrainPaintPreset> create)[] All =
-        {
-            ("LowPoly_Dusk", LowPolyDusk)
-        };
+        public const string PresetPath = "Assets/_Project/World/Terrain/Presets/LowPoly_Dusk.asset";
 
-        public static void EnsureDefaults()
+        public static TerrainPaintPreset Load()
         {
-            if (AssetDatabase.FindAssets("t:" + nameof(TerrainPaintPreset)).Length == 0)
-                CreateAll(overwrite: false);
-        }
-
-        public static void CreateAll(bool overwrite)
-        {
-            Directory.CreateDirectory(TerrainPaintWindow.PresetFolder);
+            var preset = AssetDatabase.LoadAssetAtPath<TerrainPaintPreset>(PresetPath);
+            if (preset != null)
+                return preset;
+            Directory.CreateDirectory(Path.GetDirectoryName(PresetPath));
             AssetDatabase.Refresh();
-            foreach ((string name, Func<TerrainPaintPreset> create) in All)
-            {
-                string path = TerrainPaintWindow.PresetFolder + "/" + name + ".asset";
-                var existing = AssetDatabase.LoadAssetAtPath<TerrainPaintPreset>(path);
-                TerrainPaintPreset fresh = create();
-                if (existing == null)
-                {
-                    AssetDatabase.CreateAsset(fresh, path);
-                }
-                else if (overwrite)
-                {
-                    EditorUtility.CopySerialized(fresh, existing);
-                    existing.name = name;
-                    EditorUtility.SetDirty(existing);
-                    UnityEngine.Object.DestroyImmediate(fresh);
-                }
-                else
-                {
-                    UnityEngine.Object.DestroyImmediate(fresh);
-                }
-            }
+            preset = LowPolyDusk();
+            AssetDatabase.CreateAsset(preset, PresetPath);
             AssetDatabase.SaveAssets();
+            return preset;
         }
 
         // One grass colour; the light/dark grass layers are only small shifts of it.

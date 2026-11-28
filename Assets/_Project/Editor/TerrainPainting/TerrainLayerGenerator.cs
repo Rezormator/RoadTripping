@@ -65,8 +65,6 @@ namespace RoadTripping.EditorTools.TerrainPainting
             return result;
         }
 
-        public static readonly PaintLayer[] AllLayers = (PaintLayer[])System.Enum.GetValues(typeof(PaintLayer));
-
         public static Dictionary<PaintLayer, TerrainLayer> GetOrGenerate(TerrainPaintPreset preset, IList<PaintLayer> layers)
         {
             string folder = RootFolder + "/" + preset.name;
@@ -79,11 +77,6 @@ namespace RoadTripping.EditorTools.TerrainPainting
                 result[layer] = terrainLayer;
             }
             return result;
-        }
-
-        public static Texture2D Preview(TerrainPaintPreset preset, PaintLayer layer)
-        {
-            return AssetDatabase.LoadAssetAtPath<Texture2D>(TexturePath(RootFolder + "/" + preset.name, layer));
         }
 
         private static string LayerPath(string folder, PaintLayer layer) => folder + "/TL_" + layer + ".terrainlayer";

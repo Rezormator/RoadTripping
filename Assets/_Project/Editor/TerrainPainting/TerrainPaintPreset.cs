@@ -69,7 +69,6 @@ namespace RoadTripping.EditorTools.TerrainPainting
         public LayerLook rock = new LayerLook();
         public LayerLook needles = new LayerLook();
 
-        [Header("Road shoulder (metres from the asphalt edge)")]
         [Tooltip("Gravel strip right next to the asphalt")]
         public float gravelWidth = 2f;
         [Tooltip("Total width of the shoulder (gravel + dirt) before it is fully grass")]
@@ -110,7 +109,6 @@ namespace RoadTripping.EditorTools.TerrainPainting
         [Tooltip("Regex for TreeBrush object names that count as trees")]
         public string treeNameFilter = "tree|pine|fir|spruce|conifer";
 
-        [Header("Blending")]
         [Tooltip("1 = soft blends, higher = crisp low-poly edges")]
         [Range(1f, 6f)] public float sharpness = 2.5f;
         public int seed = 1234;
