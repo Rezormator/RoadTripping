@@ -1,21 +1,24 @@
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
 using UnityEditor;
 using UnityEngine;
 
 namespace RoadTripping.EditorTools.TerrainPainting
 {
-    // Tools/RoadTripping/Terrain Auto Paint: pick a preset and paint all terrains of the open scenes.
     public class TerrainPaintWindow : EditorWindow
     {
-        public const string PresetFolder = "Assets/_Project/World/Terrain/Presets";
+        private const double AutoApplyDelay = 0.5;
 
-        private readonly TerrainAutoPainter.Options options = new TerrainAutoPainter.Options();
-        private List<TerrainPaintPreset> presets = new List<TerrainPaintPreset>();
+        [SerializeField] private TerrainTargetMode targetMode;
+        [SerializeField] private GameObject group;
+        [SerializeField] private bool autoApply;
+
+        private TerrainPaintPreset preset;
+        private SerializedObject serialized;
         private Vector2 scroll;
+        private double applyAt = -1;
 
-        [MenuItem("Tools/RoadTripping/Terrain Auto Paint")]
+        [MenuItem("Tools/Terrain Auto Paint")]
         private static void Open()
         {
             GetWindow<TerrainPaintWindow>("Terrain Auto Paint");
@@ -23,98 +26,115 @@ namespace RoadTripping.EditorTools.TerrainPainting
 
         private void OnEnable()
         {
-            RefreshPresets();
-            // Creating assets during a domain reload is not allowed, so defaults are made a bit later.
-            EditorApplication.delayCall += () =>
-            {
-                if (this == null)
-                    return;
-                TerrainPaintDefaults.EnsureDefaults();
-                RefreshPresets();
+            EditorApplication.update += Tick;
+        }
+
+        private void OnDisable()
+        {
+            EditorApplication.update -= Tick;
+        }
+
+        private void OnSelectionChange()
+        {
+            if (targetMode == TerrainTargetMode.Selected)
                 Repaint();
-            };
         }
 
-        private void OnFocus()
+        private void Tick()
         {
-            TerrainPaintDefaults.EnsureDefaults();
-            RefreshPresets();
+            if (applyAt < 0 || EditorApplication.timeSinceStartup < applyAt)
+                return;
+            applyAt = -1;
+            Paint();
         }
 
-        private void RefreshPresets()
+        private List<Terrain> Targets() => TerrainPaintTarget.Collect(targetMode, group);
+
+        private void Paint()
         {
-            presets = AssetDatabase.FindAssets("t:" + nameof(TerrainPaintPreset))
-                .Select(guid => AssetDatabase.LoadAssetAtPath<TerrainPaintPreset>(AssetDatabase.GUIDToAssetPath(guid)))
-                .Where(p => p != null)
-                .OrderBy(p => p.name)
-                .ToList();
+            if (preset != null)
+                TerrainAutoPainter.Apply(preset, Targets(), true);
         }
 
         private void OnGUI()
         {
-            EditorGUILayout.HelpBox(
-                "Paints the splatmaps of terrains from rules: gravel + dirt shoulder along the road " +
-                "(every SplineExtrude, or a SplineContainer with 'Road' in its name), rock/dirt on slopes, " +
-                "grass tint by height, noise patches and needles under trees.\n" +
-                "Each preset generates its own textures and Terrain Layers. Tweak a preset in the Inspector and press Apply again.",
-                MessageType.Info);
+            if (preset == null)
+                preset = TerrainPaintDefaults.Load();
+            if (serialized == null || serialized.targetObject != preset)
+                serialized = new SerializedObject(preset);
+            serialized.Update();
 
-            options.selectedOnly = EditorGUILayout.ToggleLeft("Only selected terrains", options.selectedOnly);
-            options.backup = EditorGUILayout.ToggleLeft("Back up TerrainData before painting", options.backup);
-
-            EditorGUILayout.Space();
             scroll = EditorGUILayout.BeginScrollView(scroll);
-            foreach (TerrainPaintPreset preset in presets)
-            {
-                using (new EditorGUILayout.VerticalScope(EditorStyles.helpBox))
-                {
-                    EditorGUILayout.LabelField(preset.name, EditorStyles.boldLabel);
-                    if (!string.IsNullOrEmpty(preset.description))
-                        EditorGUILayout.LabelField(preset.description, EditorStyles.wordWrappedMiniLabel);
-
-                    using (new EditorGUILayout.HorizontalScope())
-                    {
-                        if (GUILayout.Button("Apply"))
-                        {
-                            TerrainAutoPainter.Apply(preset, options);
-                            GUIUtility.ExitGUI();
-                        }
-                        if (GUILayout.Button("Edit", GUILayout.Width(60)))
-                        {
-                            Selection.activeObject = preset;
-                            EditorGUIUtility.PingObject(preset);
-                        }
-                    }
-                }
-            }
+            DrawTarget();
+            EditorGUI.BeginChangeCheck();
+            using (new EditorGUILayout.VerticalScope(EditorStyles.helpBox))
+                EditorGUILayout.PropertyField(serialized.FindProperty("style"), new GUIContent("Texture style"));
+            Section("Road shoulder", null, "gravelWidth", "shoulderWidth", "shoulderFade", "edgeJitter", "edgeNoiseScale");
+            Section("Slopes", "useSlopes", "dirtSlope", "rockSlope", "slopeSoftness");
+            Section("Height tint", "useHeight", "lowlandDark", "highlandLight", "heightBlendNoise");
+            Section("Noise patches", "usePatches", "patchScale", "patchCoverage", "patchSoftness");
+            Section("Under trees", "useNeedles", "needleRadius", "treeNameFilter");
+            Section("Blending", null, "sharpness", "seed");
+            bool changed = EditorGUI.EndChangeCheck();
+            serialized.ApplyModifiedProperties();
+            if (changed && autoApply)
+                applyAt = EditorApplication.timeSinceStartup + AutoApplyDelay;
             EditorGUILayout.EndScrollView();
 
             EditorGUILayout.Space();
-            using (new EditorGUILayout.HorizontalScope())
+            autoApply = EditorGUILayout.ToggleLeft("Auto apply", autoApply);
+            if (GUILayout.Button("Apply", GUILayout.Height(28)))
             {
-                if (GUILayout.Button("New preset"))
-                    CreatePreset();
-                if (GUILayout.Button("Restore default presets"))
+                Paint();
+                GUIUtility.ExitGUI();
+            }
+        }
+
+        private void DrawTarget()
+        {
+            using (new EditorGUILayout.VerticalScope(EditorStyles.helpBox))
+            {
+                targetMode = (TerrainTargetMode)EditorGUILayout.EnumPopup("Paint", targetMode);
+                if (targetMode == TerrainTargetMode.Group)
+                    group = (GameObject)EditorGUILayout.ObjectField("Group", group, typeof(GameObject), true);
+
+                List<Terrain> terrains = Targets();
+                using (new EditorGUILayout.HorizontalScope())
                 {
-                    if (EditorUtility.DisplayDialog("Terrain Auto Paint",
-                            "Overwrite the default presets with their original values?", "Overwrite", "Cancel"))
+                    EditorGUILayout.LabelField($"Terrains: {terrains.Count}");
+                    using (new EditorGUI.DisabledScope(terrains.Count == 0))
                     {
-                        TerrainPaintDefaults.CreateAll(overwrite: true);
-                        RefreshPresets();
+                        if (GUILayout.Button("Select", GUILayout.Width(70)))
+                            Selection.objects = terrains.Select(t => (Object)t.gameObject).ToArray();
                     }
                 }
             }
         }
 
-        private void CreatePreset()
+        private void Section(string title, string toggle, params string[] fields)
         {
-            Directory.CreateDirectory(PresetFolder);
-            var preset = TerrainPaintDefaults.LowPolyDusk();
-            string path = AssetDatabase.GenerateUniqueAssetPath(PresetFolder + "/MyPreset.asset");
-            AssetDatabase.CreateAsset(preset, path);
-            AssetDatabase.SaveAssets();
-            RefreshPresets();
-            Selection.activeObject = preset;
+            using (new EditorGUILayout.VerticalScope(EditorStyles.helpBox))
+            {
+                string key = "TerrainPaint.Fold." + title;
+                bool open = SessionState.GetBool(key, true);
+                using (new EditorGUILayout.HorizontalScope())
+                {
+                    open = EditorGUILayout.Foldout(open, title, true, EditorStyles.foldoutHeader);
+                    if (toggle != null)
+                    {
+                        SerializedProperty enabled = serialized.FindProperty(toggle);
+                        enabled.boolValue = EditorGUILayout.Toggle(enabled.boolValue, GUILayout.Width(18));
+                    }
+                }
+                SessionState.SetBool(key, open);
+                if (!open)
+                    return;
+                using (new EditorGUI.DisabledScope(toggle != null && !serialized.FindProperty(toggle).boolValue))
+                {
+                    foreach (string field in fields)
+                        EditorGUILayout.PropertyField(serialized.FindProperty(field));
+                }
+            }
         }
     }
 }

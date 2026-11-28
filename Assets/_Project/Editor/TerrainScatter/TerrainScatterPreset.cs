@@ -54,7 +54,6 @@ namespace RoadTripping.EditorTools.TerrainScatter
         [Tooltip("Random size, min and max")]
         [MinMaxRange(0.1f, 3f)] public Vector2 scale = new Vector2(0.8f, 1.2f);
 
-        [Header("Where")]
         [Tooltip("Only on these terrain layers. Empty = everywhere")]
         public List<TerrainLayer> allowedLayers = new List<TerrainLayer>();
         [Tooltip("How strongly an allowed layer must be painted at the spot")]
@@ -64,7 +63,6 @@ namespace RoadTripping.EditorTools.TerrainScatter
         [Tooltip("Distance kept from the asphalt edge, metres")]
         [Min(0f)] public float roadClearance = 3f;
 
-        [Header("Clumps")]
         [Tooltip("Size of clumps and clearings, metres")]
         [Min(1f)] public float clumpScale = 30f;
         [Tooltip("0 = even everywhere, 1 = only in clumps")]
@@ -74,7 +72,6 @@ namespace RoadTripping.EditorTools.TerrainScatter
     [Serializable]
     public class TreeRules : ScatterRules
     {
-        [Header("Trees")]
         [Tooltip("Smallest distance between two trees, metres")]
         [Min(0f)] public float minSpacing = 4f;
         [Tooltip("Random turn around the vertical axis, degrees")]
@@ -84,13 +81,11 @@ namespace RoadTripping.EditorTools.TerrainScatter
     [Serializable]
     public class DetailRules : ScatterRules
     {
-        [Header("Details")]
         [Tooltip("0 = stand upright, 1 = lie along the slope")]
         [Range(0f, 1f)] public float alignToSlope = 1f;
         [Tooltip("Random offset inside a detail cell, 0..1")]
         [Range(0f, 1f)] public float positionJitter = 1f;
 
-        [Header("Texture items (scale = size in metres)")]
         public GrassTextureMode textureMode = GrassTextureMode.Billboard;
         [Tooltip("Colour of the 'dry' patches Unity mixes into texture grass")]
         public Color dryTint = new Color(0.86f, 0.86f, 0.7f);
@@ -102,7 +97,6 @@ namespace RoadTripping.EditorTools.TerrainScatter
         [TextArea(2, 4)] public string description;
         public int seed = 4321;
 
-        [Header("Near the road only")]
         [Tooltip("Place nothing farther than Max Road Distance from the road edge")]
         public bool nearRoadOnly;
         [Tooltip("Metres from the asphalt edge")]

@@ -13,18 +13,16 @@ namespace RoadTripping.EditorTools.TerrainScatter
     // Trees can turn and scale but stay upright; details follow the slope and Unity turns them randomly.
     public static class TerrainScatterer
     {
-        private const float FallbackRoadHalfWidth = 4f;
-        private const float RoadSampleStep = 2f;
+        internal const float FallbackRoadHalfWidth = 4f;
+        internal const float RoadSampleStep = 2f;
         // Clean copies of prefabs that cannot be used as detail meshes as they are (LODGroup, mesh on a child).
         private const string DetailMeshFolder = "Assets/_Project/World/Terrain/DetailMeshes";
 
-        public static void Scatter(TerrainScatterPreset preset, IList<ScatterKind> kinds, bool allTerrains)
+        public static void Scatter(TerrainScatterPreset preset, IList<ScatterKind> kinds, List<Terrain> terrains)
         {
-            List<Terrain> terrains = CollectTerrains(allTerrains);
             if (terrains.Count == 0)
             {
-                EditorUtility.DisplayDialog("Terrain Scatter",
-                    allTerrains ? "No active terrains in the open scenes." : "Select one or more terrains first.", "OK");
+                EditorUtility.DisplayDialog("Terrain Scatter", "No terrains in the target.", "OK");
                 return;
             }
 
@@ -83,9 +81,8 @@ namespace RoadTripping.EditorTools.TerrainScatter
             }
         }
 
-        public static void Clear(TerrainScatterPreset preset, ScatterKind kind, bool allTerrains)
+        public static void Clear(TerrainScatterPreset preset, ScatterKind kind, List<Terrain> terrains)
         {
-            List<Terrain> terrains = CollectTerrains(allTerrains);
             foreach (Terrain terrain in terrains)
             {
                 TerrainData data = terrain.terrainData;
@@ -101,12 +98,26 @@ namespace RoadTripping.EditorTools.TerrainScatter
             Debug.Log($"[TerrainScatter] Cleared {kind} on {terrains.Count} terrain(s).");
         }
 
-        public static List<Terrain> CollectTerrains(bool allTerrains)
+        public static int Count(TerrainScatterPreset preset, ScatterKind kind, List<Terrain> terrains)
         {
-            IEnumerable<Terrain> source = allTerrains
-                ? Object.FindObjectsByType<Terrain>(FindObjectsInactive.Exclude)
-                : Selection.gameObjects.Select(g => g.GetComponent<Terrain>());
-            return source.Where(t => t != null && t.terrainData != null).Distinct().ToList();
+            if (kind == ScatterKind.Trees)
+                return terrains.Sum(t => t.terrainData.treeInstanceCount);
+            DetailGroup group = GroupObjects(preset.Get(kind));
+            int total = 0;
+            foreach (Terrain terrain in terrains)
+            {
+                TerrainData data = terrain.terrainData;
+                DetailPrototype[] prototypes = data.detailPrototypes;
+                int res = data.detailResolution;
+                for (int i = 0; i < prototypes.Length; i++)
+                {
+                    if (!group.Contains(prototypes[i]))
+                        continue;
+                    foreach (int n in data.GetDetailLayer(0, 0, res, res, i))
+                        total += n;
+                }
+            }
+            return total;
         }
 
         // ------------------------------------------------------------ trees
@@ -161,7 +172,7 @@ namespace RoadTripping.EditorTools.TerrainScatter
             return trees.Count;
         }
 
-        private static bool TooClose(Dictionary<long, List<Vector2>> grid, Vector2 p, float spacing)
+        internal static bool TooClose(Dictionary<long, List<Vector2>> grid, Vector2 p, float spacing)
         {
             int cx = Mathf.FloorToInt(p.x / spacing), cz = Mathf.FloorToInt(p.y / spacing);
             float sq = spacing * spacing;
@@ -177,7 +188,7 @@ namespace RoadTripping.EditorTools.TerrainScatter
             return false;
         }
 
-        private static void AddToGrid(Dictionary<long, List<Vector2>> grid, Vector2 p, float spacing)
+        internal static void AddToGrid(Dictionary<long, List<Vector2>> grid, Vector2 p, float spacing)
         {
             long key = Key(Mathf.FloorToInt(p.x / spacing), Mathf.FloorToInt(p.y / spacing));
             if (!grid.TryGetValue(key, out List<Vector2> list))
@@ -247,7 +258,7 @@ namespace RoadTripping.EditorTools.TerrainScatter
             return total;
         }
 
-        private static DetailPrototype MeshPrototype(ScatterItem it, DetailRules rules)
+        internal static DetailPrototype MeshPrototype(ScatterItem it, DetailRules rules)
         {
             GameObject mesh = DetailPrefab(it.prefab);
             if (mesh == null)
@@ -272,7 +283,7 @@ namespace RoadTripping.EditorTools.TerrainScatter
         }
 
         // Texture grass: a flat card per instance, a few triangles instead of a whole mesh.
-        private static DetailPrototype TexturePrototype(ScatterItem it, DetailRules rules)
+        internal static DetailPrototype TexturePrototype(ScatterItem it, DetailRules rules)
         {
             float aspect = it.texture.height > 0 ? (float)it.texture.width / it.texture.height : 1f;
             return new DetailPrototype
@@ -398,7 +409,7 @@ namespace RoadTripping.EditorTools.TerrainScatter
 
         private static readonly HashSet<string> warned = new HashSet<string>();
 
-        private static void Warn(string message)
+        internal static void Warn(string message)
         {
             if (warned.Add(message))
                 Debug.LogWarning("[TerrainScatter] " + message);
@@ -430,10 +441,10 @@ namespace RoadTripping.EditorTools.TerrainScatter
 
         // ------------------------------------------------------------ helpers
 
-        private static List<ScatterItem> ValidItems(ScatterRules rules) =>
+        internal static List<ScatterItem> ValidItems(ScatterRules rules) =>
             rules.items.Where(it => it != null && (it.prefab != null || it.texture != null) && it.weight > 0f).ToList();
 
-        private static int Pick(float[] weights, Random rng)
+        internal static int Pick(float[] weights, Random rng)
         {
             float sum = 0f;
             foreach (float w in weights)
@@ -472,7 +483,7 @@ namespace RoadTripping.EditorTools.TerrainScatter
         }
 
         // Per-terrain data read once: alphamaps, size, position.
-        private class TerrainContext
+        internal class TerrainContext
         {
             public readonly TerrainData Data;
             public readonly Vector3 Size;
@@ -492,6 +503,20 @@ namespace RoadTripping.EditorTools.TerrainScatter
             }
 
             public Vector2 World(float u, float v) => new Vector2(pos.x + u * Size.x, pos.z + v * Size.z);
+
+            public Vector2 Local(Vector3 world) => new Vector2((world.x - pos.x) / Size.x, (world.z - pos.z) / Size.z);
+
+            private readonly Dictionary<ScatterRules, bool[]> masks = new Dictionary<ScatterRules, bool[]>();
+
+            private bool[] AllowedMask(ScatterRules rules)
+            {
+                if (masks.TryGetValue(rules, out bool[] mask))
+                    return mask;
+                var names = new HashSet<string>(rules.allowedLayers.Where(a => a != null).Select(a => a.name));
+                mask = layers.Select(l => l != null && names.Contains(l.name)).ToArray();
+                masks[rules] = mask;
+                return mask;
+            }
 
             // 0..1: how likely an instance is at this spot under the rules.
             public float Suitability(ScatterRules rules, RoadField road, RoadLimit limit, float u, float v, int noiseSeed)
@@ -517,9 +542,10 @@ namespace RoadTripping.EditorTools.TerrainScatter
                         return 0f;
                     int ax = Mathf.Clamp((int)(u * alphaRes), 0, alphaRes - 1);
                     int az = Mathf.Clamp((int)(v * alphaRes), 0, alphaRes - 1);
+                    bool[] allowed = AllowedMask(rules);
                     float weight = 0f;
                     for (int l = 0; l < layers.Length; l++)
-                        if (layers[l] != null && rules.allowedLayers.Contains(layers[l]))
+                        if (allowed[l])
                             weight += alpha[az, ax, l];
                     if (weight < rules.minLayerWeight)
                         return 0f;
@@ -534,7 +560,7 @@ namespace RoadTripping.EditorTools.TerrainScatter
         }
 
         // "Near road only": full density close to the road, fading out over the last metres.
-        private readonly struct RoadLimit
+        internal readonly struct RoadLimit
         {
             public readonly bool Enabled;
             private readonly float max;

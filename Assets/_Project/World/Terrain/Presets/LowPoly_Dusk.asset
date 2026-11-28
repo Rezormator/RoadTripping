@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp-Editor::RoadTripping.EditorTools.TerrainPainting.TerrainPaintPreset
   description: 'Flat low-poly: one calm grass colour with large soft patches, gravel
     + dirt shoulder.'
-  style: 0
+  style: 2
   textureSize: 64
   colorSteps: 3
   noiseCells: 2
