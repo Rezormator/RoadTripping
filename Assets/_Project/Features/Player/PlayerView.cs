@@ -12,6 +12,9 @@ public class PlayerView : MonoBehaviour, IPlayerSeating
     private CharacterController _controller;
     private PlayerService _player;
     private LayerMask _obstacleMask;
+    private PlayerMovementConfig _config;
+
+    public event System.Action SittingDown;
 
     public bool IsSeated => _player != null && _player.IsSeated;
 
@@ -26,11 +29,13 @@ public class PlayerView : MonoBehaviour, IPlayerSeating
     {
         _player = player;
         _obstacleMask = config.ObstacleMask;
+        _config = config;
         _player.SetYaw(transform.eulerAngles.y);
     }
 
     public void SitIn(Transform seat)
     {
+        SittingDown?.Invoke();
         _controller.enabled = false;
         transform.SetParent(seat, true);
         transform.SetPositionAndRotation(seat.position, seat.rotation);
@@ -77,6 +82,7 @@ public class PlayerView : MonoBehaviour, IPlayerSeating
 
     private void UpdateOnFoot(float deltaTime)
     {
+        PushItems();
         DetectPush(out Vector3 pushVelocity, out Vector3 pushOut);
         if (pushVelocity != Vector3.zero)
             _player.AddPush(pushVelocity);
@@ -114,7 +120,7 @@ public class PlayerView : MonoBehaviour, IPlayerSeating
         {
             Collider other = _overlaps[i];
             Rigidbody body = other.attachedRigidbody;
-            if (body == null)
+            if (body == null || body.mass < _config.PushableMaxMass)
                 continue;
 
             Vector3 away = Vector3.zero;
@@ -145,6 +151,39 @@ public class PlayerView : MonoBehaviour, IPlayerSeating
             float overlap = bodyRadius - distance;
             if (overlap > 0f && overlap > Vector3.Dot(pushOut, away))
                 pushOut += away * (overlap - Vector3.Dot(pushOut, away));
+        }
+    }
+
+    private void PushItems()
+    {
+        float radius = _controller.radius + _config.ItemPushReach;
+        Vector3 center = transform.position + Vector3.up * (_controller.height / 2f);
+        Vector3 bottom = transform.position + Vector3.up * radius;
+        Vector3 top = transform.position + Vector3.up * Mathf.Max(radius, _controller.height - radius);
+
+        int count = Physics.OverlapCapsuleNonAlloc(bottom, top, radius, _overlaps, Physics.AllLayers, QueryTriggerInteraction.Ignore);
+        for (int i = 0; i < count; i++)
+        {
+            Collider other = _overlaps[i];
+            Rigidbody body = other.attachedRigidbody;
+            if (body == null || body.isKinematic || body.mass >= _config.PushableMaxMass)
+                continue;
+
+            Physics.IgnoreCollision(_controller, other, true);
+
+            Vector3 away = other.ClosestPoint(center) - center;
+            away.y = 0f;
+            if (away.sqrMagnitude < 0.0001f)
+                away = body.worldCenterOfMass - center;
+            away.y = 0f;
+            away.Normalize();
+
+            Vector3 walk = _player.Velocity;
+            walk.y = 0f;
+            float target = Vector3.Dot(walk, away) * _config.ItemPushFactor;
+            float along = Vector3.Dot(body.linearVelocity, away);
+            if (target > along)
+                body.AddForce(away * (target - along), ForceMode.VelocityChange);
         }
     }
 

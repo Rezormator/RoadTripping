@@ -18,6 +18,7 @@ GameObject:
   - component: {fileID: 6230000000000000002}
   - component: {fileID: 6230000000000000003}
   - component: {fileID: 6230000000000000004}
+  - component: {fileID: 6230000000000000005}
   m_Layer: 0
   m_Name: SceneContext
   m_TagString: Untagged
@@ -62,6 +63,7 @@ MonoBehaviour:
   - {fileID: 6230000000000000002}
   - {fileID: 6230000000000000003}
   - {fileID: 6230000000000000004}
+  - {fileID: 6230000000000000005}
   _installerPrefabs: []
   _autoRun: 1
   OnPreInstall:
@@ -118,6 +120,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InteractionInstaller
   config: {fileID: 11400000, guid: 97daed8f210c4d50b9a9f9572ab126a0, type: 2}
+  dotPrefab: {fileID: 7400000000000005, guid: 64b1dee0a7201be8544670cb4938bced, type: 3}
 --- !u!114 &5135457129482443091
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -184,3 +187,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 315cb7ae79b75443bee106496fdbf5f8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlashlightInstaller
+--- !u!114 &6230000000000000005
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3077769266232370837}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe7acd6a772c01681c0277fc09e9a2a3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CarryInstaller

@@ -10,6 +10,8 @@ public class InteractionService : IInputHintSource
         _input = input;
     }
 
+    public bool HasTarget => !string.IsNullOrEmpty(_target?.HintKey);
+
     public void Tick(IInteractable target)
     {
         _target = target;
