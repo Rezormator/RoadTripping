@@ -53,7 +53,7 @@ namespace RoadTripping.EditorTools.TerrainPainting
         private void Paint()
         {
             if (preset != null)
-                TerrainAutoPainter.Apply(preset, Targets(), false);
+                TerrainAutoPainter.Apply(preset, Targets(), true);
         }
 
         private void OnGUI()
@@ -67,6 +67,8 @@ namespace RoadTripping.EditorTools.TerrainPainting
             scroll = EditorGUILayout.BeginScrollView(scroll);
             DrawTarget();
             EditorGUI.BeginChangeCheck();
+            using (new EditorGUILayout.VerticalScope(EditorStyles.helpBox))
+                EditorGUILayout.PropertyField(serialized.FindProperty("style"), new GUIContent("Texture style"));
             Section("Road shoulder", null, "gravelWidth", "shoulderWidth", "shoulderFade", "edgeJitter", "edgeNoiseScale");
             Section("Slopes", "useSlopes", "dirtSlope", "rockSlope", "slopeSoftness");
             Section("Height tint", "useHeight", "lowlandDark", "highlandLight", "heightBlendNoise");

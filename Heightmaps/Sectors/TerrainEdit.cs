@@ -90,6 +90,43 @@ public static class TerrainEdit
         return w;
     }
 
+    public static void FlattenRoad(int sector, float inner, float outer, float edgeFade)
+    {
+        foreach (var t in tiles.Values)
+        {
+            if (t.Sector != sector) continue;
+            var h = H(t);
+            for (int r = 0; r < Res; r++)
+            for (int c = 0; c < Res; c++)
+            {
+                float x = WX(t, c), z = WZ(t, r);
+                float y, d = RoadDistHeight(x, z, out y);
+                float w = 1f - Smooth((d - inner) / (outer - inner));
+                w *= Smooth(ForeignDist(sector, x, z) / edgeFade);
+                if (w <= 0f) continue;
+                h[r, c] += (y - h[r, c]) * w;
+                t.Dirty = true;
+            }
+        }
+    }
+
+    static float RoadDistHeight(float x, float z, out float y)
+    {
+        float best = float.MaxValue;
+        y = 0f;
+        for (int i = 1; i < road.Count; i++)
+        {
+            float[] a = road[i - 1], b = road[i];
+            float vx = b[0] - a[0], vz = b[1] - a[1];
+            float l = vx * vx + vz * vz;
+            float k = l > 0 ? Math.Max(0f, Math.Min(1f, ((x - a[0]) * vx + (z - a[1]) * vz) / l)) : 0f;
+            float dx = a[0] + vx * k - x, dz = a[1] + vz * k - z;
+            float d = (float)Math.Sqrt(dx * dx + dz * dz);
+            if (d < best) { best = d; y = a[2] + (b[2] - a[2]) * k; }
+        }
+        return best;
+    }
+
     public static float RoadHeightNear(double[] poly)
     {
         float best = float.MaxValue, y = float.NaN;

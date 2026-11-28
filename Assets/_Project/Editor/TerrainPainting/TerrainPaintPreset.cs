@@ -6,9 +6,8 @@ namespace RoadTripping.EditorTools.TerrainPainting
     public enum TerrainTextureStyle
     {
         // Big soft blotches, few colour steps, bilinear filtering.
-        FlatLowPoly,
-        // Small low-res pixels, ordered dithering, point filtering.
-        PS1
+        FlatLowPoly = 0,
+        PSX = 2
     }
 
     public enum PaintLayer

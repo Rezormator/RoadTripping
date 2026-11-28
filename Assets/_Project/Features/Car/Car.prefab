@@ -585,8 +585,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CarLightsView
   frontLights: {fileID: 451558878277157395}
   rearLights: {fileID: 3074046950268236032}
-  frontMaterial: {fileID: 2100000, guid: 3b6da99e41415bfad2643b4de9c10275, type: 2}
-  rearMaterial: {fileID: 2100000, guid: 4cd1cd941443a45c8a5fc023a2c8283b, type: 2}
+  frontMaterial: {fileID: 2100000, guid: 9dcb0cfd3af24ae3859b01b0dbcb5153, type: 2}
+  rearMaterial: {fileID: 2100000, guid: bbab72212bbc45868805783c2594d109, type: 2}
   headlights:
   - {fileID: 4100000000000000301}
   - {fileID: 4100000000000000302}
@@ -638,7 +638,7 @@ MonoBehaviour:
   gauges:
   - {fileID: 758905613415506017}
   - {fileID: 110513414079591123}
-  gaugeMaterial: {fileID: 2100000, guid: 68cf0465b00d5c29fa63325a14760a9c, type: 2}
+  gaugeMaterial: {fileID: 2100000, guid: fe1d1a8a61c748dda12b10c17848f88e, type: 2}
   needles:
   - {fileID: 6257173869904376985}
   - {fileID: 5816391652664945668}

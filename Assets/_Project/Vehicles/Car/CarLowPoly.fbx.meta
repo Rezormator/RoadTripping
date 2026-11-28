@@ -8,12 +8,12 @@ ModelImporter:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: MAT_Car_Glass
-    second: {fileID: 2100000, guid: f9498e93ecbae0045810b3a6f8acbf55, type: 2}
+    second: {fileID: 2100000, guid: b7b9a09c7fee49d2be4568455ee3bca4, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: MAT_Car_Main
-    second: {fileID: 2100000, guid: 47c753968c4463542884b9e315c47bf2, type: 2}
+    second: {fileID: 2100000, guid: 3f3bda72ee724a58b100aa7f1241b873, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

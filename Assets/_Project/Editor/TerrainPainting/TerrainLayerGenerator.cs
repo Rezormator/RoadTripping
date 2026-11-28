@@ -10,23 +10,16 @@ namespace RoadTripping.EditorTools.TerrainPainting
     {
         public const string RootFolder = "Assets/_Project/World/Terrain/Layers";
 
-        private static readonly float[] Bayer4 =
-        {
-            0f, 8f, 2f, 10f,
-            12f, 4f, 14f, 6f,
-            3f, 11f, 1f, 9f,
-            15f, 7f, 13f, 5f
-        };
-
         public static Dictionary<PaintLayer, TerrainLayer> Generate(TerrainPaintPreset preset, IList<PaintLayer> layers)
         {
-            string folder = RootFolder + "/" + preset.name;
+            string folder = Folder(preset);
             Directory.CreateDirectory(folder);
 
             // Write all PNGs first, then import once.
             foreach (PaintLayer layer in layers)
             {
-                Texture2D tex = BuildTexture(preset, preset.GetLook(layer), preset.seed + (int)layer * 101);
+                int seed = preset.seed + (int)layer * 101;
+                Texture2D tex = UsesPsx(preset, layer) ? PsxTextures.Build(layer, seed) : BuildTexture(preset, preset.GetLook(layer), seed);
                 WriteIfChanged(TexturePath(folder, layer), tex.EncodeToPNG());
                 Object.DestroyImmediate(tex);
             }
@@ -36,7 +29,7 @@ namespace RoadTripping.EditorTools.TerrainPainting
             foreach (PaintLayer layer in layers)
             {
                 string texPath = TexturePath(folder, layer);
-                ConfigureImporter(texPath, preset);
+                ConfigureImporter(texPath, preset, layer);
                 var texture = AssetDatabase.LoadAssetAtPath<Texture2D>(texPath);
                 LayerLook look = preset.GetLook(layer);
 
@@ -48,7 +41,8 @@ namespace RoadTripping.EditorTools.TerrainPainting
 
                 terrainLayer.diffuseTexture = texture;
                 terrainLayer.normalMapTexture = null;
-                terrainLayer.tileSize = new Vector2(look.tileSize, look.tileSize);
+                float tile = UsesPsx(preset, layer) ? PsxTextures.TileSize(layer) : look.tileSize;
+                terrainLayer.tileSize = new Vector2(tile, tile);
                 terrainLayer.tileOffset = Vector2.zero;
                 terrainLayer.smoothness = 0f;
                 terrainLayer.metallic = 0f;
@@ -67,7 +61,7 @@ namespace RoadTripping.EditorTools.TerrainPainting
 
         public static Dictionary<PaintLayer, TerrainLayer> GetOrGenerate(TerrainPaintPreset preset, IList<PaintLayer> layers)
         {
-            string folder = RootFolder + "/" + preset.name;
+            string folder = Folder(preset);
             var result = new Dictionary<PaintLayer, TerrainLayer>();
             foreach (PaintLayer layer in layers)
             {
@@ -78,6 +72,12 @@ namespace RoadTripping.EditorTools.TerrainPainting
             }
             return result;
         }
+
+        private static string Folder(TerrainPaintPreset preset) =>
+            RootFolder + "/" + preset.name + (preset.style == TerrainTextureStyle.FlatLowPoly ? "" : "_" + preset.style);
+
+        private static bool UsesPsx(TerrainPaintPreset preset, PaintLayer layer) =>
+            preset.style == TerrainTextureStyle.PSX;
 
         private static string LayerPath(string folder, PaintLayer layer) => folder + "/TL_" + layer + ".terrainlayer";
 
@@ -90,10 +90,18 @@ namespace RoadTripping.EditorTools.TerrainPainting
 
         private static string TexturePath(string folder, PaintLayer layer) => folder + "/T_" + layer + ".png";
 
-        private static void ConfigureImporter(string path, TerrainPaintPreset preset)
+        private static void ConfigureImporter(string path, TerrainPaintPreset preset, PaintLayer layer)
         {
             var importer = AssetImporter.GetAtPath(path) as TextureImporter;
             if (importer == null)
+                return;
+
+            FilterMode filter = UsesPsx(preset, layer) ? FilterMode.Point : FilterMode.Bilinear;
+            int maxSize = UsesPsx(preset, layer) ? PsxTextures.Size : Mathf.Max(32, Mathf.NextPowerOfTwo(preset.textureSize));
+            if (importer.textureType == TextureImporterType.Default && importer.sRGBTexture && importer.mipmapEnabled &&
+                importer.wrapMode == TextureWrapMode.Repeat && importer.filterMode == filter && importer.maxTextureSize == maxSize &&
+                importer.textureCompression == TextureImporterCompression.Uncompressed && !importer.isReadable &&
+                importer.alphaSource == TextureImporterAlphaSource.None)
                 return;
 
             importer.textureType = TextureImporterType.Default;
@@ -101,9 +109,9 @@ namespace RoadTripping.EditorTools.TerrainPainting
             importer.alphaSource = TextureImporterAlphaSource.None;
             importer.wrapMode = TextureWrapMode.Repeat;
             importer.mipmapEnabled = true;
-            importer.filterMode = preset.style == TerrainTextureStyle.PS1 ? FilterMode.Point : FilterMode.Bilinear;
+            importer.filterMode = filter;
             importer.textureCompression = TextureImporterCompression.Uncompressed;
-            importer.maxTextureSize = Mathf.Max(32, Mathf.NextPowerOfTwo(preset.textureSize));
+            importer.maxTextureSize = maxSize;
             importer.isReadable = false;
             importer.SaveAndReimport();
         }
@@ -113,7 +121,6 @@ namespace RoadTripping.EditorTools.TerrainPainting
             int size = Mathf.Clamp(Mathf.NextPowerOfTwo(preset.textureSize), 16, 512);
             int cells = Mathf.Max(1, preset.noiseCells);
             int steps = Mathf.Max(2, preset.colorSteps);
-            bool ps1 = preset.style == TerrainTextureStyle.PS1;
             var rng = new System.Random(seed);
 
             var pixels = new Color32[size * size];
@@ -125,9 +132,6 @@ namespace RoadTripping.EditorTools.TerrainPainting
                     float n = 0.65f * PaintNoise.Tiled(fx, fy, cells, seed)
                               + 0.35f * PaintNoise.Tiled(fx * 2f, fy * 2f, cells * 2, seed + 7);
                     n = Mathf.Clamp01((n - 0.5f) * 1.8f + 0.5f);
-
-                    if (ps1)
-                        n += (Bayer4[(y & 3) * 4 + (x & 3)] / 16f - 0.5f) / steps;
 
                     float t = Mathf.Round(Mathf.Clamp01(n) * (steps - 1)) / (steps - 1);
                     Color c = Color.Lerp(look.baseColor, look.accentColor, t * look.variation);
