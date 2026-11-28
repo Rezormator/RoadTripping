@@ -33,7 +33,7 @@ public static class TerrainEdit
             var c = l.Split(',');
             float x;
             if (!float.TryParse(c[1], NumberStyles.Float, CultureInfo.InvariantCulture, out x)) continue;
-            road.Add(new[] { x, float.Parse(c[3], CultureInfo.InvariantCulture) });
+            road.Add(new[] { x, float.Parse(c[3], CultureInfo.InvariantCulture), float.Parse(c[2], CultureInfo.InvariantCulture) });
         }
     }
 
@@ -90,7 +90,35 @@ public static class TerrainEdit
         return w;
     }
 
+    public static float RoadHeightNear(double[] poly)
+    {
+        float best = float.MaxValue, y = float.NaN;
+        foreach (var p in road)
+        {
+            float d = Inside(poly, p[0], p[1]) ? 0f : PolyDist(poly, p[0], p[1]);
+            if (d < best) { best = d; y = p[2]; }
+        }
+        return y;
+    }
+
+    public static float SampleHeight(float x, float z)
+    {
+        foreach (var t in tiles.Values)
+        {
+            float x0 = Origin + t.X * TileSize, z0 = Origin + t.Z * TileSize;
+            if (x < x0 || x > x0 + TileSize || z < z0 || z > z0 + TileSize) continue;
+            int c = (int)Math.Round((x - x0) / TileSize * (Res - 1)), r = (int)Math.Round((z - z0) / TileSize * (Res - 1));
+            return H(t)[r, c];
+        }
+        return float.NaN;
+    }
+
     public static float Flatten(double[] poly, float falloff, float roadKeep)
+    {
+        return Flatten(poly, falloff, roadKeep, float.NaN);
+    }
+
+    public static float Flatten(double[] poly, float falloff, float roadKeep, float level)
     {
         var vals = new List<float>();
         foreach (var t in tiles.Values)
@@ -102,7 +130,7 @@ public static class TerrainEdit
         }
         if (vals.Count == 0) return float.NaN;
         vals.Sort();
-        float target = vals[vals.Count / 2];
+        float target = float.IsNaN(level) ? vals[vals.Count / 2] : level;
 
         foreach (var t in tiles.Values)
         {
