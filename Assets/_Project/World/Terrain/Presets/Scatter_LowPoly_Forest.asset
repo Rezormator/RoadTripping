@@ -134,30 +134,37 @@ MonoBehaviour:
   grass:
     enabled: 1
     items:
-    - prefab: {fileID: 31345331190421341, guid: 9777f3177344da549ad14fc52f0e2dee, type: 3}
+    - prefab: {fileID: 982121499728308804, guid: a7f22acb676b4ed4cac7f15ece941c31, type: 3}
       texture: {fileID: 0}
-      weight: 1
-    - prefab: {fileID: 1554486540183584361, guid: adf633927892a4149a6949aacd487203, type: 3}
+      weight: 4
+    - prefab: {fileID: 4608743120487739448, guid: d2ebbb426115f0d47a00988e7be29425, type: 3}
       texture: {fileID: 0}
-      weight: 1
-    - prefab: {fileID: 8352794719122461722, guid: 95e318922031c8846a3a4cfda5a71bf0, type: 3}
+      weight: 2
+    - prefab: {fileID: 6753437523887102540, guid: 4efbc3d19a206724b8451b2130b44355, type: 3}
       texture: {fileID: 0}
-      weight: 1
-    - prefab: {fileID: 6977494808618719480, guid: 14e4221384e165245ba05834e0db1f44, type: 3}
+      weight: 0.8
+    - prefab: {fileID: 562295647711698775, guid: c069274699932e24d8e13ebe4c86f521, type: 3}
       texture: {fileID: 0}
-      weight: 1
-    density: 3
-    scale: {x: 0.7, y: 1.3}
+      weight: 0.8
+    - prefab: {fileID: 8174191501717273556, guid: c587c7b062bbf4048af20bd2c140b3dc, type: 3}
+      texture: {fileID: 0}
+      weight: 0.7
+    - prefab: {fileID: 2021379155454274247, guid: 1de1b8af4dd9ce04583e53b0e0ac7dc5, type: 3}
+      texture: {fileID: 0}
+      weight: 0.6
+    density: 10
+    scale: {x: 0.6, y: 1.1}
     allowedLayers:
     - {fileID: 8574412962073106934, guid: 4c4b5db466d23984fa8e726337ac70e7, type: 2}
     - {fileID: 8574412962073106934, guid: b46dbf2127625124b90ce4e7402b4ea7, type: 2}
     - {fileID: 8574412962073106934, guid: ca29bd25f95e89c4c8fdaa0018f0f664, type: 2}
+    - {fileID: 8574412962073106934, guid: e69211ea02fbc0f4d84dec9005131e70, type: 2}
     minLayerWeight: 0.5
     maxSlope: 40
     roadClearance: 1
     clumpScale: 15
     clumping: 0.4
-    alignToSlope: 1
+    alignToSlope: 0.3
     positionJitter: 1
     textureMode: 0
     dryTint: {r: 0.86, g: 0.86, b: 0.7, a: 1}
@@ -236,14 +243,14 @@ MonoBehaviour:
     - prefab: {fileID: 2665549431108414103, guid: e57bb5bcf36fc484f829edbbea6cb5b7, type: 3}
       texture: {fileID: 0}
       weight: 1
-    density: 0.3
+    density: 0.4
     scale: {x: 0.5, y: 1.5}
     allowedLayers:
     - {fileID: 8574412962073106934, guid: 10eccc1d2d710c449a24606df3a91aab, type: 2}
-    - {fileID: 8574412962073106934, guid: dff828556a7881e439b6ebd888d95e1c, type: 2}
     - {fileID: 8574412962073106934, guid: ca29bd25f95e89c4c8fdaa0018f0f664, type: 2}
     - {fileID: 8574412962073106934, guid: b46dbf2127625124b90ce4e7402b4ea7, type: 2}
     - {fileID: 8574412962073106934, guid: 4c4b5db466d23984fa8e726337ac70e7, type: 2}
+    - {fileID: 8574412962073106934, guid: dff828556a7881e439b6ebd888d95e1c, type: 2}
     minLayerWeight: 0.3
     maxSlope: 60
     roadClearance: 2

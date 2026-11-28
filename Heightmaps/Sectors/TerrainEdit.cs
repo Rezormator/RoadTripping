@@ -90,6 +90,47 @@ public static class TerrainEdit
         return w;
     }
 
+    public static int RaiseOutside(int sector, double[] lineA, double[] lineB, float minRaise, float maxRaise, float wavelength,
+        float fade, float edgeFade, float rampFullX, float rampZeroX, int seed)
+    {
+        var poly = new double[lineA.Length + lineB.Length];
+        Array.Copy(lineA, poly, lineA.Length);
+        for (int i = 0; i < lineB.Length; i += 2)
+        {
+            poly[lineA.Length + i] = lineB[lineB.Length - 2 - i];
+            poly[lineA.Length + i + 1] = lineB[lineB.Length - 1 - i];
+        }
+        int changed = 0;
+        foreach (var t in tiles.Values)
+        {
+            if (t.Sector != sector) continue;
+            var h = H(t);
+            for (int r = 0; r < Res; r++)
+            for (int c = 0; c < Res; c++)
+            {
+                float x = WX(t, c), z = WZ(t, r);
+                bool outside = !Inside(poly, x, z);
+                float amount = minRaise + (maxRaise - minRaise) * Smooth((Perlin(x / wavelength, z / wavelength, seed) + 1f) * 0.5f);
+                float ramp = x < rampZeroX ? Smooth((rampZeroX - x) / (rampZeroX - rampFullX)) : 0f;
+                float w = outside ? Math.Max(ramp, Smooth(Math.Min(PolyLineDist(lineA, x, z), PolyLineDist(lineB, x, z)) / fade)) : ramp;
+                w *= Smooth(ForeignDist(sector, x, z) / edgeFade);
+                if (w <= 0f) continue;
+                h[r, c] += amount * w;
+                t.Dirty = true;
+                changed++;
+            }
+        }
+        return changed;
+    }
+
+    static float PolyLineDist(double[] p, float x, float z)
+    {
+        float best = float.MaxValue;
+        for (int i = 0; i + 3 < p.Length; i += 2)
+            best = Math.Min(best, SegDist(x, z, (float)p[i], (float)p[i + 1], (float)p[i + 2], (float)p[i + 3]));
+        return best;
+    }
+
     public static void FlattenRoad(int sector, float inner, float outer, float edgeFade)
     {
         foreach (var t in tiles.Values)
