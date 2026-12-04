@@ -8,7 +8,7 @@ ModelImporter:
         type: UnityEngine:Material
         assembly: UnityEngine.CoreModule
         name: MAT_GS_Atlas
-      second: {fileID: 2100000, guid: d19df48824cf409bb42efe0cc87ddb3e, type: 2}
+      second: {fileID: 2100000, guid: 110a12611bfa4a4a80e3e1babb70fc50, type: 2}
     - first:
         type: UnityEngine:Material
         assembly: UnityEngine.CoreModule
