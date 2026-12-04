@@ -15,6 +15,10 @@ public class CarryView : MonoBehaviour
     [SerializeField] private float minThrowSpeed = 3f;
     [SerializeField] private float maxThrowSpeed = 12f;
     [SerializeField] private float pullBack = 0.15f;
+    [SerializeField] private float activeRaise = 0.03f;
+    [SerializeField] private float activeInward = 0.04f;
+    [SerializeField] private float inactiveDrop = 0.06f;
+    [SerializeField] private float handBlendSpeed = 8f;
     [SerializeField] private LayerMask mask = ~0;
 
     private readonly Dictionary<Carryable, Transform> _attached = new();
@@ -23,6 +27,8 @@ public class CarryView : MonoBehaviour
     private IPlayerSeating _seating;
     private Transform[] _anchors;
     private Vector3[] _rests;
+    private float _leftBlend;
+    private float _rightBlend = 1f;
 
     [Inject]
     public void Construct(CarryService carry, IPlayerSeating seating)
@@ -82,9 +88,22 @@ public class CarryView : MonoBehaviour
 
     private void PullBack(float charge)
     {
+        float step = 1f - Mathf.Exp(-handBlendSpeed * Time.deltaTime);
+        _leftBlend = Mathf.Lerp(_leftBlend, _carry.Active == Hand.Left ? 1f : 0f, step);
+        _rightBlend = Mathf.Lerp(_rightBlend, _carry.Active == Hand.Right ? 1f : 0f, step);
+
         Transform active = _carry.HasLargeItem ? bothHands : _carry.Active == Hand.Left ? leftHand : rightHand;
-        for (int i = 0; i < _anchors.Length; i++)
-            _anchors[i].localPosition = _rests[i] + (_anchors[i] == active ? Vector3.back * (pullBack * charge) : Vector3.zero);
+        Vector3 pull = Vector3.back * (pullBack * charge);
+        leftHand.localPosition = _rests[0] + HandPose(_leftBlend, 1f) + (active == leftHand ? pull : Vector3.zero);
+        rightHand.localPosition = _rests[1] + HandPose(_rightBlend, -1f) + (active == rightHand ? pull : Vector3.zero);
+        bothHands.localPosition = _rests[2] + (active == bothHands ? pull : Vector3.zero);
+    }
+
+    private Vector3 HandPose(float blend, float inwardSign)
+    {
+        Vector3 raised = new(activeInward * inwardSign, activeRaise, 0f);
+        Vector3 lowered = new(0f, -inactiveDrop, 0f);
+        return Vector3.Lerp(lowered, raised, blend);
     }
 
     private void SetItemsVisible(bool visible)

@@ -21,24 +21,37 @@ public class HandSlotsView : UIView
     [SerializeField] private Color idleColor = new(0f, 0f, 0f, 0.4f);
     [SerializeField] private Color activeColor = new(1f, 1f, 1f, 0.3f);
     [SerializeField] private Color labelColor = new(1f, 1f, 1f, 0.9f);
+    [SerializeField, Range(0f, 1f)] private float previewAlpha = 0.4f;
+    [SerializeField] private float showTime = 1.25f;
+    [SerializeField] private float fadeInTime = 0.1f;
+    [SerializeField] private float fadeOutTime = 0.35f;
 
     private CarryService _carry;
     private IPlayerSeating _seating;
+    private InteractionService _interaction;
+    private CanvasGroup _group;
+    private Hand _lastActive;
+    private float _showTimer;
     private ILocalizationService _localization;
     private Slot _left;
     private Slot _right;
 
     [Inject]
-    public void Construct(CarryService carry, ILocalizationService localization, IPlayerSeating seating)
+    public void Construct(CarryService carry, ILocalizationService localization, IPlayerSeating seating,
+                          InteractionService interaction)
     {
+        _interaction = interaction;
         _seating = seating;
         _carry = carry;
+        _lastActive = carry.Active;
         _localization = localization;
     }
 
     protected override void Awake()
     {
         base.Awake();
+        _group = GetComponent<CanvasGroup>();
+        _group.alpha = 0f;
         _left = CreateSlot("Left");
         _right = CreateSlot("Right");
     }
@@ -48,17 +61,35 @@ public class HandSlotsView : UIView
         if (_carry == null)
             return;
 
-        bool visible = !_seating.IsSeated;
-        if (IsVisible != visible)
-            SetVisible(visible);
+        Carryable hovered = _seating.IsSeated ? null : _interaction.Target as Carryable;
+        bool canPick = _carry.TryGetPickupHand(hovered, out Hand pickupHand);
+        Carryable preview = canPick ? hovered : null;
 
-        bool large = _carry.HasLargeItem;
+        UpdateAlpha(preview != null);
+
+        bool large = _carry.HasLargeItem || (preview != null && preview.Size == CarrySize.Large);
         Layout(_left, large ? 0f : -(slotSize + spacing) * 0.5f, large ? slotSize * 2f + spacing : slotSize);
         Layout(_right, (slotSize + spacing) * 0.5f, slotSize);
         _right.Rect.gameObject.SetActive(!large);
 
-        Fill(_left, _carry.Get(Hand.Left), large || _carry.Active == Hand.Left);
-        Fill(_right, _carry.Get(Hand.Right), _carry.Active == Hand.Right);
+        bool previewLeft = preview != null && (large || pickupHand == Hand.Left);
+        bool previewRight = preview != null && !large && pickupHand == Hand.Right;
+        Fill(_left, previewLeft ? preview : _carry.Get(Hand.Left), large || _carry.Active == Hand.Left, previewLeft);
+        Fill(_right, previewRight ? preview : _carry.Get(Hand.Right), _carry.Active == Hand.Right, previewRight);
+    }
+
+    private void UpdateAlpha(bool hovering)
+    {
+        if (_carry.Active != _lastActive)
+        {
+            _lastActive = _carry.Active;
+            _showTimer = showTime;
+        }
+
+        _showTimer = Mathf.Max(_showTimer - Time.deltaTime, 0f);
+        bool shown = !_seating.IsSeated && (hovering || _showTimer > 0f);
+        float fade = shown ? fadeInTime : fadeOutTime;
+        _group.alpha = Mathf.MoveTowards(_group.alpha, shown ? 1f : 0f, Time.deltaTime / Mathf.Max(fade, 0.01f));
     }
 
     private void Layout(Slot slot, float x, float width)
@@ -67,9 +98,12 @@ public class HandSlotsView : UIView
         slot.Rect.sizeDelta = new Vector2(width, slotSize);
     }
 
-    private void Fill(Slot slot, Carryable item, bool active)
+    private void Fill(Slot slot, Carryable item, bool active, bool preview)
     {
         slot.Background.color = active ? activeColor : idleColor;
+        float alpha = preview ? previewAlpha : 1f;
+        slot.Icon.color = new Color(1f, 1f, 1f, alpha);
+        slot.Label.alpha = labelColor.a * alpha;
         if (slot.Item == item)
             return;
 

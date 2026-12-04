@@ -10,9 +10,10 @@ public class StorageArea : MonoBehaviour
     private StoragePlacementService _placement;
     private StorageConfig _config;
     private StorageTiles _tiles;
+    private Rigidbody _host;
 
     public StorageGrid Grid { get; private set; }
-    public Collider[] HostColliders { get; private set; } = Array.Empty<Collider>();
+    public Collider[] HostColliders => _host != null ? _host.GetComponentsInChildren<Collider>() : Array.Empty<Collider>();
     public bool IsEmpty => Grid == null || Grid.IsEmpty;
 
     [Inject]
@@ -23,9 +24,7 @@ public class StorageArea : MonoBehaviour
         Grid = new StorageGrid(tiles, BakeCeilings());
         _tiles = new StorageTiles(Grid, config);
 
-        Rigidbody host = GetComponentInParent<Rigidbody>();
-        if (host != null)
-            HostColliders = host.GetComponentsInChildren<Collider>();
+        _host = GetComponentInParent<Rigidbody>();
 
         if (isActiveAndEnabled)
             _placement.Register(this);
