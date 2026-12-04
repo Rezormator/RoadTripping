@@ -19,6 +19,8 @@ MonoBehaviour:
   <HandbrakeLeverAngle>k__BackingField: 25
   <HandbrakeLeverSpeed>k__BackingField: 250
   <ParkingBrakeTorque>k__BackingField: 5000
+  <RollingDeceleration>k__BackingField: 0.5
+  <PushSpeed>k__BackingField: 0.5
   <MaxSteerAngle>k__BackingField: 30
   <HighSpeedSteerAngle>k__BackingField: 10
   <SteerSpeed>k__BackingField: 90
@@ -31,6 +33,7 @@ MonoBehaviour:
   <FuelPer100Km>k__BackingField: 9
   <IdleFuelPerHour>k__BackingField: 0.8
   <FuelConsumptionScale>k__BackingField: 30
+  <FuelPourRate>k__BackingField: 1
   <FuelNeedleModelLevel>k__BackingField: 0.5
   <FuelNeedleSweep>k__BackingField: 90
   <BatteryLightFactor>k__BackingField: 0.35

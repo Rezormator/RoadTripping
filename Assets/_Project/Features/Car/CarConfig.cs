@@ -14,6 +14,10 @@ public class CarConfig : ScriptableObject
     [field: SerializeField] public float HandbrakeLeverSpeed { get; private set; } = 250f;
     [field: SerializeField] public float ParkingBrakeTorque { get; private set; } = 5000f;
 
+    [field: Header("Pushing")]
+    [field: SerializeField] public float RollingDeceleration { get; private set; } = 0.5f;
+    [field: SerializeField] public float PushSpeed { get; private set; } = 0.5f;
+
     [field: Header("Steering")]
     [field: SerializeField] public float MaxSteerAngle { get; private set; } = 30f;
     [field: SerializeField] public float HighSpeedSteerAngle { get; private set; } = 10f;
@@ -31,6 +35,7 @@ public class CarConfig : ScriptableObject
     [field: SerializeField] public float FuelPer100Km { get; private set; } = 9f;
     [field: SerializeField] public float IdleFuelPerHour { get; private set; } = 0.8f;
     [field: SerializeField] public float FuelConsumptionScale { get; private set; } = 30f;
+    [field: SerializeField] public float FuelPourRate { get; private set; } = 1f;
     [field: SerializeField, Range(0f, 1f)] public float FuelNeedleModelLevel { get; private set; } = 0.5f;
     [field: SerializeField] public float FuelNeedleSweep { get; private set; } = 90f;
 

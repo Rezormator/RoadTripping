@@ -35,7 +35,9 @@ public class PlayerInputReader : IPlayerInput
     public bool SprintHeld => _sprint.IsPressed();
     public bool CrouchHeld => _crouch.IsPressed();
     public bool InteractPressed => _interact.WasPressedThisFrame();
+    public bool InteractHeld => _interact.IsPressed();
     public bool FlashlightPressed => _flashlight.WasPressedThisFrame();
+    public bool DropPressed => _drop.WasPressedThisFrame();
     public bool DropHeld => _drop.IsPressed();
     public bool DropReleased => _drop.WasReleasedThisFrame();
 

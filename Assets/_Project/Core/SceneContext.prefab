@@ -19,6 +19,7 @@ GameObject:
   - component: {fileID: 6230000000000000003}
   - component: {fileID: 6230000000000000004}
   - component: {fileID: 6230000000000000005}
+  - component: {fileID: 6230000000000000006}
   m_Layer: 0
   m_Name: SceneContext
   m_TagString: Untagged
@@ -64,6 +65,7 @@ MonoBehaviour:
   - {fileID: 6230000000000000003}
   - {fileID: 6230000000000000004}
   - {fileID: 6230000000000000005}
+  - {fileID: 6230000000000000006}
   _installerPrefabs: []
   _autoRun: 1
   OnPreInstall:
@@ -199,3 +201,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe7acd6a772c01681c0277fc09e9a2a3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CarryInstaller
+--- !u!114 &6230000000000000006
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3077769266232370837}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3e99d2bb24c58f7445e6688c8578a3cd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::JerrycanInstaller
+  readoutPrefab: {fileID: 7500000000000005, guid: bc56aeab3d08d4a472f3fdfccbc3e47d, type: 3}

@@ -8,7 +8,9 @@ public interface IPlayerInput
     bool SprintHeld { get; }
     bool CrouchHeld { get; }
     bool InteractPressed { get; }
+    bool InteractHeld { get; }
     bool FlashlightPressed { get; }
+    bool DropPressed { get; }
     bool DropHeld { get; }
     bool DropReleased { get; }
 }

@@ -13,6 +13,8 @@ public class InteractionView : MonoBehaviour
     private readonly RaycastHit[] _hits = new RaycastHit[16];
     private InteractionService _interaction;
     private InteractionConfig _config;
+    private IInteractable _lastTarget;
+    private float _lostTime;
 
     [Inject]
     public void Construct(InteractionService interaction, InteractionConfig config)
@@ -26,7 +28,25 @@ public class InteractionView : MonoBehaviour
         if (_interaction == null)
             return;
 
-        _interaction.Tick(FindTarget());
+        _interaction.Tick(StableTarget(), Time.deltaTime);
+    }
+
+    private IInteractable StableTarget()
+    {
+        IInteractable target = FindTarget();
+        if (target != null)
+        {
+            _lastTarget = target;
+            _lostTime = 0f;
+            return target;
+        }
+
+        _lostTime += Time.deltaTime;
+        if (_lastTarget is UnityEngine.Object alive && alive != null && _lostTime < _config.TargetGrace)
+            return _lastTarget;
+
+        _lastTarget = null;
+        return null;
     }
 
     private IInteractable FindTarget()

@@ -24,6 +24,7 @@ public class CarDrivingService
     public bool IsDriven { get; set; }
     public float SpeedKmh { get; private set; }
     public bool HandbrakeEngaged { get; private set; } = true;
+    public bool CanBePushed => !IsDriven && !HandbrakeEngaged;
 
     public float SpeedometerKmh =>
         Mathf.Clamp(SpeedKmh, 0f, Mathf.Min(_config.SpeedometerMaxKmh, _gearboxConfig.TopSpeedKmh));
@@ -51,7 +52,7 @@ public class CarDrivingService
 
         if (!IsDriven)
         {
-            brake = _config.ParkingBrakeTorque;
+            brake = HandbrakeEngaged ? _config.ParkingBrakeTorque : 0f;
         }
         else if (throttle < 0f)
         {

@@ -10,20 +10,27 @@ public class InteractionService : IInputHintSource
         _input = input;
     }
 
+    public IInteractable Target => _target;
     public bool HasTarget => !string.IsNullOrEmpty(_target?.HintKey);
 
-    public void Tick(IInteractable target)
+    public void Tick(IInteractable target, float deltaTime)
     {
         _target = target;
 
-        if (target != null && _input.InteractPressed)
+        if (target == null)
+            return;
+
+        if (_input.InteractPressed)
             target.Interact();
+
+        if (_input.InteractHeld && target is IHoldInteractable holdable)
+            holdable.InteractHeld(deltaTime);
     }
 
     public void CollectHints(List<InputHint> hints)
     {
         string key = _target?.HintKey;
         if (!string.IsNullOrEmpty(key))
-            hints.Add(new InputHint("Interact", key));
+            hints.Add(new InputHint("Interact", key, true));
     }
 }
