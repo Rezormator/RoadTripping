@@ -476,6 +476,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: Car
       objectReference: {fileID: 0}
+    - target: {fileID: 7710000000000000009, guid: 5c557eda5f0775a48b3b8f8a38b1414a, type: 3}
+      propertyPath: frontSeat
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7710000000000000009, guid: 5c557eda5f0775a48b3b8f8a38b1414a, type: 3}
+      propertyPath: frontFloor
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7710000000000001003, guid: 5c557eda5f0775a48b3b8f8a38b1414a, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7710000000000002003, guid: 5c557eda5f0775a48b3b8f8a38b1414a, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8842515732747707599, guid: 5c557eda5f0775a48b3b8f8a38b1414a, type: 3}
       propertyPath: m_LocalPosition.x
       value: 18.33
@@ -1007,7 +1023,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 0001db71a8da43aea4ac7e88b774f586, type: 2}
+  - {fileID: 2100000, guid: c840ad6efcb54679ae91c169b142acfc, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

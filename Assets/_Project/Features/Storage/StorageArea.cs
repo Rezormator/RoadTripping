@@ -29,6 +29,18 @@ public class StorageArea : MonoBehaviour
 
     public Collider[] HostColliders { get; private set; } = Array.Empty<Collider>();
 
+    public bool IsEmpty
+    {
+        get
+        {
+            foreach (List<StorableItem> stack in _stacks)
+                if (stack.Count > 0)
+                    return false;
+
+            return true;
+        }
+    }
+
     private void Awake()
     {
         _stacks = new List<StorableItem>[tiles.x, tiles.y];
