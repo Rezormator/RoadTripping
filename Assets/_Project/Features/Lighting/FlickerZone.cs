@@ -12,13 +12,15 @@ public class FlickerZone : MonoBehaviour
     [SerializeField] private bool playOnce;
 
     private LightFlickerService _service;
+    private IPlayerEye _eye;
     private Collider _collider;
     private bool _wasInside;
     private bool _played;
 
     [Inject]
-    public void Construct(LightFlickerService service)
+    public void Construct(LightFlickerService service, IPlayerEye eye)
     {
+        _eye = eye;
         _service = service;
     }
 
@@ -30,11 +32,10 @@ public class FlickerZone : MonoBehaviour
 
     private void Update()
     {
-        Camera viewer = Camera.main;
-        if (viewer == null)
+        if (_eye == null)
             return;
 
-        Vector3 point = viewer.transform.position;
+        Vector3 point = _eye.EyePosition;
         bool inside = (_collider.ClosestPoint(point) - point).sqrMagnitude < 0.0001f;
 
         if (inside && !_wasInside && (!playOnce || !_played))

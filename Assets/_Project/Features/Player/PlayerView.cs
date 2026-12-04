@@ -2,7 +2,7 @@ using UnityEngine;
 using Zenject;
 
 [RequireComponent(typeof(CharacterController))]
-public class PlayerView : MonoBehaviour, IPlayerSeating, ILoopTraveler
+public class PlayerView : MonoBehaviour, IPlayerSeating, ILoopTraveler, IPlayerEye
 {
     [SerializeField] private Transform cameraRoot;
     [SerializeField] private CameraEffectsView cameraEffects;
@@ -17,6 +17,7 @@ public class PlayerView : MonoBehaviour, IPlayerSeating, ILoopTraveler
     public event System.Action SittingDown;
 
     public bool IsSeated => _player != null && _player.IsSeated;
+    public Vector3 EyePosition => cameraRoot.position;
     public Vector3 Position => Vehicle?.Position ?? transform.position;
     public Quaternion Rotation => Vehicle?.Rotation ?? transform.rotation;
     public Vector3 Velocity => Vehicle?.Velocity ?? (_player != null ? _player.Velocity : Vector3.zero);

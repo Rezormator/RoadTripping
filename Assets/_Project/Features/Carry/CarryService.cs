@@ -31,6 +31,18 @@ public class CarryService : IInputHintSource
         return item.Size == CarrySize.Large ? IsEmpty : _hands[0] == null || _hands[1] == null;
     }
 
+    public bool TryGetPickupHand(Carryable item, out Hand hand)
+    {
+        hand = Active;
+        if (!CanPickUp(item))
+            return false;
+
+        if (item.Size == CarrySize.Small && Held != null)
+            hand = Other(Active);
+
+        return true;
+    }
+
     public void PickUp(Carryable item)
     {
         if (!CanPickUp(item))
