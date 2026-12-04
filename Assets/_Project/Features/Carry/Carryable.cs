@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.Rendering;
 using Zenject;
@@ -18,8 +19,14 @@ public class Carryable : MonoBehaviour, IInteractable
     private int[] _layers;
     private Rigidbody _body;
     private RigidbodyInterpolation _interpolation;
+    private Vector3 _scale;
+    private IPickupBlocker _blocker;
 
-    public string HintKey => _carry != null && _carry.CanPickUp ? "hint.pickup" : null;
+    public event Action Attached;
+
+    private bool Blocked => _blocker != null && _blocker.BlocksPickup;
+
+    public string HintKey => _carry != null && _carry.CanPickUp && !Blocked ? "hint.pickup" : null;
 
     [Inject]
     public void Construct(CarryService carry)
@@ -40,20 +47,26 @@ public class Carryable : MonoBehaviour, IInteractable
             _layers[i] = _parts[i].gameObject.layer;
         _body = GetComponent<Rigidbody>();
         _interpolation = _body.interpolation;
+        _scale = transform.lossyScale;
+        _blocker = GetComponent<IPickupBlocker>();
     }
 
     public void Interact()
     {
-        _carry?.PickUp(this);
+        if (!Blocked)
+            _carry?.PickUp(this);
     }
 
     public void Attach(Transform hand)
     {
+        Attached?.Invoke();
         _body.isKinematic = true;
         _body.interpolation = RigidbodyInterpolation.None;
         SetColliders(false);
         SetHeld(true);
         transform.SetParent(hand, false);
+        Vector3 handScale = hand.lossyScale;
+        transform.localScale = new Vector3(_scale.x / handScale.x, _scale.y / handScale.y, _scale.z / handScale.z);
         transform.localPosition = holdPosition;
         transform.localRotation = Quaternion.Euler(holdRotation);
     }
@@ -68,6 +81,15 @@ public class Carryable : MonoBehaviour, IInteractable
         _body.isKinematic = false;
         _body.linearVelocity = velocity;
         _body.angularVelocity = Vector3.zero;
+    }
+
+    public void Place(Transform parent, Vector3 position, Quaternion rotation)
+    {
+        transform.SetParent(parent, true);
+        transform.SetPositionAndRotation(position, rotation);
+        SetColliders(true);
+        SetHeld(false);
+        _body.isKinematic = true;
     }
 
     private void SetHeld(bool held)

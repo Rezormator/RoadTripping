@@ -13,4 +13,5 @@ public class BlockedPlayerInput : IPlayerInput
     public bool DropPressed => false;
     public bool DropHeld => false;
     public bool DropReleased => false;
+    public bool RotatePressed => false;
 }

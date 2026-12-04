@@ -53,6 +53,10 @@ MonoBehaviour:
     <Value>k__BackingField: "Pour fuel"
   - <Key>k__BackingField: hint.push
     <Value>k__BackingField: "Push"
+  - <Key>k__BackingField: hint.place
+    <Value>k__BackingField: "Place"
+  - <Key>k__BackingField: hint.rotate
+    <Value>k__BackingField: "Rotate"
   - <Key>k__BackingField: readout.jerrycan
     <Value>k__BackingField: "Jerrycan"
   - <Key>k__BackingField: readout.tank

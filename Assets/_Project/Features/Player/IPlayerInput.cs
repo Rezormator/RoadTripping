@@ -13,4 +13,5 @@ public interface IPlayerInput
     bool DropPressed { get; }
     bool DropHeld { get; }
     bool DropReleased { get; }
+    bool RotatePressed { get; }
 }
