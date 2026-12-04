@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 [RequireComponent(typeof(Carryable))]
@@ -7,6 +8,8 @@ public class StorableItem : MonoBehaviour, IPickupBlocker
     [SerializeField] private bool stackable = true;
 
     private Carryable _carryable;
+    private Collider[] _colliders;
+    private Collider[] _ignored = Array.Empty<Collider>();
     private StorageArea _area;
     private RectInt _rect;
 
@@ -22,6 +25,7 @@ public class StorableItem : MonoBehaviour, IPickupBlocker
     private void Awake()
     {
         _carryable = GetComponent<Carryable>();
+        _colliders = GetComponentsInChildren<Collider>();
         _carryable.Attached += Remove;
     }
 
@@ -39,6 +43,8 @@ public class StorableItem : MonoBehaviour, IPickupBlocker
         _rect = rect;
         _area = area;
         area.Add(this, rect);
+        _ignored = area.HostColliders;
+        IgnoreHost(true);
     }
 
     private void Remove()
@@ -46,7 +52,17 @@ public class StorableItem : MonoBehaviour, IPickupBlocker
         if (_area == null)
             return;
 
+        IgnoreHost(false);
+        _ignored = Array.Empty<Collider>();
         _area.Remove(this, _rect);
         _area = null;
+    }
+
+    private void IgnoreHost(bool ignore)
+    {
+        foreach (Collider own in _colliders)
+            foreach (Collider other in _ignored)
+                if (other != null && other.enabled && other.gameObject.activeInHierarchy)
+                    Physics.IgnoreCollision(own, other, ignore);
     }
 }

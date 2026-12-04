@@ -19,6 +19,7 @@ public class Carryable : MonoBehaviour, IInteractable
     private int[] _layers;
     private Rigidbody _body;
     private RigidbodyInterpolation _interpolation;
+    private Vector3 _scale;
     private IPickupBlocker _blocker;
 
     public event Action Attached;
@@ -46,6 +47,7 @@ public class Carryable : MonoBehaviour, IInteractable
             _layers[i] = _parts[i].gameObject.layer;
         _body = GetComponent<Rigidbody>();
         _interpolation = _body.interpolation;
+        _scale = transform.lossyScale;
         _blocker = GetComponent<IPickupBlocker>();
     }
 
@@ -57,14 +59,16 @@ public class Carryable : MonoBehaviour, IInteractable
 
     public void Attach(Transform hand)
     {
+        Attached?.Invoke();
         _body.isKinematic = true;
         _body.interpolation = RigidbodyInterpolation.None;
         SetColliders(false);
         SetHeld(true);
         transform.SetParent(hand, false);
+        Vector3 handScale = hand.lossyScale;
+        transform.localScale = new Vector3(_scale.x / handScale.x, _scale.y / handScale.y, _scale.z / handScale.z);
         transform.localPosition = holdPosition;
         transform.localRotation = Quaternion.Euler(holdRotation);
-        Attached?.Invoke();
     }
 
     public void Drop(Vector3 position, Vector3 velocity)

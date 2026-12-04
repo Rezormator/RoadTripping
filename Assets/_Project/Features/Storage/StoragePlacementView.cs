@@ -10,11 +10,13 @@ public class StoragePlacementView : MonoBehaviour
 
     [SerializeField] private Transform viewPoint;
     [SerializeField] private Material overlay;
+    [SerializeField] private LayerMask mask = ~0;
     [SerializeField] private Color dimTile = new(1f, 1f, 1f, 0.12f);
     [SerializeField] private Color validTile = new(1f, 1f, 1f, 0.6f);
     [SerializeField] private Color invalidTile = new(1f, 0.15f, 0.15f, 0.6f);
     [SerializeField] private Color validGhost = new(1f, 1f, 1f, 0.3f);
     [SerializeField] private Color invalidGhost = new(1f, 0.15f, 0.15f, 0.3f);
+    [SerializeField] private float fadeTime = 0.2f;
 
     private CarryService _carry;
     private IPlayerInput _input;
@@ -58,7 +60,11 @@ public class StoragePlacementView : MonoBehaviour
 
         StorableItem item = _carry.CanUseHands ? _carry.Held.GetComponent<StorableItem>() : null;
         if (item == null)
+        {
+            foreach (StorageArea area in StorageArea.All)
+                area.Draw(overlay, _tileBlock, false, 0f, default, false, dimTile, validTile, fadeTime);
             return;
+        }
 
         if (_carry.Held != _rotatedItem)
         {
@@ -80,7 +86,8 @@ public class StoragePlacementView : MonoBehaviour
         }
 
         foreach (StorageArea area in StorageArea.All)
-            area.Draw(overlay, _tileBlock, item.Height, rect, area == target, dimTile, valid ? validTile : invalidTile);
+            area.Draw(overlay, _tileBlock, true, item.Height, rect, area == target, dimTile, valid ? validTile : invalidTile,
+                      fadeTime);
 
         if (target == null)
             return;
@@ -100,12 +107,11 @@ public class StoragePlacementView : MonoBehaviour
     {
         point = default;
         level = 0;
-        if (!Physics.Raycast(viewPoint.position, viewPoint.forward, out RaycastHit hit, _config.Distance, _config.Mask,
+        if (!Physics.Raycast(viewPoint.position, viewPoint.forward, out RaycastHit hit, _config.Distance, mask,
                              QueryTriggerInteraction.Ignore))
             return null;
 
-        StorageArea area = hit.collider.GetComponentInParent<StorageArea>();
-        return area != null && area.TryGetCell(hit.point, hit.normal, out point, out level) ? area : null;
+        return StorageArea.Find(hit, out point, out level);
     }
 
     private void DrawGhost(StorableItem item, Pose pose, bool valid)
@@ -118,7 +124,7 @@ public class StoragePlacementView : MonoBehaviour
             receiveShadows = false
         };
 
-        Matrix4x4 root = Matrix4x4.TRS(pose.position, pose.rotation, Vector3.one) * item.transform.worldToLocalMatrix;
+        Matrix4x4 root = Matrix4x4.TRS(pose.position, pose.rotation, item.transform.lossyScale) * item.transform.worldToLocalMatrix;
         foreach (MeshFilter part in _ghostParts)
             if (part.sharedMesh != null)
                 Graphics.RenderMesh(parameters, part.sharedMesh, 0, root * part.transform.localToWorldMatrix);

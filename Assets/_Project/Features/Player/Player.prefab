@@ -523,8 +523,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StoragePlacementView
   viewPoint: {fileID: 7077533031544751125}
   overlay: {fileID: 2100000, guid: 23af9e5c9a6be901a62b3795ff12e0a2, type: 2}
+  mask:
+    serializedVersion: 2
+    m_Bits: 4294966015
   dimTile: {r: 1, g: 1, b: 1, a: 0.12}
   validTile: {r: 1, g: 1, b: 1, a: 0.6}
   invalidTile: {r: 1, g: 0.15, b: 0.15, a: 0.6}
   validGhost: {r: 1, g: 1, b: 1, a: 0.3}
   invalidGhost: {r: 1, g: 0.15, b: 0.15, a: 0.3}
+  fadeTime: 0.2

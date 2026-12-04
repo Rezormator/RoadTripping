@@ -9,7 +9,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7600000000000002}
-  - component: {fileID: 7600000000000003}
   m_Layer: 0
   m_Name: TrunkTestRig
   m_TagString: Untagged
@@ -49,15 +48,14 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7600000000000001}
+  m_GameObject: {fileID: 7600000000000011}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c6e3f986985675e359f43fcf0a877d54, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StorageArea
-  floor: {fileID: 7600000000000012}
-  ceiling: {fileID: 7600000000000032}
   tiles: {x: 15, y: 5}
+  height: 1
 --- !u!1 &7600000000000011
 GameObject:
   m_ObjectHideFlags: 0
@@ -68,6 +66,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7600000000000012}
   - component: {fileID: 7600000000000013}
+  - component: {fileID: 7600000000000003}
   m_Layer: 0
   m_Name: TrunkFloor
   m_TagString: Untagged
@@ -289,7 +288,7 @@ GameObject:
   - component: {fileID: 7600000000001105}
   - component: {fileID: 7600000000001106}
   m_Layer: 0
-  m_Name: Box01_3x3x3
+  m_Name: Box01_4x4x4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -304,7 +303,7 @@ Transform:
   m_GameObject: {fileID: 7600000000001101}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2.45, y: 0, z: -1.2}
+  m_LocalPosition: {x: -3.4, y: 0, z: -1.2}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -318,7 +317,7 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7600000000001101}
   serializedVersion: 5
-  m_Mass: 5.4
+  m_Mass: 12.8
   m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
@@ -356,8 +355,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.3, y: 0.3, z: 0.3}
-  m_Center: {x: 0, y: 0.15, z: 0}
+  m_Size: {x: 0.4, y: 0.4, z: 0.4}
+  m_Center: {x: 0, y: 0.2, z: 0}
 --- !u!114 &7600000000001105
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -370,7 +369,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 952721b0137f8c3282be21e09ddb1efa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Carryable
-  holdPosition: {x: 0, y: -0.15, z: 0.15}
+  holdPosition: {x: 0, y: -0.2, z: 0.2}
   holdRotation: {x: 0, y: 0, z: 0}
 --- !u!114 &7600000000001106
 MonoBehaviour:
@@ -384,7 +383,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 893c932651959f03a24b826f690a9b74, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StorableItem
-  size: {x: 3, y: 3, z: 3}
+  size: {x: 4, y: 4, z: 4}
   stackable: 1
 --- !u!1 &7600000000001107
 GameObject:
@@ -413,8 +412,8 @@ Transform:
   m_GameObject: {fileID: 7600000000001107}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.15, z: 0}
-  m_LocalScale: {x: 0.3, y: 0.3, z: 0.3}
+  m_LocalPosition: {x: 0, y: 0.2, z: 0}
+  m_LocalScale: {x: 0.3873, y: 0.4, z: 0.3832}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 7600000000001102}
@@ -482,7 +481,7 @@ GameObject:
   - component: {fileID: 7600000000001205}
   - component: {fileID: 7600000000001206}
   m_Layer: 0
-  m_Name: Box02_4x2x3
+  m_Name: Box02_5x3x4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -497,7 +496,7 @@ Transform:
   m_GameObject: {fileID: 7600000000001201}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.85, y: 0, z: -1.2}
+  m_LocalPosition: {x: -2.7, y: 0, z: -1.2}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -511,7 +510,7 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7600000000001201}
   serializedVersion: 5
-  m_Mass: 4.8
+  m_Mass: 12.0
   m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
@@ -549,8 +548,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.4, y: 0.2, z: 0.3}
-  m_Center: {x: 0, y: 0.1, z: 0}
+  m_Size: {x: 0.5, y: 0.3, z: 0.4}
+  m_Center: {x: 0, y: 0.15, z: 0}
 --- !u!114 &7600000000001205
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -563,7 +562,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 952721b0137f8c3282be21e09ddb1efa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Carryable
-  holdPosition: {x: 0, y: -0.1, z: 0.15}
+  holdPosition: {x: 0, y: -0.15, z: 0.2}
   holdRotation: {x: 0, y: 0, z: 0}
 --- !u!114 &7600000000001206
 MonoBehaviour:
@@ -577,7 +576,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 893c932651959f03a24b826f690a9b74, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StorableItem
-  size: {x: 4, y: 2, z: 3}
+  size: {x: 5, y: 3, z: 4}
   stackable: 1
 --- !u!1 &7600000000001207
 GameObject:
@@ -606,8 +605,8 @@ Transform:
   m_GameObject: {fileID: 7600000000001207}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.1, z: 0}
-  m_LocalScale: {x: 0.4, y: 0.2, z: 0.3}
+  m_LocalPosition: {x: 0, y: 0.15, z: 0}
+  m_LocalScale: {x: 0.4873, y: 0.3, z: 0.3887}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 7600000000001202}
@@ -675,7 +674,7 @@ GameObject:
   - component: {fileID: 7600000000001305}
   - component: {fileID: 7600000000001306}
   m_Layer: 0
-  m_Name: Box03_2x2x2
+  m_Name: Box03_3x3x3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -690,7 +689,7 @@ Transform:
   m_GameObject: {fileID: 7600000000001301}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.3, y: 0, z: -1.2}
+  m_LocalPosition: {x: -2.05, y: 0, z: -1.2}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -704,7 +703,7 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7600000000001301}
   serializedVersion: 5
-  m_Mass: 1.6
+  m_Mass: 5.4
   m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
@@ -742,8 +741,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.2, y: 0.2, z: 0.2}
-  m_Center: {x: 0, y: 0.1, z: 0}
+  m_Size: {x: 0.3, y: 0.3, z: 0.3}
+  m_Center: {x: 0, y: 0.15, z: 0}
 --- !u!114 &7600000000001305
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -756,7 +755,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 952721b0137f8c3282be21e09ddb1efa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Carryable
-  holdPosition: {x: 0, y: -0.1, z: 0.1}
+  holdPosition: {x: 0, y: -0.15, z: 0.15}
   holdRotation: {x: 0, y: 0, z: 0}
 --- !u!114 &7600000000001306
 MonoBehaviour:
@@ -770,7 +769,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 893c932651959f03a24b826f690a9b74, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StorableItem
-  size: {x: 2, y: 2, z: 2}
+  size: {x: 3, y: 3, z: 3}
   stackable: 1
 --- !u!1 &7600000000001307
 GameObject:
@@ -799,8 +798,8 @@ Transform:
   m_GameObject: {fileID: 7600000000001307}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.1, z: 0}
-  m_LocalScale: {x: 0.2, y: 0.2, z: 0.2}
+  m_LocalPosition: {x: 0, y: 0.15, z: 0}
+  m_LocalScale: {x: 0.2851, y: 0.3, z: 0.287}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 7600000000001302}
@@ -868,7 +867,7 @@ GameObject:
   - component: {fileID: 7600000000001405}
   - component: {fileID: 7600000000001406}
   m_Layer: 0
-  m_Name: Box04_5x3x4
+  m_Name: Box04_6x4x5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -883,7 +882,7 @@ Transform:
   m_GameObject: {fileID: 7600000000001401}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.7, y: 0, z: -1.2}
+  m_LocalPosition: {x: -1.35, y: 0, z: -1.2}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -897,7 +896,7 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7600000000001401}
   serializedVersion: 5
-  m_Mass: 12.0
+  m_Mass: 24.0
   m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
@@ -935,8 +934,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.5, y: 0.3, z: 0.4}
-  m_Center: {x: 0, y: 0.15, z: 0}
+  m_Size: {x: 0.6, y: 0.4, z: 0.5}
+  m_Center: {x: 0, y: 0.2, z: 0}
 --- !u!114 &7600000000001405
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -949,7 +948,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 952721b0137f8c3282be21e09ddb1efa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Carryable
-  holdPosition: {x: 0, y: -0.15, z: 0.2}
+  holdPosition: {x: 0, y: -0.2, z: 0.25}
   holdRotation: {x: 0, y: 0, z: 0}
 --- !u!114 &7600000000001406
 MonoBehaviour:
@@ -963,7 +962,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 893c932651959f03a24b826f690a9b74, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StorableItem
-  size: {x: 5, y: 3, z: 4}
+  size: {x: 6, y: 4, z: 5}
   stackable: 1
 --- !u!1 &7600000000001407
 GameObject:
@@ -992,8 +991,8 @@ Transform:
   m_GameObject: {fileID: 7600000000001407}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.15, z: 0}
-  m_LocalScale: {x: 0.5, y: 0.3, z: 0.4}
+  m_LocalPosition: {x: 0, y: 0.2, z: 0}
+  m_LocalScale: {x: 0.5884, y: 0.4, z: 0.4828}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 7600000000001402}
@@ -1061,7 +1060,7 @@ GameObject:
   - component: {fileID: 7600000000001505}
   - component: {fileID: 7600000000001506}
   m_Layer: 0
-  m_Name: Box05_6x4x3
+  m_Name: Box05_7x5x4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1076,7 +1075,7 @@ Transform:
   m_GameObject: {fileID: 7600000000001501}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.1, y: 0, z: -1.2}
+  m_LocalPosition: {x: -0.45, y: 0, z: -1.2}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1090,7 +1089,7 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7600000000001501}
   serializedVersion: 5
-  m_Mass: 14.4
+  m_Mass: 28.0
   m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
@@ -1128,8 +1127,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.6, y: 0.4, z: 0.3}
-  m_Center: {x: 0, y: 0.2, z: 0}
+  m_Size: {x: 0.7, y: 0.5, z: 0.4}
+  m_Center: {x: 0, y: 0.25, z: 0}
 --- !u!114 &7600000000001505
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1142,7 +1141,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 952721b0137f8c3282be21e09ddb1efa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Carryable
-  holdPosition: {x: 0, y: -0.2, z: 0.15}
+  holdPosition: {x: 0, y: -0.25, z: 0.2}
   holdRotation: {x: 0, y: 0, z: 0}
 --- !u!114 &7600000000001506
 MonoBehaviour:
@@ -1156,7 +1155,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 893c932651959f03a24b826f690a9b74, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StorableItem
-  size: {x: 6, y: 4, z: 3}
+  size: {x: 7, y: 5, z: 4}
   stackable: 1
 --- !u!1 &7600000000001507
 GameObject:
@@ -1185,8 +1184,8 @@ Transform:
   m_GameObject: {fileID: 7600000000001507}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.2, z: 0}
-  m_LocalScale: {x: 0.6, y: 0.4, z: 0.3}
+  m_LocalPosition: {x: 0, y: 0.25, z: 0}
+  m_LocalScale: {x: 0.6899, y: 0.5, z: 0.3891}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 7600000000001502}
@@ -1254,7 +1253,7 @@ GameObject:
   - component: {fileID: 7600000000001605}
   - component: {fileID: 7600000000001606}
   m_Layer: 0
-  m_Name: Box06_1x1x3
+  m_Name: Box06_2x2x5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1269,7 +1268,7 @@ Transform:
   m_GameObject: {fileID: 7600000000001601}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.7, y: 0, z: -1.2}
+  m_LocalPosition: {x: 0.25, y: 0, z: -1.2}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1283,7 +1282,7 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7600000000001601}
   serializedVersion: 5
-  m_Mass: 1.0
+  m_Mass: 4.0
   m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
@@ -1321,8 +1320,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.1, y: 0.1, z: 0.3}
-  m_Center: {x: 0, y: 0.05, z: 0}
+  m_Size: {x: 0.2, y: 0.2, z: 0.5}
+  m_Center: {x: 0, y: 0.1, z: 0}
 --- !u!114 &7600000000001605
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1335,7 +1334,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 952721b0137f8c3282be21e09ddb1efa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Carryable
-  holdPosition: {x: 0, y: -0.05, z: 0.15}
+  holdPosition: {x: 0, y: -0.1, z: 0.25}
   holdRotation: {x: 0, y: 0, z: 0}
 --- !u!114 &7600000000001606
 MonoBehaviour:
@@ -1349,7 +1348,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 893c932651959f03a24b826f690a9b74, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StorableItem
-  size: {x: 1, y: 1, z: 3}
+  size: {x: 2, y: 2, z: 5}
   stackable: 0
 --- !u!1 &7600000000001607
 GameObject:
@@ -1378,8 +1377,8 @@ Transform:
   m_GameObject: {fileID: 7600000000001607}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.05, z: 0}
-  m_LocalScale: {x: 0.1, y: 0.1, z: 0.3}
+  m_LocalPosition: {x: 0, y: 0.1, z: 0}
+  m_LocalScale: {x: 0.1822, y: 0.2, z: 0.4811}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 7600000000001602}
@@ -1447,7 +1446,7 @@ GameObject:
   - component: {fileID: 7600000000001705}
   - component: {fileID: 7600000000001706}
   m_Layer: 0
-  m_Name: Box07_3x5x2
+  m_Name: Box07_4x6x3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1462,7 +1461,7 @@ Transform:
   m_GameObject: {fileID: 7600000000001701}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.15, y: 0, z: -1.2}
+  m_LocalPosition: {x: 0.8, y: 0, z: -1.2}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1476,7 +1475,7 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7600000000001701}
   serializedVersion: 5
-  m_Mass: 6.0
+  m_Mass: 14.4
   m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
@@ -1514,8 +1513,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.3, y: 0.5, z: 0.2}
-  m_Center: {x: 0, y: 0.25, z: 0}
+  m_Size: {x: 0.4, y: 0.6, z: 0.3}
+  m_Center: {x: 0, y: 0.3, z: 0}
 --- !u!114 &7600000000001705
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1528,7 +1527,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 952721b0137f8c3282be21e09ddb1efa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Carryable
-  holdPosition: {x: 0, y: -0.25, z: 0.1}
+  holdPosition: {x: 0, y: -0.3, z: 0.15}
   holdRotation: {x: 0, y: 0, z: 0}
 --- !u!114 &7600000000001706
 MonoBehaviour:
@@ -1542,7 +1541,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 893c932651959f03a24b826f690a9b74, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StorableItem
-  size: {x: 3, y: 5, z: 2}
+  size: {x: 4, y: 6, z: 3}
   stackable: 0
 --- !u!1 &7600000000001707
 GameObject:
@@ -1571,8 +1570,8 @@ Transform:
   m_GameObject: {fileID: 7600000000001707}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.25, z: 0}
-  m_LocalScale: {x: 0.3, y: 0.5, z: 0.2}
+  m_LocalPosition: {x: 0, y: 0.3, z: 0}
+  m_LocalScale: {x: 0.3847, y: 0.6, z: 0.2811}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 7600000000001702}
@@ -1640,7 +1639,7 @@ GameObject:
   - component: {fileID: 7600000000001805}
   - component: {fileID: 7600000000001806}
   m_Layer: 0
-  m_Name: Box08_4x4x4
+  m_Name: Box08_5x5x5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1655,7 +1654,7 @@ Transform:
   m_GameObject: {fileID: 7600000000001801}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.75, y: 0, z: -1.2}
+  m_LocalPosition: {x: 1.5, y: 0, z: -1.2}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1669,7 +1668,7 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7600000000001801}
   serializedVersion: 5
-  m_Mass: 12.8
+  m_Mass: 25.0
   m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
@@ -1707,8 +1706,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.4, y: 0.4, z: 0.4}
-  m_Center: {x: 0, y: 0.2, z: 0}
+  m_Size: {x: 0.5, y: 0.5, z: 0.5}
+  m_Center: {x: 0, y: 0.25, z: 0}
 --- !u!114 &7600000000001805
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1721,7 +1720,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 952721b0137f8c3282be21e09ddb1efa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Carryable
-  holdPosition: {x: 0, y: -0.2, z: 0.2}
+  holdPosition: {x: 0, y: -0.25, z: 0.25}
   holdRotation: {x: 0, y: 0, z: 0}
 --- !u!114 &7600000000001806
 MonoBehaviour:
@@ -1735,7 +1734,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 893c932651959f03a24b826f690a9b74, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StorableItem
-  size: {x: 4, y: 4, z: 4}
+  size: {x: 5, y: 5, z: 5}
   stackable: 1
 --- !u!1 &7600000000001807
 GameObject:
@@ -1764,8 +1763,8 @@ Transform:
   m_GameObject: {fileID: 7600000000001807}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.2, z: 0}
-  m_LocalScale: {x: 0.4, y: 0.4, z: 0.4}
+  m_LocalPosition: {x: 0, y: 0.25, z: 0}
+  m_LocalScale: {x: 0.4871, y: 0.5, z: 0.4859}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 7600000000001802}
@@ -1833,7 +1832,7 @@ GameObject:
   - component: {fileID: 7600000000001905}
   - component: {fileID: 7600000000001906}
   m_Layer: 0
-  m_Name: Box09_2x1x5
+  m_Name: Box09_3x2x6
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1848,7 +1847,7 @@ Transform:
   m_GameObject: {fileID: 7600000000001901}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 2.3, y: 0, z: -1.2}
+  m_LocalPosition: {x: 2.15, y: 0, z: -1.2}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1862,7 +1861,7 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7600000000001901}
   serializedVersion: 5
-  m_Mass: 2.0
+  m_Mass: 7.2
   m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
@@ -1900,8 +1899,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.2, y: 0.1, z: 0.5}
-  m_Center: {x: 0, y: 0.05, z: 0}
+  m_Size: {x: 0.3, y: 0.2, z: 0.6}
+  m_Center: {x: 0, y: 0.1, z: 0}
 --- !u!114 &7600000000001905
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1914,7 +1913,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 952721b0137f8c3282be21e09ddb1efa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Carryable
-  holdPosition: {x: 0, y: -0.05, z: 0.25}
+  holdPosition: {x: 0, y: -0.1, z: 0.3}
   holdRotation: {x: 0, y: 0, z: 0}
 --- !u!114 &7600000000001906
 MonoBehaviour:
@@ -1928,7 +1927,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 893c932651959f03a24b826f690a9b74, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StorableItem
-  size: {x: 2, y: 1, z: 5}
+  size: {x: 3, y: 2, z: 6}
   stackable: 1
 --- !u!1 &7600000000001907
 GameObject:
@@ -1957,8 +1956,8 @@ Transform:
   m_GameObject: {fileID: 7600000000001907}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.05, z: 0}
-  m_LocalScale: {x: 0.2, y: 0.1, z: 0.5}
+  m_LocalPosition: {x: 0, y: 0.1, z: 0}
+  m_LocalScale: {x: 0.2898, y: 0.2, z: 0.5894}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 7600000000001902}
@@ -2026,7 +2025,7 @@ GameObject:
   - component: {fileID: 7600000000002005}
   - component: {fileID: 7600000000002006}
   m_Layer: 0
-  m_Name: Box10_7x2x4
+  m_Name: Box10_8x3x5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2041,7 +2040,7 @@ Transform:
   m_GameObject: {fileID: 7600000000002001}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 3, y: 0, z: -1.2}
+  m_LocalPosition: {x: 2.95, y: 0, z: -1.2}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -2055,7 +2054,7 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7600000000002001}
   serializedVersion: 5
-  m_Mass: 11.2
+  m_Mass: 24.0
   m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
@@ -2093,8 +2092,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.7, y: 0.2, z: 0.4}
-  m_Center: {x: 0, y: 0.1, z: 0}
+  m_Size: {x: 0.8, y: 0.3, z: 0.5}
+  m_Center: {x: 0, y: 0.15, z: 0}
 --- !u!114 &7600000000002005
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2107,7 +2106,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 952721b0137f8c3282be21e09ddb1efa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Carryable
-  holdPosition: {x: 0, y: -0.1, z: 0.2}
+  holdPosition: {x: 0, y: -0.15, z: 0.25}
   holdRotation: {x: 0, y: 0, z: 0}
 --- !u!114 &7600000000002006
 MonoBehaviour:
@@ -2121,7 +2120,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 893c932651959f03a24b826f690a9b74, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StorableItem
-  size: {x: 7, y: 2, z: 4}
+  size: {x: 8, y: 3, z: 5}
   stackable: 1
 --- !u!1 &7600000000002007
 GameObject:
@@ -2150,8 +2149,8 @@ Transform:
   m_GameObject: {fileID: 7600000000002007}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.1, z: 0}
-  m_LocalScale: {x: 0.7, y: 0.2, z: 0.4}
+  m_LocalPosition: {x: 0, y: 0.15, z: 0}
+  m_LocalScale: {x: 0.7865, y: 0.3, z: 0.4851}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 7600000000002002}
