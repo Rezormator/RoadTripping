@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.Rendering;
 using Zenject;
@@ -18,8 +19,13 @@ public class Carryable : MonoBehaviour, IInteractable
     private int[] _layers;
     private Rigidbody _body;
     private RigidbodyInterpolation _interpolation;
+    private IPickupBlocker _blocker;
 
-    public string HintKey => _carry != null && _carry.CanPickUp ? "hint.pickup" : null;
+    public event Action Attached;
+
+    private bool Blocked => _blocker != null && _blocker.BlocksPickup;
+
+    public string HintKey => _carry != null && _carry.CanPickUp && !Blocked ? "hint.pickup" : null;
 
     [Inject]
     public void Construct(CarryService carry)
@@ -40,11 +46,13 @@ public class Carryable : MonoBehaviour, IInteractable
             _layers[i] = _parts[i].gameObject.layer;
         _body = GetComponent<Rigidbody>();
         _interpolation = _body.interpolation;
+        _blocker = GetComponent<IPickupBlocker>();
     }
 
     public void Interact()
     {
-        _carry?.PickUp(this);
+        if (!Blocked)
+            _carry?.PickUp(this);
     }
 
     public void Attach(Transform hand)
@@ -56,6 +64,7 @@ public class Carryable : MonoBehaviour, IInteractable
         transform.SetParent(hand, false);
         transform.localPosition = holdPosition;
         transform.localRotation = Quaternion.Euler(holdRotation);
+        Attached?.Invoke();
     }
 
     public void Drop(Vector3 position, Vector3 velocity)
@@ -68,6 +77,15 @@ public class Carryable : MonoBehaviour, IInteractable
         _body.isKinematic = false;
         _body.linearVelocity = velocity;
         _body.angularVelocity = Vector3.zero;
+    }
+
+    public void Place(Transform parent, Vector3 position, Quaternion rotation)
+    {
+        transform.SetParent(parent, true);
+        transform.SetPositionAndRotation(position, rotation);
+        SetColliders(true);
+        SetHeld(false);
+        _body.isKinematic = true;
     }
 
     private void SetHeld(bool held)

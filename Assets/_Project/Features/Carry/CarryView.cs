@@ -60,6 +60,9 @@ public class CarryView : MonoBehaviour
             _attached.Attach(transform);
         }
 
+        if (_carry.Held == null)
+            _attached = null;
+
         _carry.Tick(Time.deltaTime);
         transform.localPosition = _holdPosition + Vector3.back * (pullBack * Charge());
 
