@@ -41,7 +41,6 @@ public class PostEffectsView : MonoBehaviour
         _volume.priority = 100f;
         _volume.sharedProfile = _profile;
 
-        EnableCameraPostProcessing();
         Apply();
     }
 
@@ -94,12 +93,5 @@ public class PostEffectsView : MonoBehaviour
 
         _tonemapping.active = config.Tonemapping;
         _tonemapping.mode.Override(TonemappingMode.ACES);
-    }
-
-    private static void EnableCameraPostProcessing()
-    {
-        Camera camera = Camera.main;
-        if (camera != null && camera.TryGetComponent(out UniversalAdditionalCameraData data))
-            data.renderPostProcessing = true;
     }
 }
