@@ -23,13 +23,15 @@ public class HandSlotsView : UIView
     [SerializeField] private Color labelColor = new(1f, 1f, 1f, 0.9f);
 
     private CarryService _carry;
+    private IPlayerSeating _seating;
     private ILocalizationService _localization;
     private Slot _left;
     private Slot _right;
 
     [Inject]
-    public void Construct(CarryService carry, ILocalizationService localization)
+    public void Construct(CarryService carry, ILocalizationService localization, IPlayerSeating seating)
     {
+        _seating = seating;
         _carry = carry;
         _localization = localization;
     }
@@ -45,6 +47,10 @@ public class HandSlotsView : UIView
     {
         if (_carry == null)
             return;
+
+        bool visible = !_seating.IsSeated;
+        if (IsVisible != visible)
+            SetVisible(visible);
 
         bool large = _carry.HasLargeItem;
         Layout(_left, large ? 0f : -(slotSize + spacing) * 0.5f, large ? slotSize * 2f + spacing : slotSize);
