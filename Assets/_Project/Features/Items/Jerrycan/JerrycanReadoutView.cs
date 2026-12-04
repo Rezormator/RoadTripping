@@ -53,7 +53,7 @@ public class JerrycanReadoutView : MonoBehaviour
         _canLiters = canLiters;
         _tankLiters = tankLiters;
 
-        string text = string.Format(CultureInfo.InvariantCulture, "{0} {1:0.0} L", _localization.Get("readout.jerrycan"), canLiters);
+        string text = string.Format(CultureInfo.InvariantCulture, "{0} {1:0.0} / {2:0} L", _localization.Get("readout.jerrycan"), canLiters, _can.Capacity);
         if (tank != null)
             text += string.Format(CultureInfo.InvariantCulture, "\n{0} {1:0.0} / {2:0} L", _localization.Get("readout.tank"), tankLiters, tank.Capacity);
 

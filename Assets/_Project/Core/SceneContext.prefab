@@ -228,3 +228,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0679c8f2230acedf01008b1b8879d4b0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StorageInstaller
+  config: {fileID: 11400000, guid: 40df5ce5a6168961c4a2899d70805d14, type: 2}

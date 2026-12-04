@@ -34,6 +34,7 @@ public class PlayerService
 
     public float HorizontalSpeed => _movement.HorizontalSpeed;
     public Vector3 CameraOffset => _bob.Offset;
+    public float CameraRoll => _bob.Roll;
 
     public void Tick(bool isGrounded, bool canStand, float deltaTime)
     {

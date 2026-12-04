@@ -16,8 +16,8 @@ public class StorableItem : MonoBehaviour, IPickupBlocker
     public Vector3Int Size => size;
     public bool Stackable => stackable;
     public int Level { get; private set; }
-    public float Height => size.y * StorageArea.TileSize;
-    public bool BlocksPickup => _area != null && _area.Supports(this, _rect);
+    public float Height => size.y * StorageGrid.TileSize;
+    public bool BlocksPickup => _area != null && _area.Grid.Supports(this, _rect);
 
     public Vector2Int Footprint(int quarterTurns) =>
         quarterTurns % 2 == 0 ? new Vector2Int(size.x, size.z) : new Vector2Int(size.z, size.x);
@@ -42,7 +42,7 @@ public class StorableItem : MonoBehaviour, IPickupBlocker
         Level = level;
         _rect = rect;
         _area = area;
-        area.Add(this, rect);
+        area.Grid.Add(this, rect);
         _ignored = area.HostColliders;
         IgnoreHost(true);
     }
@@ -54,7 +54,7 @@ public class StorableItem : MonoBehaviour, IPickupBlocker
 
         IgnoreHost(false);
         _ignored = Array.Empty<Collider>();
-        _area.Remove(this, _rect);
+        _area.Grid.Remove(this, _rect);
         _area = null;
     }
 

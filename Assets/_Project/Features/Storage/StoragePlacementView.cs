@@ -9,33 +9,21 @@ public class StoragePlacementView : MonoBehaviour
     private static readonly int VertexColorId = Shader.PropertyToID("_VertexColor");
 
     [SerializeField] private Transform viewPoint;
-    [SerializeField] private Material overlay;
-    [SerializeField] private LayerMask mask = ~0;
-    [SerializeField] private Color dimTile = new(1f, 1f, 1f, 0.12f);
-    [SerializeField] private Color validTile = new(1f, 1f, 1f, 0.6f);
-    [SerializeField] private Color invalidTile = new(1f, 0.15f, 0.15f, 0.6f);
-    [SerializeField] private Color validGhost = new(1f, 1f, 1f, 0.3f);
-    [SerializeField] private Color invalidGhost = new(1f, 0.15f, 0.15f, 0.3f);
-    [SerializeField] private float fadeTime = 0.2f;
 
-    private CarryService _carry;
-    private IPlayerInput _input;
-    private InteractionConfig _config;
     private StoragePlacementService _placement;
+    private InteractionConfig _interaction;
+    private StorageConfig _config;
     private MaterialPropertyBlock _tileBlock;
     private MaterialPropertyBlock _ghostBlock;
-    private Carryable _previousHeld;
-    private Carryable _rotatedItem;
+    private StorableItem _ghostItem;
     private MeshFilter[] _ghostParts;
-    private int _quarterTurns;
 
     [Inject]
-    public void Construct(CarryService carry, IPlayerInput input, InteractionConfig config, StoragePlacementService placement)
+    public void Construct(StoragePlacementService placement, InteractionConfig interaction, StorageConfig config)
     {
-        _carry = carry;
-        _input = input;
-        _config = config;
         _placement = placement;
+        _interaction = interaction;
+        _config = config;
     }
 
     private void Awake()
@@ -52,72 +40,38 @@ public class StoragePlacementView : MonoBehaviour
         if (_placement == null)
             return;
 
-        _placement.HasPreview = false;
-        _placement.CanPlace = false;
+        _placement.Tick(Raycast());
 
-        bool justTaken = _carry.Held != _previousHeld;
-        _previousHeld = _carry.Held;
+        StorableItem item = _placement.Item;
+        StorageArea target = _placement.Target;
+        Color lit = _placement.CanPlace ? _config.ValidTile : _config.InvalidTile;
+        foreach (StorageArea area in _placement.Areas)
+            area.DrawTiles(_tileBlock, item != null, item != null ? item.Height : 0f, _placement.Rect, area == target, lit,
+                           Time.deltaTime);
 
-        StorableItem item = _carry.CanUseHands ? _carry.Held.GetComponent<StorableItem>() : null;
-        if (item == null)
-        {
-            foreach (StorageArea area in StorageArea.All)
-                area.Draw(overlay, _tileBlock, false, 0f, default, false, dimTile, validTile, fadeTime);
-            return;
-        }
-
-        if (_carry.Held != _rotatedItem)
-        {
-            _rotatedItem = _carry.Held;
-            _ghostParts = item.GetComponentsInChildren<MeshFilter>();
-            _quarterTurns = 0;
-        }
-
-        StorageArea target = FindArea(out Vector2 point, out int level);
-        if (target != null && _input.RotatePressed)
-            _quarterTurns = (_quarterTurns + 1) % 4;
-
-        RectInt rect = default;
-        bool valid = false;
         if (target != null)
-        {
-            rect = target.Fit(point, item.Footprint(_quarterTurns), out bool fits);
-            valid = fits && target.CanPlace(rect, level, item.Size.y);
-        }
-
-        foreach (StorageArea area in StorageArea.All)
-            area.Draw(overlay, _tileBlock, true, item.Height, rect, area == target, dimTile, valid ? validTile : invalidTile,
-                      fadeTime);
-
-        if (target == null)
-            return;
-
-        _placement.HasPreview = true;
-        _placement.CanPlace = valid;
-        DrawGhost(item, target.PoseOf(rect, level, _quarterTurns), valid);
-
-        if (!valid || justTaken || !_input.InteractPressed)
-            return;
-
-        _carry.Release();
-        item.Place(target, rect, level, _quarterTurns);
+            DrawGhost(item, target.PoseOf(_placement.Rect, _placement.Level, _placement.QuarterTurns), _placement.CanPlace);
     }
 
-    private StorageArea FindArea(out Vector2 point, out int level)
+    private RaycastHit? Raycast()
     {
-        point = default;
-        level = 0;
-        if (!Physics.Raycast(viewPoint.position, viewPoint.forward, out RaycastHit hit, _config.Distance, mask,
-                             QueryTriggerInteraction.Ignore))
-            return null;
+        if (Physics.Raycast(viewPoint.position, viewPoint.forward, out RaycastHit hit, _interaction.Distance, _config.Mask,
+                            QueryTriggerInteraction.Ignore))
+            return hit;
 
-        return StorageArea.Find(hit, out point, out level);
+        return null;
     }
 
     private void DrawGhost(StorableItem item, Pose pose, bool valid)
     {
-        _ghostBlock.SetColor(ColorId, valid ? validGhost : invalidGhost);
-        RenderParams parameters = new(overlay)
+        if (item != _ghostItem)
+        {
+            _ghostItem = item;
+            _ghostParts = item.GetComponentsInChildren<MeshFilter>();
+        }
+
+        _ghostBlock.SetColor(ColorId, valid ? _config.ValidGhost : _config.InvalidGhost);
+        RenderParams parameters = new(_config.Overlay)
         {
             matProps = _ghostBlock,
             shadowCastingMode = ShadowCastingMode.Off,

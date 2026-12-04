@@ -61,7 +61,7 @@ public class InputHintsView : UIView
         {
             Row row = FindRow(_hints[i]) ?? TakeRow(_hints[i]);
             row.Wanted = true;
-            ((RectTransform)row.View.transform).anchoredPosition = new Vector2(0f, i * rowHeight);
+            ((RectTransform)row.View.transform).anchoredPosition = new Vector2(0f, -i * rowHeight);
         }
 
         float step = Time.deltaTime / Mathf.Max(fadeTime, 0.01f);
