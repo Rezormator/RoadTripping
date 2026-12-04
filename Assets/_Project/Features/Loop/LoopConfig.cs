@@ -3,5 +3,9 @@ using UnityEngine;
 [CreateAssetMenu(menuName = "RoadTripping/Loop Config", fileName = "LoopConfig")]
 public class LoopConfig : ScriptableObject
 {
-    [field: SerializeField] public float SectorLength { get; private set; } = 120f;
+    [field: SerializeField, Min(0.1f)] public float ActivationRadius { get; private set; } = 8f;
+
+    [field: Header("Blink")]
+    [field: SerializeField] public FlickerPattern Pattern { get; private set; }
+    [field: SerializeField] public LightGroup Lights { get; private set; } = LightGroup.Street | LightGroup.Car | LightGroup.Flashlight;
 }

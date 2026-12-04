@@ -189,13 +189,21 @@ public class CarView : MonoBehaviour, ILoopTraveler
     }
 
     public Vector3 Position => transform.position;
+    public Quaternion Rotation => transform.rotation;
+    public Vector3 Velocity => Body.linearVelocity;
 
-    public void Shift(Vector3 offset)
+    public void Teleport(Vector3 position, Quaternion rotation, Vector3 velocity)
     {
-        Rigidbody body = _body != null ? _body : GetComponent<Rigidbody>();
-        body.position += offset;
-        transform.position += offset;
+        Rigidbody body = Body;
+        Quaternion turn = rotation * Quaternion.Inverse(transform.rotation);
+        body.position = position;
+        body.rotation = rotation;
+        transform.SetPositionAndRotation(position, rotation);
+        body.linearVelocity = velocity;
+        body.angularVelocity = turn * body.angularVelocity;
     }
+
+    private Rigidbody Body => _body != null ? _body : GetComponent<Rigidbody>();
 
     private Vector3 WheelbaseCenter()
     {

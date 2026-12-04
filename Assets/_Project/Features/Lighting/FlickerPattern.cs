@@ -29,6 +29,9 @@ public class FlickerPattern : ScriptableObject
         new AnimationCurve(new Keyframe(0f, 1f), new Keyframe(0.2f, 0f), new Keyframe(0.35f, 1f),
                            new Keyframe(0.5f, 0.2f), new Keyframe(0.7f, 0f), new Keyframe(1f, 1f));
 
+    [field: Header("Loop")]
+    [field: SerializeField, Min(0f)] public float TeleportAt { get; private set; } = 1f;
+
     [field: Header("Result")]
     [field: SerializeField] public bool AffectEmission { get; private set; } = true;
     [field: SerializeField] public EndState End { get; private set; } = EndState.Restore;
