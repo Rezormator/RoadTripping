@@ -16,3 +16,6 @@ MonoBehaviour:
   <Mask>k__BackingField:
     serializedVersion: 2
     m_Bits: 4294966527
+  <OccluderMask>k__BackingField:
+    serializedVersion: 2
+    m_Bits: 512

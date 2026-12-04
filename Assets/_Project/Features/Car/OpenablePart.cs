@@ -1,8 +1,9 @@
 using UnityEngine;
 using Zenject;
 
-public class OpenablePart : MonoBehaviour, IInteractable
+public class OpenablePart : MonoBehaviour, IInteractable, IHandsInteractable
 {
+    [SerializeField] private bool needsHands = true;
     [SerializeField] private Vector3 hingeAxis = Vector3.up;
     [SerializeField] private float openAngle = 70f;
     [SerializeField] private float duration = 0.6f;
@@ -14,6 +15,7 @@ public class OpenablePart : MonoBehaviour, IInteractable
 
     public bool IsOpen { get; private set; }
 
+    public bool NeedsHands => needsHands;
     public string HintKey => IsUsable() ? (IsOpen ? "hint.close" : "hint.open") : null;
 
     [Inject]

@@ -14,8 +14,8 @@ public class PlayerMovementService
         _config = config;
     }
 
-    public Vector3 Tick(Vector2 moveInput, bool sprintHeld, bool jumpPressed,
-                        bool isCrouching, bool isGrounded, float yaw, float deltaTime)
+    public Vector3 Tick(Vector2 moveInput, bool sprintHeld, bool jumpPressed, bool isCrouching, bool isGrounded,
+                        float yaw, float speedMultiplier, float deltaTime)
     {
         bool isSprinting = sprintHeld && moveInput.y > 0f && !isCrouching;
 
@@ -26,7 +26,7 @@ public class PlayerMovementService
             targetSpeed = _config.SprintSpeed;
 
         Vector3 direction = Quaternion.Euler(0f, yaw, 0f) * new Vector3(moveInput.x, 0f, moveInput.y);
-        Vector3 targetVelocity = direction * targetSpeed;
+        Vector3 targetVelocity = direction * targetSpeed * speedMultiplier;
 
         float rate = moveInput == Vector2.zero ? _config.Deceleration : _config.Acceleration;
         _horizontalVelocity = Vector3.MoveTowards(_horizontalVelocity, targetVelocity, rate * deltaTime);

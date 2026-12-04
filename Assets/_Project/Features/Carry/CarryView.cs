@@ -1,12 +1,15 @@
+using System.Collections.Generic;
 using UnityEngine;
 using Zenject;
 
 public class CarryView : MonoBehaviour
 {
     [SerializeField] private Transform viewPoint;
+    [SerializeField] private Transform leftHand;
+    [SerializeField] private Transform rightHand;
+    [SerializeField] private Transform bothHands;
     [SerializeField] private float dropAhead = 0.5f;
     [SerializeField] private float wallGap = 0.15f;
-    [SerializeField] private float seatDropHeight = 0.3f;
     [SerializeField] private float tapTime = 0.2f;
     [SerializeField] private float chargeTime = 1f;
     [SerializeField] private float minThrowSpeed = 3f;
@@ -14,39 +17,26 @@ public class CarryView : MonoBehaviour
     [SerializeField] private float pullBack = 0.15f;
     [SerializeField] private LayerMask mask = ~0;
 
+    private readonly Dictionary<Carryable, Transform> _attached = new();
+    private readonly List<Carryable> _released = new();
     private CarryService _carry;
-    private Carryable _attached;
-    private Vector3 _holdPosition;
     private IPlayerSeating _seating;
+    private Transform[] _anchors;
+    private Vector3[] _rests;
 
     [Inject]
     public void Construct(CarryService carry, IPlayerSeating seating)
     {
         _carry = carry;
         _seating = seating;
-        _seating.SittingDown += DropBeforeSitting;
-    }
-
-    private void OnDestroy()
-    {
-        if (_seating != null)
-            _seating.SittingDown -= DropBeforeSitting;
-    }
-
-    private void DropBeforeSitting()
-    {
-        if (_carry.Held == null)
-            return;
-
-        Carryable item = _carry.Release();
-        item.Drop(transform.root.position + Vector3.up * seatDropHeight, Vector3.zero);
-        _attached = null;
-        transform.localPosition = _holdPosition;
     }
 
     private void Awake()
     {
-        _holdPosition = transform.localPosition;
+        _anchors = new[] { leftHand, rightHand, bothHands };
+        _rests = new Vector3[_anchors.Length];
+        for (int i = 0; i < _anchors.Length; i++)
+            _rests[i] = _anchors[i].localPosition;
     }
 
     private void Update()
@@ -54,27 +44,63 @@ public class CarryView : MonoBehaviour
         if (_carry == null)
             return;
 
-        if (_carry.Held != null && _carry.Held != _attached)
-        {
-            _attached = _carry.Held;
-            _attached.Attach(transform);
-        }
-
-        if (_carry.Held == null)
-            _attached = null;
-
+        SyncHands();
+        SetItemsVisible(!_seating.IsSeated);
         _carry.Tick(Time.deltaTime);
-        transform.localPosition = _holdPosition + Vector3.back * (pullBack * Charge());
+        PullBack(Charge());
 
         if (!_carry.DropReleased)
             return;
 
         float charge = Charge();
         Carryable item = _carry.Release();
+        _attached.Remove(item);
         Vector3 velocity = charge > 0f ? viewPoint.forward * Mathf.Lerp(minThrowSpeed, maxThrowSpeed, charge) : Vector3.zero;
         item.Drop(DropPosition(item.transform.position + FlatForward() * dropAhead), velocity);
-        _attached = null;
-        transform.localPosition = _holdPosition;
+        PullBack(0f);
+    }
+
+    private void SyncHands()
+    {
+        _released.Clear();
+        foreach (Carryable item in _attached.Keys)
+            if (_carry.Get(Hand.Left) != item && _carry.Get(Hand.Right) != item)
+                _released.Add(item);
+
+        foreach (Carryable item in _released)
+            _attached.Remove(item);
+
+        if (_carry.HasLargeItem)
+        {
+            Attach(_carry.Get(Hand.Left), bothHands, false);
+            return;
+        }
+
+        Attach(_carry.Get(Hand.Left), leftHand, true);
+        Attach(_carry.Get(Hand.Right), rightHand, false);
+    }
+
+    private void PullBack(float charge)
+    {
+        Transform active = _carry.HasLargeItem ? bothHands : _carry.Active == Hand.Left ? leftHand : rightHand;
+        for (int i = 0; i < _anchors.Length; i++)
+            _anchors[i].localPosition = _rests[i] + (_anchors[i] == active ? Vector3.back * (pullBack * charge) : Vector3.zero);
+    }
+
+    private void SetItemsVisible(bool visible)
+    {
+        foreach (Carryable item in _attached.Keys)
+            if (item.gameObject.activeSelf != visible)
+                item.gameObject.SetActive(visible);
+    }
+
+    private void Attach(Carryable item, Transform anchor, bool mirrored)
+    {
+        if (item == null || (_attached.TryGetValue(item, out Transform current) && current == anchor))
+            return;
+
+        _attached[item] = anchor;
+        item.Attach(anchor, mirrored);
     }
 
     private float Charge()

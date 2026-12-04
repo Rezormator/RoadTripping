@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class StoragePlacementService : IInputHintSource
+public class StoragePlacementService : IInputHintSource, IInteractBlocker
 {
     private readonly CarryService _carry;
     private readonly IPlayerInput _input;
@@ -22,6 +22,7 @@ public class StoragePlacementService : IInputHintSource
     public int Level { get; private set; }
     public int QuarterTurns { get; private set; }
     public bool CanPlace { get; private set; }
+    public bool BlocksInteract => Target != null;
 
     public void Register(StorageArea area)
     {

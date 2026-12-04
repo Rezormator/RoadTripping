@@ -8,9 +8,11 @@ public class PlayerService
     private readonly PlayerMovementService _movement;
     private readonly CameraBobService _bob;
     private readonly PlayerMovementConfig _config;
+    private readonly CarryService _carry;
 
     public PlayerService(IPlayerInput input, PlayerLookService look, PlayerCrouchService crouch,
-                         PlayerMovementService movement, CameraBobService bob, PlayerMovementConfig config)
+                         PlayerMovementService movement, CameraBobService bob, PlayerMovementConfig config,
+                         CarryService carry)
     {
         _input = input;
         _look = look;
@@ -18,6 +20,7 @@ public class PlayerService
         _movement = movement;
         _bob = bob;
         _config = config;
+        _carry = carry;
     }
 
     public Vector3 Velocity { get; private set; }
@@ -48,8 +51,9 @@ public class PlayerService
         }
 
         _crouch.Tick(_input.CrouchHeld, canStand, deltaTime);
-        Velocity = _movement.Tick(_input.Move, _input.SprintHeld, _input.JumpPressed,
-                                  _crouch.IsCrouching, isGrounded, _look.Yaw, deltaTime);
+        bool heavy = _carry.HasLargeItem;
+        Velocity = _movement.Tick(_input.Move, _input.SprintHeld && !heavy, _input.JumpPressed, _crouch.IsCrouching,
+                                  isGrounded, _look.Yaw, heavy ? _config.LargeItemSpeedMultiplier : 1f, deltaTime);
         _bob.Tick(_movement.HorizontalSpeed, isGrounded, deltaTime);
     }
 

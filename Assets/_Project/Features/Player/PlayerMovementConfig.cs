@@ -8,6 +8,7 @@ public class PlayerMovementConfig : ScriptableObject
     [field: SerializeField] public float SprintSpeed { get; private set; } = 6.5f;
     [field: SerializeField] public float Acceleration { get; private set; } = 20f;
     [field: SerializeField] public float Deceleration { get; private set; } = 25f;
+    [field: SerializeField] public float LargeItemSpeedMultiplier { get; private set; } = 0.6f;
 
     [field: Header("Jump & Gravity")]
     [field: SerializeField] public float Gravity { get; private set; } = 20f;

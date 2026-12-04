@@ -76,6 +76,9 @@ public class InteractionView : MonoBehaviour
                 continue;
             }
 
+            if (interactable is IRequiresLineOfSight && IsOccluded(hit.distance))
+                break;
+
             if (interactable != null)
                 return interactable;
 
@@ -87,5 +90,11 @@ public class InteractionView : MonoBehaviour
         }
 
         return fallback;
+    }
+
+    private bool IsOccluded(float distance)
+    {
+        return Physics.Raycast(viewPoint.position, viewPoint.forward, distance, _config.OccluderMask,
+                               QueryTriggerInteraction.Ignore);
     }
 }

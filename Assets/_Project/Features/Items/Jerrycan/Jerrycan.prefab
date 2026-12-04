@@ -98,6 +98,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Carryable
   holdPosition: {x: 0, y: -0.3, z: 0}
   holdRotation: {x: 0, y: 0, z: 0}
+  size: 0
+  icon: {fileID: 0}
+  nameKey: item.jerrycan
 --- !u!114 &4700000000000000006
 MonoBehaviour:
   m_ObjectHideFlags: 0

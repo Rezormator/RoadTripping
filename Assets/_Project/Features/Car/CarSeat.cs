@@ -2,7 +2,7 @@ using UnityEngine;
 using Zenject;
 
 [RequireComponent(typeof(Collider))]
-public class CarSeat : MonoBehaviour, IInteractable
+public class CarSeat : MonoBehaviour, IInteractable, IHandsInteractable
 {
     [SerializeField] private Transform sitPoint;
     [SerializeField] private OpenablePart door;
@@ -16,6 +16,7 @@ public class CarSeat : MonoBehaviour, IInteractable
 
     public string HintKey => IsDoorOpen() && !IsBlocked() ? "hint.sit" : null;
     public bool CanLeave => IsDoorOpen();
+    public bool NeedsHands => true;
 
     [Inject]
     public void Construct(IPlayerSeating seating, CarDrivingService driving)

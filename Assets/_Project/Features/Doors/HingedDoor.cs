@@ -12,8 +12,9 @@ public enum DoorHandleMotion
 // A door that swings around its own pivot (the hinge) when the player interacts with it.
 // The sign of openAngle picks the side the door swings to.
 // The handle is pressed before the door opens and jiggles again when the door latches shut.
-public class HingedDoor : MonoBehaviour, IInteractable
+public class HingedDoor : MonoBehaviour, IInteractable, IHandsInteractable
 {
+    [SerializeField] private bool needsHands = true;
     [Header("Door")]
     [Tooltip("Swing angle in degrees around the world up axis; the sign picks the side")]
     [SerializeField] private float openAngle = 95f;
@@ -43,6 +44,7 @@ public class HingedDoor : MonoBehaviour, IInteractable
 
     public bool IsOpen { get; private set; }
 
+    public bool NeedsHands => needsHands;
     public string HintKey => IsOpen ? "hint.close" : "hint.open";
 
     public float OpenAngle => openAngle;
