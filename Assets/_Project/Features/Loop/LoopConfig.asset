@@ -12,4 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f6e8d15978464cd099148bff7a6c73f5, type: 3}
   m_Name: LoopConfig
   m_EditorClassIdentifier: Assembly-CSharp::LoopConfig
-  <SectorLength>k__BackingField: 120
+  <ActivationRadius>k__BackingField: 8
+  <Pattern>k__BackingField: {fileID: 11400000, guid: f91854c5dff3121b858f56c43e4d6c4f, type: 2}
+  <Lights>k__BackingField: -1

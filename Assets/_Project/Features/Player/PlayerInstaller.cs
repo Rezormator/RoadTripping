@@ -19,6 +19,6 @@ public class PlayerInstaller : MonoInstaller
         Container.Bind<CameraBobService>().AsSingle();
         Container.Bind<PlayerService>().AsSingle();
 
-        Container.Bind<IPlayerSeating>().To<PlayerView>().FromComponentInHierarchy().AsSingle();
+        Container.Bind(typeof(IPlayerSeating), typeof(ILoopTraveler)).To<PlayerView>().FromComponentInHierarchy().AsSingle();
     }
 }

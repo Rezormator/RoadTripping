@@ -2,7 +2,7 @@ using UnityEngine;
 using Zenject;
 
 [RequireComponent(typeof(CharacterController))]
-public class PlayerView : MonoBehaviour, IPlayerSeating
+public class PlayerView : MonoBehaviour, IPlayerSeating, ILoopTraveler
 {
     [SerializeField] private Transform cameraRoot;
     [SerializeField] private CameraEffectsView cameraEffects;
@@ -17,6 +17,11 @@ public class PlayerView : MonoBehaviour, IPlayerSeating
     public event System.Action SittingDown;
 
     public bool IsSeated => _player != null && _player.IsSeated;
+    public Vector3 Position => Vehicle?.Position ?? transform.position;
+    public Quaternion Rotation => Vehicle?.Rotation ?? transform.rotation;
+    public Vector3 Velocity => Vehicle?.Velocity ?? (_player != null ? _player.Velocity : Vector3.zero);
+
+    private ILoopTraveler Vehicle => IsSeated && transform.parent != null ? transform.parent.GetComponentInParent<ILoopTraveler>() : null;
 
     private void Awake()
     {
@@ -49,6 +54,22 @@ public class PlayerView : MonoBehaviour, IPlayerSeating
         transform.SetPositionAndRotation(position, Quaternion.Euler(0f, yaw, 0f));
         _controller.enabled = true;
         _player.ExitSeat(yaw);
+    }
+
+    public void Teleport(Vector3 position, Quaternion rotation, Vector3 velocity)
+    {
+        ILoopTraveler vehicle = Vehicle;
+        if (vehicle != null)
+        {
+            vehicle.Teleport(position, rotation, velocity);
+            return;
+        }
+
+        float yaw = rotation.eulerAngles.y;
+        _controller.enabled = false;
+        transform.SetPositionAndRotation(position, Quaternion.Euler(0f, yaw, 0f));
+        _controller.enabled = true;
+        _player.SetYaw(yaw);
     }
 
     private void Update()

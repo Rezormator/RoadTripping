@@ -16,7 +16,7 @@ MonoBehaviour:
   <SprintSpeed>k__BackingField: 6.5
   <Acceleration>k__BackingField: 20
   <Deceleration>k__BackingField: 25
-  <LargeItemSpeedMultiplier>k__BackingField: 0.6
+  <LargeItemSpeedMultiplier>k__BackingField: 0.9
   <Gravity>k__BackingField: 20
   <JumpHeight>k__BackingField: 1
   <StandHeight>k__BackingField: 1.8
