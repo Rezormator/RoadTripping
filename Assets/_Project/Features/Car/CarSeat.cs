@@ -8,12 +8,13 @@ public class CarSeat : MonoBehaviour, IInteractable
     [SerializeField] private OpenablePart door;
     [SerializeField] private CarSeatExit exit;
     [SerializeField] private bool isDriverSeat;
+    [SerializeField] private StorageArea[] blockingAreas = System.Array.Empty<StorageArea>();
 
     private IPlayerSeating _seating;
     private CarDrivingService _driving;
     private Collider _collider;
 
-    public string HintKey => IsDoorOpen() ? "hint.sit" : null;
+    public string HintKey => IsDoorOpen() && !IsBlocked() ? "hint.sit" : null;
     public bool CanLeave => IsDoorOpen();
 
     [Inject]
@@ -30,7 +31,7 @@ public class CarSeat : MonoBehaviour, IInteractable
 
     public void Interact()
     {
-        if (_seating == null || _seating.IsSeated || !IsDoorOpen())
+        if (_seating == null || _seating.IsSeated || !IsDoorOpen() || IsBlocked())
             return;
 
         _seating.SitIn(sitPoint);
@@ -54,6 +55,15 @@ public class CarSeat : MonoBehaviour, IInteractable
     {
         if (isDriverSeat)
             _driving.IsDriven = driving;
+    }
+
+    private bool IsBlocked()
+    {
+        foreach (StorageArea area in blockingAreas)
+            if (area != null && area.enabled && !area.IsEmpty)
+                return true;
+
+        return false;
     }
 
     private bool IsDoorOpen()
