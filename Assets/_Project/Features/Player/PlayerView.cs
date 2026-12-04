@@ -68,7 +68,7 @@ public class PlayerView : MonoBehaviour, IPlayerSeating
         cameraRoot.localPosition = cameraPosition;
 
         if (cameraEffects != null)
-            cameraEffects.Apply(_player.CameraOffset);
+            cameraEffects.Apply(_player.CameraOffset, _player.CameraRoll);
 
         if (body != null)
             body.Apply(_player.HorizontalSpeed, _player.CrouchBlend);

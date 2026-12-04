@@ -371,6 +371,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Carryable
   holdPosition: {x: 0, y: -0.2, z: 0.2}
   holdRotation: {x: 0, y: 0, z: 0}
+  size: 1
+  icon: {fileID: 0}
+  nameKey: item.box
 --- !u!114 &7600000000001106
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -564,6 +567,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Carryable
   holdPosition: {x: 0, y: -0.15, z: 0.2}
   holdRotation: {x: 0, y: 0, z: 0}
+  size: 1
+  icon: {fileID: 0}
+  nameKey: item.box
 --- !u!114 &7600000000001206
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -757,6 +763,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Carryable
   holdPosition: {x: 0, y: -0.15, z: 0.15}
   holdRotation: {x: 0, y: 0, z: 0}
+  size: 0
+  icon: {fileID: 0}
+  nameKey: item.box
 --- !u!114 &7600000000001306
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -950,6 +959,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Carryable
   holdPosition: {x: 0, y: -0.2, z: 0.25}
   holdRotation: {x: 0, y: 0, z: 0}
+  size: 1
+  icon: {fileID: 0}
+  nameKey: item.box
 --- !u!114 &7600000000001406
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1143,6 +1155,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Carryable
   holdPosition: {x: 0, y: -0.25, z: 0.2}
   holdRotation: {x: 0, y: 0, z: 0}
+  size: 1
+  icon: {fileID: 0}
+  nameKey: item.box
 --- !u!114 &7600000000001506
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1336,6 +1351,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Carryable
   holdPosition: {x: 0, y: -0.1, z: 0.25}
   holdRotation: {x: 0, y: 0, z: 0}
+  size: 0
+  icon: {fileID: 0}
+  nameKey: item.box
 --- !u!114 &7600000000001606
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1529,6 +1547,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Carryable
   holdPosition: {x: 0, y: -0.3, z: 0.15}
   holdRotation: {x: 0, y: 0, z: 0}
+  size: 1
+  icon: {fileID: 0}
+  nameKey: item.box
 --- !u!114 &7600000000001706
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1722,6 +1743,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Carryable
   holdPosition: {x: 0, y: -0.25, z: 0.25}
   holdRotation: {x: 0, y: 0, z: 0}
+  size: 1
+  icon: {fileID: 0}
+  nameKey: item.box
 --- !u!114 &7600000000001806
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1915,6 +1939,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Carryable
   holdPosition: {x: 0, y: -0.1, z: 0.3}
   holdRotation: {x: 0, y: 0, z: 0}
+  size: 0
+  icon: {fileID: 0}
+  nameKey: item.box
 --- !u!114 &7600000000001906
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2108,6 +2135,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Carryable
   holdPosition: {x: 0, y: -0.15, z: 0.25}
   holdRotation: {x: 0, y: 0, z: 0}
+  size: 1
+  icon: {fileID: 0}
+  nameKey: item.box
 --- !u!114 &7600000000002006
 MonoBehaviour:
   m_ObjectHideFlags: 0

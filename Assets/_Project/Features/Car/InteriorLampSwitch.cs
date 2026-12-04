@@ -1,7 +1,8 @@
 using UnityEngine;
 
-public class InteriorLampSwitch : MonoBehaviour, IInteractable
+public class InteriorLampSwitch : MonoBehaviour, IInteractable, IHandsInteractable
 {
+    [SerializeField] private bool needsHands = true;
     public enum Mode
     {
         Off,
@@ -13,6 +14,7 @@ public class InteriorLampSwitch : MonoBehaviour, IInteractable
 
     public Mode Current => mode;
 
+    public bool NeedsHands => needsHands;
     public string HintKey
     {
         get

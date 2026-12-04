@@ -12,7 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1f1d7df2cbf64575bd974299e31869a0, type: 3}
   m_Name: CameraBobConfig
   m_EditorClassIdentifier: Assembly-CSharp::CameraBobConfig
-  <Amplitude>k__BackingField: 0.01
+  <VerticalAmplitude>k__BackingField: 0.02
+  <SideAmplitude>k__BackingField: 0.015
+  <RollAngle>k__BackingField: 0.1
   <Frequency>k__BackingField: 1
   <ReferenceSpeed>k__BackingField: 4
   <BlendSpeed>k__BackingField: 4

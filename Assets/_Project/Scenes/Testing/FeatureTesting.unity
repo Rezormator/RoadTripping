@@ -264,7 +264,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4700000000000000002, guid: 2bb12454f20ec3999b06da4d266878fa, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.089999996
+      value: 0.151
       objectReference: {fileID: 0}
     - target: {fileID: 4700000000000000002, guid: 2bb12454f20ec3999b06da4d266878fa, type: 3}
       propertyPath: m_LocalPosition.z
@@ -301,8 +301,30 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4700000000000000001, guid: 2bb12454f20ec3999b06da4d266878fa, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 400700139}
   m_SourcePrefab: {fileID: 100100000, guid: 2bb12454f20ec3999b06da4d266878fa, type: 3}
+--- !u!1 &400700133 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4700000000000000001, guid: 2bb12454f20ec3999b06da4d266878fa, type: 3}
+  m_PrefabInstance: {fileID: 332150664}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &400700139
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 400700133}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 893c932651959f03a24b826f690a9b74, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StorableItem
+  size: {x: 3, y: 6, z: 4}
+  stackable: 0
 --- !u!1 &778444501
 GameObject:
   m_ObjectHideFlags: 0
@@ -1880,6 +1902,51 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 565e524c25b826317cda6505cdbbd952, type: 3}
+--- !u!1001 &7600000000009101
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 4800000000000000001, guid: 910c8ad6bd55d56ae886a2ce0828152d, type: 3}
+      propertyPath: m_Name
+      value: Flashlight
+      objectReference: {fileID: 0}
+    - target: {fileID: 4800000000000000002, guid: 910c8ad6bd55d56ae886a2ce0828152d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 14.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 4800000000000000002, guid: 910c8ad6bd55d56ae886a2ce0828152d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.284
+      objectReference: {fileID: 0}
+    - target: {fileID: 4800000000000000002, guid: 910c8ad6bd55d56ae886a2ce0828152d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 18.06
+      objectReference: {fileID: 0}
+    - target: {fileID: 4800000000000000002, guid: 910c8ad6bd55d56ae886a2ce0828152d, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4800000000000000002, guid: 910c8ad6bd55d56ae886a2ce0828152d, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4800000000000000002, guid: 910c8ad6bd55d56ae886a2ce0828152d, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4800000000000000002, guid: 910c8ad6bd55d56ae886a2ce0828152d, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 910c8ad6bd55d56ae886a2ce0828152d, type: 3}
 --- !u!1001 &380105315238192043
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2065,6 +2132,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Carryable
   holdPosition: {x: 0, y: 0, z: 0}
   holdRotation: {x: 0, y: 0, z: 0}
+  size: 0
+  icon: {fileID: 0}
+  nameKey: 
 --- !u!54 &4600000000000000007
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -2164,3 +2234,4 @@ SceneRoots:
   - {fileID: 1150223018}
   - {fileID: 332150664}
   - {fileID: 7600000000009001}
+  - {fileID: 7600000000009101}

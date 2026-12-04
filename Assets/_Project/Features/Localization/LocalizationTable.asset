@@ -57,6 +57,14 @@ MonoBehaviour:
     <Value>k__BackingField: "Place"
   - <Key>k__BackingField: hint.rotate
     <Value>k__BackingField: "Rotate"
+  - <Key>k__BackingField: hint.use
+    <Value>k__BackingField: "Use"
+  - <Key>k__BackingField: item.jerrycan
+    <Value>k__BackingField: "Jerrycan"
+  - <Key>k__BackingField: item.box
+    <Value>k__BackingField: "Box"
+  - <Key>k__BackingField: item.flashlight
+    <Value>k__BackingField: "Flashlight"
   - <Key>k__BackingField: readout.jerrycan
     <Value>k__BackingField: "Jerrycan"
   - <Key>k__BackingField: readout.tank
