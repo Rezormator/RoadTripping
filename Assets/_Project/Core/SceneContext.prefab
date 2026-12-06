@@ -22,6 +22,7 @@ GameObject:
   - component: {fileID: 6230000000000000006}
   - component: {fileID: 6230000000000000007}
   - component: {fileID: 6230000000000000008}
+  - component: {fileID: 6230000000000000009}
   m_Layer: 0
   m_Name: SceneContext
   m_TagString: Untagged
@@ -70,6 +71,7 @@ MonoBehaviour:
   - {fileID: 6230000000000000006}
   - {fileID: 6230000000000000007}
   - {fileID: 6230000000000000008}
+  - {fileID: 6230000000000000009}
   _installerPrefabs: []
   _autoRun: 1
   OnPreInstall:
@@ -247,3 +249,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AudioInstaller
   config: {fileID: 11400000, guid: 880e2899bb774510878d8978c3ab691d, type: 2}
+--- !u!114 &6230000000000000009
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3077769266232370837}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c65f9a8a81a441259cdb44dd1a4afdd9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WorldInstaller
+  config: {fileID: 11400000, guid: 9caaff7022a4455eb19b0adcd23b2ac1, type: 2}

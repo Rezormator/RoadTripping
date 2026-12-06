@@ -13,5 +13,7 @@ MonoBehaviour:
   m_Name: LoopConfig
   m_EditorClassIdentifier: Assembly-CSharp::LoopConfig
   <ActivationRadius>k__BackingField: 8
-  <Pattern>k__BackingField: {fileID: 11400000, guid: f91854c5dff3121b858f56c43e4d6c4f, type: 2}
-  <Lights>k__BackingField: -1
+  <Pattern>k__BackingField: {fileID: 11400000, guid: 08ba14159f8d4870b0b9a97e203efe40, type: 2}
+  <Lights>k__BackingField: 7
+  <SkyPattern>k__BackingField: {fileID: 11400000, guid: af5e27ff178b420a9fa7f003d2ae765a, type: 2}
+  <SkyLights>k__BackingField: 8

@@ -79,6 +79,9 @@ public class LoopService : ITickable
         if (pattern != null)
             _flicker.Play(pattern, _config.Lights, LightTargetFilter.Lit, Vector3.zero, 0f, true);
 
+        if (_config.SkyPattern != null)
+            _flicker.Play(_config.SkyPattern, _config.SkyLights, LightTargetFilter.Lit, Vector3.zero, 0f, true);
+
         _teleportTimer = pattern != null ? pattern.TeleportAt : 0f;
     }
 

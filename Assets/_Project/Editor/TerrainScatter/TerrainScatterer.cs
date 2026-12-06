@@ -210,6 +210,7 @@ namespace RoadTripping.EditorTools.TerrainScatter
 
             if (rules.enabled && items.Count > 0)
             {
+                EnsureDetailResolution(data);
                 data.SetDetailScatterMode(DetailScatterMode.InstanceCountMode);
                 int res = data.detailResolution;
                 var usable = new List<ScatterItem>();
@@ -256,6 +257,16 @@ namespace RoadTripping.EditorTools.TerrainScatter
 
             ReplaceDetailGroup(data, GroupObjects(rules), prototypes, layers);
             return total;
+        }
+
+        internal static void EnsureDetailResolution(TerrainData data)
+        {
+            if (data.detailResolution > 0)
+                return;
+
+            int resolution = Mathf.Clamp(Mathf.ClosestPowerOfTwo(Mathf.RoundToInt(data.size.x * 1.28f)), 32, 1024);
+            data.SetDetailResolution(resolution, 16);
+            Warn($"'{data.name}' had no detail resolution, set it to {resolution}.");
         }
 
         internal static DetailPrototype MeshPrototype(ScatterItem it, DetailRules rules)

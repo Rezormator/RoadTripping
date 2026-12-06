@@ -127,6 +127,7 @@ namespace RoadTripping.EditorTools.TerrainScatter
             if (indices.Count == 0)
                 return null;
 
+            TerrainScatterer.EnsureDetailResolution(data);
             if (prototypes.Count != oldCount)
             {
                 int res = data.detailResolution;

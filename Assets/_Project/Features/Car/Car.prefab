@@ -689,7 +689,7 @@ MonoBehaviour:
   trunkLens: {fileID: 8595456703254795939}
   trunkSwitch: {fileID: 5476427395277196502}
   trunk: {fileID: 6807473472362339454}
-  flicker: {fileID: 2741936058127364917}
+  flicker: {fileID: 0}
 --- !u!23 &758905613415506017 stripped
 MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 8989577031653878964, guid: b0fe80b163ca7bb4abc7173a48701ff8, type: 3}
