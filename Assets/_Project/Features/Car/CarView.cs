@@ -31,6 +31,7 @@ public class CarView : MonoBehaviour, ILoopTraveler
     [SerializeField] private Transform fuelNeedle;
     [SerializeField] private Transform shiftKnob;
     [SerializeField] private Transform handbrakeLever;
+    [SerializeField] private Transform ignitionKey;
 
     private Rigidbody _body;
     private CarDrivingService _driving;
@@ -47,6 +48,10 @@ public class CarView : MonoBehaviour, ILoopTraveler
     private PivotPart _shiftKnob;
     private PivotPart _handbrakeLever;
     private float _handbrakeAngle;
+    private PivotPart _ignitionKey;
+    private float _keyAngle;
+    private float _keyStartTimer;
+    private bool _wasRunning;
 
     [Inject]
     public void Construct(CarDrivingService driving, CarGearboxService gearbox, CarEngineService engine,
@@ -81,6 +86,9 @@ public class CarView : MonoBehaviour, ILoopTraveler
         _shiftKnob = BindPivotPart(shiftKnob, BottomCenterInCarSpace);
         _handbrakeLever = BindPivotPart(handbrakeLever, part => transform.InverseTransformPoint(part.position));
         _handbrakeAngle = _driving.HandbrakeEngaged ? _config.HandbrakeLeverAngle : 0f;
+        _ignitionKey = BindPivotPart(ignitionKey, part => RendererBounds.InSpace(transform, part.GetComponentInChildren<Renderer>()).center);
+        _wasRunning = _engine.IsRunning;
+        _keyAngle = _wasRunning ? _config.KeyOnAngle : 0f;
     }
 
     private void Update()
@@ -159,6 +167,23 @@ public class CarView : MonoBehaviour, ILoopTraveler
             _handbrakeAngle = Mathf.MoveTowards(_handbrakeAngle, target, _config.HandbrakeLeverSpeed * Time.deltaTime);
             ApplyPivotPart(_handbrakeLever, Quaternion.Euler(-_handbrakeAngle, 0f, 0f));
         }
+
+        if (_ignitionKey != null)
+            UpdateIgnitionKey();
+    }
+
+    private void UpdateIgnitionKey()
+    {
+        bool running = _engine.IsRunning;
+        if (running && !_wasRunning)
+            _keyStartTimer = _config.KeyStartHold;
+
+        _wasRunning = running;
+        _keyStartTimer = Mathf.Max(_keyStartTimer - Time.deltaTime, 0f);
+
+        float target = _keyStartTimer > 0f ? _config.KeyStartAngle : running ? _config.KeyOnAngle : 0f;
+        _keyAngle = Mathf.MoveTowards(_keyAngle, target, _config.KeySpeed * Time.deltaTime);
+        ApplyPivotPart(_ignitionKey, Quaternion.AngleAxis(_keyAngle, Vector3.forward));
     }
 
     private PivotPart BindPivotPart(Transform part, Func<Transform, Vector3> pivotOf)

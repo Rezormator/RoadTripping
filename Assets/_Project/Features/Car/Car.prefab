@@ -279,6 +279,7 @@ MonoBehaviour:
   fuelNeedle: {fileID: 4323360014066890383}
   shiftKnob: {fileID: 1013981450311358801}
   handbrakeLever: {fileID: 7572281118717137789}
+  ignitionKey: {fileID: 6164493853207062054}
 --- !u!1 &6921305049502172044
 GameObject:
   m_ObjectHideFlags: 0
@@ -2571,7 +2572,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 81a6979c3634cc2b9a8943857e807792, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CarGlassColliders
-  namePrefix: Glass_Door_
+  glass:
+  - {fileID: 4529152558448717887}
+  - {fileID: 3443256751990439967}
+  - {fileID: 8781347653249267439}
+  - {fileID: 4031571476693410124}
   layer: 9
   trunkArea: {fileID: 7700000000000000003}
   rearFloorArea: {fileID: 7710000000000004003}
@@ -2789,3 +2794,28 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.04, y: 0.6, z: 1.23}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!4 &6164493853207062054 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2577719746043538163, guid: b0fe80b163ca7bb4abc7173a48701ff8, type: 3}
+  m_PrefabInstance: {fileID: 8523422986237316309}
+  m_PrefabAsset: {fileID: 0}
+--- !u!33 &4529152558448717887 stripped
+MeshFilter:
+  m_CorrespondingSourceObject: {fileID: 5229664662235135210, guid: b0fe80b163ca7bb4abc7173a48701ff8, type: 3}
+  m_PrefabInstance: {fileID: 8523422986237316309}
+  m_PrefabAsset: {fileID: 0}
+--- !u!33 &3443256751990439967 stripped
+MeshFilter:
+  m_CorrespondingSourceObject: {fileID: 6449629422714096842, guid: b0fe80b163ca7bb4abc7173a48701ff8, type: 3}
+  m_PrefabInstance: {fileID: 8523422986237316309}
+  m_PrefabAsset: {fileID: 0}
+--- !u!33 &8781347653249267439 stripped
+MeshFilter:
+  m_CorrespondingSourceObject: {fileID: 1122756567451761210, guid: b0fe80b163ca7bb4abc7173a48701ff8, type: 3}
+  m_PrefabInstance: {fileID: 8523422986237316309}
+  m_PrefabAsset: {fileID: 0}
+--- !u!33 &4031571476693410124 stripped
+MeshFilter:
+  m_CorrespondingSourceObject: {fileID: 4736182525502385561, guid: b0fe80b163ca7bb4abc7173a48701ff8, type: 3}
+  m_PrefabInstance: {fileID: 8523422986237316309}
+  m_PrefabAsset: {fileID: 0}

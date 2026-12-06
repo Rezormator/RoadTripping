@@ -7,7 +7,7 @@ public class FlashlightItem : MonoBehaviour, IUsable
     [SerializeField] private Light beam;
     [SerializeField] private FlickerLight flicker;
     [SerializeField] private bool startOn;
-    [SerializeField] private string buttonName = "Button";
+    [SerializeField] private Transform button;
     [SerializeField] private float pressDepth = 0.002f;
     [SerializeField] private float pressTime = 0.12f;
     [SerializeField, ColorUsage(false, true)] private Color glow = new(3f, 2.7f, 2.2f);
@@ -29,13 +29,9 @@ public class FlashlightItem : MonoBehaviour, IUsable
         _renderers = GetComponentsInChildren<MeshRenderer>(true);
         _block = new MaterialPropertyBlock();
 
-        foreach (Transform part in GetComponentsInChildren<Transform>(true))
-            if (part.name == buttonName)
-            {
-                _button = part;
-                _buttonRest = part.localPosition;
-                break;
-            }
+        _button = button;
+        if (_button != null)
+            _buttonRest = _button.localPosition;
     }
 
     private void Start()
