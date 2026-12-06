@@ -480,6 +480,8 @@ MonoBehaviour:
   hingeAxis: {x: 0, y: -0.0000001192093, z: 1}
   openAngle: -70
   duration: 0.6
+  openClip: {fileID: 0}
+  closeClip: {fileID: 0}
 --- !u!64 &4907727480669540691
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -523,6 +525,8 @@ MonoBehaviour:
   openAngle: -60
   duration: 0.8
   usableWhileSeated: 0
+  openClip: {fileID: 0}
+  closeClip: {fileID: 0}
 --- !u!64 &6902718345519387527
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -593,6 +597,8 @@ MonoBehaviour:
   openAngle: -70
   duration: 0.6
   usableWhileSeated: 0
+  openClip: {fileID: 0}
+  closeClip: {fileID: 0}
 --- !u!64 &6821089745730619558
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -635,6 +641,8 @@ MonoBehaviour:
   hingeAxis: {x: 0, y: -0.0000001192093, z: 1}
   openAngle: 70
   duration: 0.6
+  openClip: {fileID: 0}
+  closeClip: {fileID: 0}
 --- !u!64 &8782371847700573449
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -720,6 +728,8 @@ MonoBehaviour:
   hingeAxis: {x: 0.99997884, y: -0.0065029263, z: -7.752093e-10}
   openAngle: 75
   duration: 0.8
+  openClip: {fileID: 0}
+  closeClip: {fileID: 0}
 --- !u!64 &4418357791018924395
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -919,6 +929,8 @@ MonoBehaviour:
   openAngle: 70
   duration: 0.6
   usableWhileSeated: 0
+  openClip: {fileID: 0}
+  closeClip: {fileID: 0}
 --- !u!64 &8796278592496250696
 MeshCollider:
   m_ObjectHideFlags: 0

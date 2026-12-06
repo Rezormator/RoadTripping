@@ -23,6 +23,7 @@ public class CarDrivingService
 
     public bool IsDriven { get; set; }
     public float SpeedKmh { get; private set; }
+    public float Revs { get; private set; }
     public bool HandbrakeEngaged { get; private set; } = true;
     public bool CanBePushed => !IsDriven && !HandbrakeEngaged;
 
@@ -79,6 +80,8 @@ public class CarDrivingService
                 brake = _config.EngineBrakeTorque;
         }
 
+        Revs = _engine.IsRunning ? TargetRevs(gear, speedKmh, Mathf.Max(throttle, 0f)) : 0f;
+
         if (IsDriven && HandbrakeEngaged)
         {
             motor = 0f;
@@ -90,6 +93,15 @@ public class CarDrivingService
         _steer = Mathf.MoveTowards(_steer, steerInput * steerLimit, _config.SteerSpeed * deltaTime);
 
         return new CarCommand(motor, brake, _steer);
+    }
+
+    private float TargetRevs(int gear, float speedKmh, float throttle)
+    {
+        if (gear == CarGearboxService.Neutral || HandbrakeEngaged)
+            return throttle;
+
+        float maxKmh = gear == CarGearboxService.Reverse ? _gearboxConfig.ReverseMaxSpeedKmh : GearMaxKmh(gear);
+        return Mathf.Max(Mathf.Clamp01(speedKmh / maxKmh), throttle * _config.LaunchRevs);
     }
 
     private float GearMaxKmh(int gear) =>

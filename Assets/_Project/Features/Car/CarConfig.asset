@@ -41,3 +41,16 @@ MonoBehaviour:
   <CourtesyLightHoldTime>k__BackingField: 2
   <CourtesyLightFadeTime>k__BackingField: 1.5
   <CenterOfMass>k__BackingField: {x: 0, y: 0.45, z: 0}
+  <LaunchRevs>k__BackingField: 0.35
+  <IdlePitch>k__BackingField: 0.85
+  <MaxRevPitch>k__BackingField: 1.7
+  <IdleVolume>k__BackingField: 0.23
+  <MaxRevVolume>k__BackingField: 0.8
+  <RevResponse>k__BackingField: 4
+  <EngineFadeTime>k__BackingField: 0.3
+  <EngineCatchDelay>k__BackingField: 3.5
+  <EngineCatchFadeTime>k__BackingField: 0.9
+  <KeyOnAngle>k__BackingField: 60
+  <KeyStartAngle>k__BackingField: 90
+  <KeyStartHold>k__BackingField: 1.6
+  <KeySpeed>k__BackingField: 600

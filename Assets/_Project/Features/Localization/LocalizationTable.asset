@@ -69,3 +69,17 @@ MonoBehaviour:
     <Value>k__BackingField: "Jerrycan"
   - <Key>k__BackingField: readout.tank
     <Value>k__BackingField: "Tank"
+  - <Key>k__BackingField: menu.resume
+    <Value>k__BackingField: "Resume"
+  - <Key>k__BackingField: menu.settings
+    <Value>k__BackingField: "Settings"
+  - <Key>k__BackingField: menu.quit
+    <Value>k__BackingField: "Quit"
+  - <Key>k__BackingField: settings.tab.sound
+    <Value>k__BackingField: "Sound"
+  - <Key>k__BackingField: settings.sound.master
+    <Value>k__BackingField: "Master"
+  - <Key>k__BackingField: settings.sound.ambience
+    <Value>k__BackingField: "Ambience"
+  - <Key>k__BackingField: settings.sound.effects
+    <Value>k__BackingField: "Effects"

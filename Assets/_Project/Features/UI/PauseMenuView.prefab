@@ -1,0 +1,91 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &8700000000000001
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8700000000000002}
+  - component: {fileID: 8700000000000003}
+  - component: {fileID: 8700000000000004}
+  m_Layer: 5
+  m_Name: PauseMenuView
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &8700000000000002
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8700000000000001}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!225 &8700000000000003
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8700000000000001}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
+--- !u!114 &8700000000000004
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8700000000000001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f2f3a140e16943479ec0fbef24cb3727, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PauseMenuView
+  visibleOnStart: 0
+  dimColor: {r: 0, g: 0, b: 0, a: 0.6}
+  menuMin: {x: 0.03, y: 0.6}
+  menuMax: {x: 0.25, y: 0.93}
+  panelMin: {x: 0.25, y: 0.07}
+  panelMax: {x: 0.97, y: 0.93}
+  panelColor: {r: 0.04, g: 0.04, b: 0.04, a: 0.55}
+  panelPadding: 28
+  itemHeight: 52
+  itemSpacing: 6
+  itemFontSize: 30
+  itemColor: {r: 0.72, g: 0.72, b: 0.72, a: 1}
+  itemHoverColor: {r: 1, g: 1, b: 1, a: 1}
+  markerWidth: 3
+  tabFontSize: 22
+  tabHeight: 44
+  rowHeight: 56
+  rowFontSize: 22
+  labelWidth: 180
+  valueWidth: 80
+  sliderWidth: 420
+  sliderGap: 20
+  sliderHeight: 6
+  handleSize: 20
+  sliderHitHeight: 44
+  trackColor: {r: 1, g: 1, b: 1, a: 0.2}
+  fillColor: {r: 1, g: 1, b: 1, a: 0.85}
+  textColor: {r: 0.9, g: 0.9, b: 0.9, a: 1}

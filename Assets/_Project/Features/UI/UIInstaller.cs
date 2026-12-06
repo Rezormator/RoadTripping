@@ -6,6 +6,7 @@ public class UIInstaller : MonoInstaller
     [SerializeField] private UIRoot rootPrefab;
     [SerializeField] private InputHintsView inputHintsPrefab;
     [SerializeField] private HandSlotsView handSlotsPrefab;
+    [SerializeField] private PauseMenuView pauseMenuPrefab;
 
     public override void InstallBindings()
     {
@@ -14,5 +15,7 @@ public class UIInstaller : MonoInstaller
             .UnderTransform(context => context.Container.Resolve<UIRoot>().Hud).AsSingle().NonLazy();
         Container.Bind<HandSlotsView>().FromComponentInNewPrefab(handSlotsPrefab)
             .UnderTransform(context => context.Container.Resolve<UIRoot>().Hud).AsSingle().NonLazy();
+        Container.Bind<PauseMenuView>().FromComponentInNewPrefab(pauseMenuPrefab)
+            .UnderTransform(context => context.Container.Resolve<UIRoot>().Screens).AsSingle().NonLazy();
     }
 }

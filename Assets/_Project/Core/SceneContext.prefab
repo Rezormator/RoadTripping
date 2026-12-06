@@ -21,6 +21,7 @@ GameObject:
   - component: {fileID: 6230000000000000005}
   - component: {fileID: 6230000000000000006}
   - component: {fileID: 6230000000000000007}
+  - component: {fileID: 6230000000000000008}
   m_Layer: 0
   m_Name: SceneContext
   m_TagString: Untagged
@@ -68,6 +69,7 @@ MonoBehaviour:
   - {fileID: 6230000000000000005}
   - {fileID: 6230000000000000006}
   - {fileID: 6230000000000000007}
+  - {fileID: 6230000000000000008}
   _installerPrefabs: []
   _autoRun: 1
   OnPreInstall:
@@ -168,6 +170,7 @@ MonoBehaviour:
   rootPrefab: {fileID: 1000000000000000005, guid: e32ee9ad3e94d91148decf8ca0b14a5f, type: 3}
   inputHintsPrefab: {fileID: 8500000000000004, guid: 8e36b7b9e5594ea66e69cacffcd64b6c, type: 3}
   handSlotsPrefab: {fileID: 8600000000000004, guid: c2193ed91c4b376088cd304c65d397e7, type: 3}
+  pauseMenuPrefab: {fileID: 8700000000000004, guid: 03e541a4227545088746d2a5efa779b9, type: 3}
 --- !u!114 &6230000000000000003
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -231,3 +234,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StorageInstaller
   config: {fileID: 11400000, guid: 40df5ce5a6168961c4a2899d70805d14, type: 2}
+--- !u!114 &6230000000000000008
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3077769266232370837}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c1e83b42fcf40659b5833d42f6eb853, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AudioInstaller
+  config: {fileID: 11400000, guid: 880e2899bb774510878d8978c3ab691d, type: 2}
