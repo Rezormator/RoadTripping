@@ -518,6 +518,14 @@ PrefabInstance:
       propertyPath: m_Enabled
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 7730000000000000005, guid: 5c557eda5f0775a48b3b8f8a38b1414a, type: 3}
+      propertyPath: m_Volume
+      value: 0.596
+      objectReference: {fileID: 0}
+    - target: {fileID: 8670459423011579825, guid: 5c557eda5f0775a48b3b8f8a38b1414a, type: 3}
+      propertyPath: ignitionKey
+      value: 
+      objectReference: {fileID: 1780746333}
     - target: {fileID: 8842515732747707599, guid: 5c557eda5f0775a48b3b8f8a38b1414a, type: 3}
       propertyPath: m_LocalPosition.x
       value: 18.33
@@ -984,7 +992,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 74d6822c03e27fcbc08f3cbce49b40bb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlickerLight
-  group: 1
+  group: 8
   controlsLights: 1
   randomFlicker: 0
   randomPattern: {fileID: 0}
@@ -1746,6 +1754,11 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!4 &1780746333 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6164493853207062054, guid: 5c557eda5f0775a48b3b8f8a38b1414a, type: 3}
+  m_PrefabInstance: {fileID: 916272978}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &2048572717 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4100000000000000105, guid: 5c557eda5f0775a48b3b8f8a38b1414a, type: 3}

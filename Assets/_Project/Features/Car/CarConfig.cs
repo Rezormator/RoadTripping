@@ -5,6 +5,17 @@ public class CarConfig : ScriptableObject
 {
     [field: Header("Engine")]
     [field: SerializeField] public float MotorTorque { get; private set; } = 600f;
+    [field: SerializeField, Range(0f, 1f)] public float LaunchRevs { get; private set; } = 0.35f;
+
+    [field: Header("Engine Audio")]
+    [field: SerializeField] public float IdlePitch { get; private set; } = 0.85f;
+    [field: SerializeField] public float MaxRevPitch { get; private set; } = 1.7f;
+    [field: SerializeField, Range(0f, 1f)] public float IdleVolume { get; private set; } = 0.23f;
+    [field: SerializeField, Range(0f, 1f)] public float MaxRevVolume { get; private set; } = 0.8f;
+    [field: SerializeField] public float RevResponse { get; private set; } = 4f;
+    [field: SerializeField] public float EngineFadeTime { get; private set; } = 0.3f;
+    [field: SerializeField] public float EngineCatchDelay { get; private set; } = 3.5f;
+    [field: SerializeField] public float EngineCatchFadeTime { get; private set; } = 0.9f;
 
     [field: Header("Brakes")]
     [field: SerializeField] public float BrakeTorque { get; private set; } = 3000f;
@@ -13,6 +24,12 @@ public class CarConfig : ScriptableObject
     [field: SerializeField] public float HandbrakeLeverAngle { get; private set; } = 25f;
     [field: SerializeField] public float HandbrakeLeverSpeed { get; private set; } = 250f;
     [field: SerializeField] public float ParkingBrakeTorque { get; private set; } = 5000f;
+
+    [field: Header("Ignition Key")]
+    [field: SerializeField] public float KeyOnAngle { get; private set; } = 60f;
+    [field: SerializeField] public float KeyStartAngle { get; private set; } = 90f;
+    [field: SerializeField] public float KeyStartHold { get; private set; } = 1.6f;
+    [field: SerializeField] public float KeySpeed { get; private set; } = 600f;
 
     [field: Header("Pushing")]
     [field: SerializeField] public float RollingDeceleration { get; private set; } = 0.5f;

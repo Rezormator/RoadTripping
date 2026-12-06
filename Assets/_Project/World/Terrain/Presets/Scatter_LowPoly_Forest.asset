@@ -243,7 +243,7 @@ MonoBehaviour:
     - prefab: {fileID: 2665549431108414103, guid: e57bb5bcf36fc484f829edbbea6cb5b7, type: 3}
       texture: {fileID: 0}
       weight: 1
-    density: 10
+    density: 1
     scale: {x: 0.5, y: 1.5}
     allowedLayers:
     - {fileID: 8574412962073106934, guid: 10eccc1d2d710c449a24606df3a91aab, type: 2}

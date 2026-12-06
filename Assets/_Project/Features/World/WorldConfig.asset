@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f1b2f3778053454891ea937573445d88, type: 3}
+  m_Name: WorldConfig
+  m_EditorClassIdentifier: Assembly-CSharp::WorldConfig
+  <StartState>k__BackingField: 0
+  <Pattern>k__BackingField: {fileID: 11400000, guid: 08ba14159f8d4870b0b9a97e203efe40, type: 2}
+  <Lights>k__BackingField: 7
+  <SkyPattern>k__BackingField: {fileID: 11400000, guid: af5e27ff178b420a9fa7f003d2ae765a, type: 2}
+  <SkyLights>k__BackingField: 8
